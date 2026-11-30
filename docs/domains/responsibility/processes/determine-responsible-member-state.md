@@ -42,6 +42,26 @@ Om tidsfristerna i artikel 33 har löpt ut (20 resp. 12 månader) kan inresestat
 
 ---
 
+## Alternativt flöde — ensamkommande barn efter fristen
+
+Om sökanden är ett ensamkommande barn **ska** medlemsstaten fortsätta ansvarsförfarandet och göra en framställan även efter att fristerna i art. 39.1 har löpt ut, när den anser att det är för barnets bästa. Det gäller särskilt framställningar enligt art. 26, 27 och 34 (familj och anhöriga), och det går fram till dess att ett första beslut i sak har fattats ([AMMR art. 39.1 fjärde st.](../articles/ammr-039.md), [RULE-AMMR-039-001](../rules/rule-ammr-039-001.md)). Barnkriterierna finns i [RULE-AMMR-025-001](../rules/rule-ammr-025-001.md).
+
+**Effekt på fristen:** den ordinarie följden, att registreringsstaten blir ansvarig när fristen passeras, gäller inte så länge förfarandet får fortsätta.
+
+---
+
+## Alternativt flöde — särskilda behov inför överföring
+
+Den överförande staten ska inom en **skälig tidsperiod** före överföringen skicka de uppgifter som behövs för att den ansvariga staten ska kunna ge stöd, inbegripet omedelbar sjukvård och åtgärder för barnets bästa ([AMMR art. 48](../articles/ammr-048.md)). För sårbara personer skickas hälsouppgifter i ett gemensamt hälsointyg, i princip med samtycke. Ett nekat samtycke hindrar inte överföringen ([AMMR art. 50](../articles/ammr-050.md)).
+
+---
+
+## Alternativt flöde — medicinska hinder mot överföring
+
+Om personen eller en medföljande familjemedlem inte uppfyller de medicinska kraven för överföringen, eller avsiktligt ser till att tillståndet inte medger överföring, får överföringsfristen förlängas till högst **3 år** från underrättelsen till den ansvariga staten ([AMMR art. 46.2](../articles/ammr-046.md), [RULE-AMMR-046-001](../rules/rule-ammr-046-001.md)). Blir personen tillgänglig igen när mindre än 3 månader återstår har den överförande staten 3 månader på sig.
+
+---
+
 ## Juridiska milstolpar
 
 - Application registered (referenspunkt)

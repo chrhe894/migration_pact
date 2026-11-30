@@ -62,6 +62,8 @@ Källa: [`return-procedure.pu`](../diagrams/return-procedure.pu)
 
 **Kris (art. 45).** Medlemsstaten får tillämpa längre tidsfrister för överklagande, rättslig prövning av förvar och informationsutbyte, och ska underrätta kommissionen ([RULE-RR-045-001](../rules/rule-rr-045-001.md)).
 
+**Sårbara personer (art. 20, 36, 44).** Åtgärder för att förhindra avvikande får bara användas i den mån de är förenliga med sårbara personers särskilda behov och barnets bästa ([RR art. 20.2](../articles/rr-020.md)). Uppgifter om sårbarhet, hälsa och medicinska behov får ingå i informationen som medlemsstaterna delar med varandra ([RR art. 36](../articles/rr-036.md)). Särskilda behov får påverka typen och omfattningen av återvändande- och återintegreringsstöd ([RR art. 44](../articles/rr-044.md)). Förvar: se [PROC-RTN-002](return-detention.md).
+
 **Gränsförfarandet för återvändande.** Efter avslag i gränsförfarandet för asyl gäller först förordning 2024/1349 ([PROC-RET-001](../../return-border-procedure/processes/return-border-procedure.md)). Förordningen 2026/2280 påverkar inte den förordningen (art. 2.3).
 
 ---

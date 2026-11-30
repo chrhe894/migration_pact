@@ -67,6 +67,12 @@ Art. 67 kopplar inte detta till ansvarskompensation.
 
 ---
 
+## Alternativt flöde — sårbara personer först
+
+Vid omfördelning ska medlemsstaterna i första hand överväga omfördelning av sårbara personer ([AMMR art. 60.4](../articles/ammr-060.md)). Samma sak gäller omfördelning vid kris ([krisförordningen art. 8.2](../../crisis/articles/crisis-008.md)). Inför överföringen gäller samma informationsutbyte om särskilda behov och hälsa som vid överföring i ansvarsförfarandet (AMMR art. 48 och 50, se [PROC-RES-001](../../responsibility/processes/determine-responsible-member-state.md#alternativt-flode-sarskilda-behov-infor-overforing)). Fristerna ändras inte.
+
+---
+
 ## Separat spår — ansvarskompensation
 
 Ansvarskompensation ([art. 63](../articles/ammr-063.md)) är ett **eget alternativ** till omfördelning, inte en följd av en säkerhetsvägran. En bidragande stat som inte genomfört sina utfästelser eller godtagit omfördelningar enligt art. 67.9 motsvarande utfästelsen vid årets slut ska, på begäran av den gynnade staten, ta ansvar för motsvarande antal ansökningar ([art. 63.5](../articles/ammr-063.md), [RULE-AMMR-063-001](../rules/rule-ammr-063-001.md)). Någon fysisk överföring sker då inte, och ingen ATÖ-frist gäller.

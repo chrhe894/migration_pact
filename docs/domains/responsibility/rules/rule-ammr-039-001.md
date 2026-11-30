@@ -53,7 +53,9 @@ Den fastställande staten bedömer att en annan stat kan vara ansvarig efter reg
 
 ## Kommentar
 
-Vid ensamkommande barn får framställan göras även efter tidsfristernas utgång om det bedöms vara för barnets bästa.
+Vid ensamkommande barn **ska** medlemsstaten fortsätta ansvarsförfarandet och göra en framställan även efter att fristerna har löpt ut, om den anser att det är för barnets bästa. Det gäller särskilt framställningar enligt art. 26, 27 och 34, och det går fram till dess att ett första beslut i sak har fattats (art. 39.1 fjärde st.).
+
+> **Rättelse (2026-09):** texten sa tidigare "får" och angav ingen yttre gräns. Förordningen säger "ska ... när den anser att det är för barnets bästa" och "när som helst innan ett första beslut i sak har fattats".
 
 ---
 

@@ -119,6 +119,40 @@ Fristerna gäller sökande enligt [mottagandedirektivet (EU) 2024/1346](../../re
 
 > **Tre startpunkter:** gjordes (APR art. 26), registrerades (APR art. 27) och lämnades in (APR art. 28). Systemet behöver alla tre datumen.
 
+### Sårbarhet
+
+Sårbarhet påverkar fristerna på två sätt. Bedömningarna har **egna frister**. Ett konstaterat behov kan också **byta förfarande**, och då byts fristerna. Se [Sårbara personer](../vulnerable-persons/README.md).
+
+**Egna frister**
+
+| Tidsfrist | Startpunkt | Källa |
+|-----------|-----------|-------|
+| Preliminär sårbarhetskontroll inom screeningen (7 eller 3 dagar). Ingen egen frist | Screeningen börjar | [Screening art. 12](../../domains/screening/articles/scr-012.md) |
+| 30 dagar — bedömning av särskilda förfarandegarantier | Ingen uttrycklig startpunkt. Bedömningen inleds "så snart som möjligt efter det att en ansökan gjorts" (20.2) | [APR art. 20](../vulnerable-persons/articles/apr-020.md) |
+| 30 dagar — bedömning av särskilda mottagandebehov. Samordnas den med APR 20 gäller APR:s frist | Ansökan **gjordes** | Mottagandedirektivet art. 25.1 |
+| 15 arbetsdagar (+10) — företrädare för ensamkommande barn | Ansökan **görs** (APR), **lämnas in** (AMMR) | APR art. 23.2 b, AMMR art. 23.2 b, mottagandedirektivet art. 27.1 |
+| Skälig tid före överföring — uppgifter om särskilda behov och hälsa | Överföringen | [AMMR art. 48, 50](../../domains/responsibility/articles/ammr-048.md) |
+
+**Byte av förfarande och frist**
+
+| Process | Vad sårbarhet gör | Effekt på frister | Källa | Process |
+|---------|-------------------|-------------------|-------|---------|
+| Screening | Preliminär sårbarhetskontroll. Ensamkommande barn får en företrädare | Ingen. Fynden följer med i screeningformuläret | Screening 12, 13, 17 | [PROC-SCR-001](../../domains/screening/processes/screening-at-external-border.md#alternativt-flode-tecken-pa-sarbarhet-eller-sarskilda-behov) |
+| Registrering vid kris | Ansökningar från personer med särskilda mottagandebehov och från barn ska registreras först | Inom krisfristen på 4 veckor | Kris 10.2 | [PROC-CRI-001](../../domains/crisis/processes/activate-crisis-measures.md#alternativt-flode-sarbara-personer-och-barn) |
+| Påskyndat förfarande | Kan stödet inte ges ska förfarandet inte tillämpas eller avbrytas. Underåriga bara på grunderna i 42.3 | **3 månader blir 6 (+6)** | APR 21.2, 42.3 | [PROC-ASY-001](../../domains/asylum-procedure/processes/examine-an-application.md#alternativt-flode-sarskilda-forfarandegarantier) |
+| Prioritet i prövningen | Får prioriteras. Vid kris ska den prioriteras | Ingen ny frist | APR 34.5 b, Kris 11.5 | [Prioritet](../priority/README.md) |
+| Gränsförfarandet | Inte tillämpas eller avbrytas vid särskilda behov, medicinska skäl eller när förvarsvillkoren inte uppfylls. Ensamkommande barn bara vid säkerhetshot | **12 veckor blir ordinarie prövning** (6 + 6 månader) och inresa | APR 53.1–53.2 | [PROC-BRD-001](../../domains/border-procedure/processes/asylum-border-procedure.md#alternativt-flode-undantag-for-sarbara-och-barn-art-53) |
+| Gränsförfarandet vid kris | Barn under 12 år med familj och sårbara undantas, eller förfarandet avbryts för dem. Medicinska skäl stoppar undantagen | **18 veckor** gäller inte personen | Kris 11.7, 11.9 | [PROC-CRI-001](../../domains/crisis/processes/activate-crisis-measures.md#alternativt-flode-sarbara-personer-och-barn) |
+| Ansvar | Ensamkommande barn: framställan ska göras även efter fristen, fram till första beslut i sak | Fristen på 2 (1) månader **stänger inte** ärendet | AMMR 39.1 fjärde st. | [PROC-RES-001](../../domains/responsibility/processes/determine-responsible-member-state.md#alternativt-flode-ensamkommande-barn-efter-fristen) |
+| Överföring | Medicinska hinder kan förlänga fristen. Information om behov skickas före överföring | **6 månader blir högst 3 år** | AMMR 46.2, 48, 50 | [PROC-RES-001](../../domains/responsibility/processes/determine-responsible-member-state.md#alternativt-flode-medicinska-hinder-mot-overforing) |
+| Omfördelning | Sårbara personer ska övervägas först | Ingen | AMMR 60.4, Kris 8.2 | [PROC-SOL-001](../../domains/solidarity/processes/relocation.md#alternativt-flode-sarbara-personer-forst) |
+| Mottagande | Bedömning av mottagandebehov, anpassat boende, hänsyn vid nedsättning | 30 dagar | Mottagandedirektivet 24–28, 23.4 | [Mottagande](#mottagande) |
+| Förvar av sökande | Inget förvar vid allvarlig hälsorisk. Barn bara som sista utväg | Barn **72 + 72 timmar** (UtlL 10:13) | Mottagandedirektivet 10.3, 13 | [PROC-DET-001](../detention/processes/detention-lifecycle.md) |
+| Förvar inför återvändande | Hänsyn till sårbarhet. Barn och familjer bara som sista utväg | Barn i förvar prövas minst **var tredje månad** (från 17 okt 2027) | 2008/115 art. 16.3, 17; RR 29.5, 31.2, 32.4, 33 | [PROC-RTN-002](../../domains/return/processes/return-detention.md#alternativt-flode-sarbara-personer-och-barn) |
+| Återvändande | Åtgärder mot avvikande ska vara förenliga med särskilda behov. Påverkar återvändandestöd | Ingen egen frist | RR 20.2, 36, 44 | [PROC-RTN-001](../../domains/return/processes/return-procedure.md#alternativa-floden) |
+
+> **För ett system:** ett konstaterat behov är en **händelse** som kan byta förfarande. Då slutar gränsförfarandets 12 veckor eller det påskyndade förfarandets 3 månader att gälla, och ordinarie prövning (APR art. 35.4) tar vid. Texten säger inte uttryckligen om 6 månader då räknas från inlämnandet eller från bytet. APR art. 42.2, som gäller byte på grund av komplexitet, hänvisar till art. 35.4, och den fristen räknas från inlämnandet. Barn som är 6 år eller äldre lämnar biometri till Eurodac, men det är en åldersgräns och inte en sårbarhetsregel.
+
 ### Vid kris (undantag)
 
 | Tidsfrist | Ordinarie | Vid kris | Regel |

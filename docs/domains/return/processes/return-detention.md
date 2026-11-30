@@ -52,6 +52,14 @@ Startpunkten för förvarsperioden och för prövningsintervallen anges inte i f
 
 ---
 
+## Alternativt flöde — sårbara personer och barn
+
+- Medlemsstaten ska beakta om personen är **sårbar** när den hålls i förvar ([RR art. 29.5](../articles/rr-029.md)). Särskild uppmärksamhet ska fästas vid sårbara personers behov, och akutsjukvård och nödvändig behandling ska ges ([RR art. 32.4](../articles/rr-032.md), [RULE-RR-032-001](../rules/rule-rr-032-001.md)).
+- **Ensamkommande barn och familjer med underåriga** får hållas i förvar bara som en sista utväg och för kortast lämpliga tid, med hänsyn till barnets bästa ([RR art. 33.1](../articles/rr-033.md), [RULE-RR-033-001](../rules/rule-rr-033-001.md)). Förvar av ensamkommande barn prövas minst var tredje månad (art. 31.2).
+- Fram till 17 oktober 2027 gäller direktiv 2008/115/EG art. 16.3 och 17.1 med samma innehåll, och utlänningslagen 10 kap. 13 § (barn högst 72 + 72 timmar). Se [Förvar](../../../shared/detention/README.md).
+
+---
+
 ## Regler
 
 - [RULE-RR-023-001](../rules/rule-rr-023-001.md), [RULE-RR-023-002](../rules/rule-rr-023-002.md) — Alternativ till förvar

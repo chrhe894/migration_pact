@@ -30,9 +30,21 @@ Källa: [`asylum-border-procedure.pu`](../diagrams/asylum-border-procedure.pu)
 
 ---
 
-## Alternativt flöde — undantag (art. 53)
+## Alternativt flöde — undantag för sårbara och barn (art. 53)
 
-Om sökanden har särskilda behov som inte kan tillgodoses, är ensamkommande barn (ej säkerhetshot), eller behöver medicinsk vård: gränsförfarandet avbryts, sökanden tillåts resa in, reguljärt förfarande tar vid ([RULE-APR-053-001](../rules/rule-apr-053-001.md)).
+Gränsförfarandet får inte tillämpas, eller ska upphöra, i varje skede av förfarandet om ([APR art. 53.2](../articles/apr-053.md), [RULE-APR-053-001](../rules/rule-apr-053-001.md)):
+
+- a) grunderna för att neka prövning eller för påskyndat förfarande inte gäller eller inte längre gäller,
+- b) nödvändigt stöd inte kan ges till sökande med **särskilda mottagandebehov**, inbegripet underåriga, på platserna för gränsförfarandet,
+- c) nödvändigt stöd inte kan ges till sökande i behov av **särskilda förfarandegarantier** på dessa platser,
+- d) det finns relevanta **medicinska skäl**, inklusive psykisk hälsa,
+- e) garantierna och förhållandena för förvar i mottagandedirektivet art. 10–13 inte är uppfyllda och förfarandet inte kan genomföras utan förvar.
+
+Då ska sökanden tillåtas resa in och prövas i lämpligt förfarande enligt kapitel III. **Ensamkommande barn** prövas i gränsförfarandet bara om de anses vara en fara för säkerheten eller allmän ordning (art. 53.1 med 42.3 b). Råder tvivel om åldern ska en åldersbedömning göras omgående.
+
+**Effekt på fristen:** tolvveckorsfristen (art. 51.2) slutar gälla. Ordinarie frister i art. 35 gäller i stället. Vid kris gäller även [krisförordningen art. 11.7 och 11.9](../../crisis/articles/crisis-011.md), se [PROC-CRI-001](../../crisis/processes/activate-crisis-measures.md).
+
+> **Ändrat innehåll (2026-09):** flödet räknade tidigare inte upp alla fem grunderna. Grund a och e saknades, och grund d beskrevs som "behöver medicinsk vård" i stället för medicinska skäl.
 
 ---
 
@@ -44,7 +56,9 @@ Om statens kapacitet uppnåtts: obligatorisk tillämpning av vissa grunder upph�
 
 ## Alternativt flöde — 12 veckor passerar utan beslut
 
-Sökanden tillåts resa in. Ärendet övergår till reguljärt förfarande.
+Sökanden tillåts resa in, utom när gränsförfarandet för återvändande enligt förordning 2024/1349 art. 4 är tillämpligt ([APR art. 51.2](../articles/apr-051.md)). Ärendet övergår till reguljärt förfarande.
+
+> **Rättelse (2026-09):** undantaget för gränsförfarandet för återvändande saknades.
 
 ---
 

@@ -36,6 +36,20 @@ Om grunder enligt artikel 42 föreligger ska förfarandet påskyndas ([RULE-APR-
 
 ---
 
+## Alternativt flöde — särskilda förfarandegarantier
+Bedömningen av om sökanden behöver särskilda förfarandegarantier ska vara klar inom **30 dagar** ([APR art. 20.3](../../../shared/vulnerable-persons/articles/apr-020.md)). Om sökanden behöver stöd som inte kan ges i det påskyndade förfarandet ska myndigheten **inte tillämpa eller avbryta** det ([APR art. 21.2](../../../shared/vulnerable-persons/articles/apr-021.md)). Särskild uppmärksamhet ska ägnas åt personer som utsatts för tortyr, våldtäkt eller andra allvarliga former av våld.
+
+**Effekt på fristen:** prövningen fortsätter som ordinarie prövning i sak. Fristen på 3 månader (art. 35.3) ersätts av 6 månader, som kan förlängas med 6 (art. 35.4–35.5). Förordningen säger inte uttryckligen från vilken dag 6 månader räknas vid bytet. Art. 42.2, som gäller byte på grund av komplexitet, hänvisar till art. 35.4, och den fristen räknas från inlämnandet.
+
+---
+## Alternativt flöde — underåriga i påskyndat förfarande
+Påskyndat förfarande får tillämpas på underåriga bara på de grunder som anges i [APR art. 42.3](../articles/apr-042.md), bland annat säkert ursprungsland, fara för säkerheten och efterföljande ansökan som inte avvisas. Övriga grunder i art. 42.1 gäller inte för underåriga.
+
+---
+## Alternativt flöde — prioritet
+Prövningen **får** prioriteras för sökande med särskilda mottagandebehov eller behov av särskilda förfarandegarantier, särskilt ensamkommande barn ([APR art. 34.5 b](../articles/apr-034.md)). Vid kris **ska** den prioriteras (krisförordningen art. 11.5). Prioritet ändrar inte fristerna. Se [Prioritet i handläggningen](../../../shared/priority/README.md).
+
+---
 ## Alternativt flöde — uttryckligt återkallande
 
 Om sökanden uttryckligen återkallar sin ansökan avbryts prövningen och ett beslut fattas om att ansökan är uttryckligen återkallad.
