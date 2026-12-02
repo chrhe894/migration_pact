@@ -287,11 +287,126 @@ FRIST
 ORDNING = ["Screening", "Registrering", "Eurodac", "Ansvar", "Solidaritet", "Asylförfarande",
            "Gränsförfarande", "Återvändande vid gräns"]
 
+# Kort fras för en ny startpunkt, används i namnet på en härledd frist
+NYSTART = {
+    "S-TRÄFF": "efter träff", "S-FÖRVAR": "efter förvarstagandet", "S-REG": "från registreringen",
+    "S-UNDERR": "efter underrättelse", "S-TILLG": "när personen åter är tillgänglig",
+    "S-SLUTBESL": "efter slutligt beslut om överklagandet", "S-SUSPSLUT": "när suspensiv verkan upphör",
+    "S-HINDSLUT": "efter att hälsohindret undanröjts",
+}
+ATTR = {}
+TILL_MÅN = {"månader": 1, "år": 12}
+TILL_DAG = {"dagar": 1, "veckor": 7}
+TILL_TIM = {"timmar": 1, "dagar": 24}
+
+
+def diff(a, b):
+    """b - a i gemensam enhet, eller None."""
+    if a[1] == b[1]:
+        return [b[0] - a[0], a[1]]
+    for tab, unit in ((TILL_MÅN, "månader"), (TILL_DAG, "dagar"), (TILL_TIM, "timmar")):
+        if a[1] in tab and b[1] in tab:
+            return [b[0] * tab[b[1]] - a[0] * tab[a[1]], unit]
+    if a[1] == b[1]:
+        return [b[0] - a[0], a[1]]
+    return None
+
+
+def kort(x):
+    return dur(x).replace("månader", "mån").replace("månad", "mån")
+
+
+def abc(f, a, H, own=False):
+    """Rader b–d i formatet: b. förlängning/förkortning, c. max, d. krav."""
+    base, s, typ = f["längd"], a["sätt"], a["typ"]
+    if own:
+        b, c = "ny frist (egen rad)", f"max {kort(a['längd'])}"
+    elif s == "TILLÄGG":
+        tot = diff([0, base[1]], [base[0], base[1]])
+        b = f"förlängning {kort(a['längd'])}"
+        d = diff([0, a["längd"][1]], a["längd"])
+        same = base[1] == a["längd"][1]
+        c = f"max {kort([base[0] + a['längd'][0], base[1]])}" if same else f"max {kort(base)} + {kort(a['längd'])}"
+    elif s in ("ERSÄTT", "SAMMA"):
+        ny = a["längd"]
+        if typ == "UPPSKJUTANDE":
+            b = "förlängning 0"
+        elif typ in ("FÖRKORTNING",):
+            b = f"förkortning till {kort(ny)}"
+        elif typ == "FRYSNING":
+            b = f"ny frist {kort(ny)}"
+        elif typ == "FÖRFARANDEBYTE":
+            b = f"byte av förfarande, ny frist {kort(ny)}"
+        else:
+            dd = diff(base, ny)
+            b = f"förlängning {kort(dd)}" if dd and dd[0] > 0 else f"förlängning till {kort(ny)}"
+        c = f"max {kort(ny)}"
+        if a.get("till"):
+            c += f", eller till: {H[a['till']].lower()}"
+    elif s == "TILL_HÄNDELSE":
+        b = "förlängning 0" if typ == "FÖLJD_UTEBLIR" else "förlängning till händelse"
+        c = f"max till: {H[a['till']][0].lower()}{H[a['till']][1:]}"
+    elif s == "ENLIGT_AVTAL":
+        b, c = "förkortning enligt avtal", "max enligt avtal"
+    else:
+        b, c = "förlängning 0", "oförändrad"
+        if a.get("till"):
+            c = f"oförändrad. Verkställighet väntar till: {H[a['till']][0].lower()}{H[a['till']][1:]}"
+    d = a.get("d") or a.get("krav", "")
+    if typ == "FÖLJD_UTEBLIR":
+        d = ("Följden inträder inte. " + d).strip()
+    if typ == "INGEN_PÅVERKAN":
+        d = ("Ingen förlängning tillåten. " + d).strip()
+    if a.get("utesluter"):
+        d = (d + ". " if d else "") + "Inte i kombination med: " + ", ".join(ATTR[x]["namn"] for x in a["utesluter"])
+    d = d.rstrip(". ")
+    return b, c, d
+
 
 def work_page(d):
-    """Arbetssida i samma stil som tmp-forlangning-frysning-per-doman.md."""
+    """Enkel arbetssida: en rad per frist, villkoren som numrerad lista.
+
+    En åtgärd med ny startpunkt blir en egen frist (rad med bokstav)."""
+    A, H = d["attribut"], d["händelser"]
+    ATTR.update(A)
     fr = sorted(d["frister"], key=lambda f: (ORDNING.index(f["process"][0]), ORDNING.index(f["process"][1])))
-    A = d["attribut"]
+    rows = []
+    for n, f in enumerate(fr, 1):
+        fstarts = starts(f["start"])
+        same, own = [], []
+        for a in f["åtgärder"]:
+            if a.get("ny_start") and a["ny_start"] not in fstarts:
+                own.append(a)
+            else:
+                same.append(a)
+        rows.append((str(n), f, same, None))
+        # gruppera egna frister per (ny_start, typ, sätt, längd)
+        groups = OrderedDict()
+        for a in own:
+            k = (a["ny_start"], a["typ"], a["sätt"], tuple(a.get("längd", [])), tuple(a["attribut"][:-1]) if len(a["attribut"]) > 1 else ())
+            groups.setdefault(k, []).append(a)
+        for i, (k, al) in enumerate(groups.items()):
+            rows.append((f"{n}{'abcdefghij'[i]}", f, al, k[0]))
+
+    def villkor(f, al, own=False):
+        # slå ihop åtgärder med samma effekt till en punkt
+        g = OrderedDict()
+        for a in al:
+            b, c, dd = abc(f, a, H, own)
+            key = (a["typ"], b, c, dd, a["källa"])
+            g.setdefault(key, []).append(a)
+        out = []
+        for i, ((typ, b, c, dd, källa), group) in enumerate(g.items(), 1):
+            names = []
+            for a in group:
+                names.append(" + ".join(A[x]["namn"] for x in a["attribut"]))
+            utl = UTL[group[0]["utlöses"]].lower()
+            item = [f"**{i}. {esc(', '.join(dict.fromkeys(names)))}** ({esc(källa)}, {utl})", "a. start *", f"b. {esc(b)}", f"c. {esc(c)}"]
+            if dd:
+                item.append(f"d. {esc(dd)}")
+            out.append("<br>".join(item))
+        return "<br><br>".join(out) if out else "—"
+
     o = ["""---
 search:
   exclude: true
@@ -299,54 +414,49 @@ search:
 
 # Fristmodell (arbetssida)
 
-> **Tillfällig arbetssida.** Sidan finns inte i menyn och är utesluten från sökningen. Den genereras av `scripts/gen-fristmodell.py` från `data/fristmodell.yaml`, så ändringar här skrivs över.
-> Kolumner markerade med * är förifyllda. Övriga kolumner är tomma för ifyllnad.
-> Fullständig beskrivning: [Fristmodell med åtgärdsattribut](concepts/fristmodell.md). Den gamla arbetssidan finns kvar: [Förlängning, frysning och förkortning per domän](tmp-forlangning-frysning-per-doman.md).
+> **Tillfällig arbetssida.** Sidan finns inte i menyn och är utesluten från sökningen. Den genereras av `scripts/gen-fristmodell.py` från `data/fristmodell.yaml`, så ändringar här skrivs över. Fyll gärna i de tomma kolumnerna här och skicka dem till mig, så flyttar jag in dem i YAML-filen.
+> Den gamla arbetssidan finns kvar: [Förlängning, frysning och förkortning per domän](tmp-forlangning-frysning-per-doman.md).
 
-**Så är sidan uppbyggd**
+**Så läses tabellen**
 
-- **Frister:** varje frist står en gång, med ordinarie längd, startpunkt och följd. Raderna följer [livscykeln](../../CASE_LIFECYCLE.md) efter var fristen startar.
-- **Åtgärdsmeny:** för varje frist de åtgärder som kan ändra den. *Åtgärdsattribut* är skälet. *Ny startpunkt* är tom när fristen räknas från sin ordinarie startpunkt.
-- **Åtgärdsattribut:** katalog med koder. *Omfattning* anger på vilken nivå ett läge gäller, till exempel om ett högt tryck kan gälla en region.
+- **En rad per frist.** Raderna följer [livscykeln](../../CASE_LIFECYCLE.md) efter var fristen startar.
+- **Ny startpunkt blir en egen frist.** Den står på en rad med bokstav under fristen den ersätter, till exempel 20a. Kolumnen *Ersätter* visar vilken.
+- **Villkor** är en numrerad lista. Varje punkt har formatet:
+    - rubrik: skälet (åtgärdsattribut), källa och vem som utlöser
+    - a. start * (startpunkten står i kolumnen *Aktivitet - start*)
+    - b. förlängning eller förkortning
+    - c. max
+    - d. krav eller bevakning
+- **Förlängning 0** betyder att fristen inte får en fast förlängning, men att taket i c gäller.
 
-## Frister
-
-| # | Status | Processlista - start * | Processlista stopp * | Kortnamn * | Ordinarie frist * | Startpunkt * | Följd om fristen passeras * | Åtgärder * | Aktivitet - start | Aktivitet - stopp | Flöde - start | Händelse - start | Flöde - stopp | Händelse - stopp |
-|---|--------|------------------------|----------------------|------------|-------------------|--------------|-----------------------------|------------|-------------------|-------------------|---------------|------------------|---------------|------------------|"""]
-    for f in fr:
-        st = " eller ".join(code(x) for x in starts(f["start"]))
-        n = len(f["åtgärder"])
-        o.append(f"| {f['id']} | | {f['process'][0]} | {f['process'][1]} | {esc(f['namn'])} ({esc(f['källa'])}) | {dur(f['längd'])} | {st} | {esc(f['följd'])} | {n if n else '—'} | | | | | | |")
+| # | Status | Processlista - start * | Processlista stopp * | Kortnamn * | Tidsfrist * | Startpunkt * | Ersätter * | Villkor * | Följd om fristen passeras * | Aktivitet - start | Aktivitet - stopp | Flöde - start | Händelse - start | Flöde - stopp | Händelse - stopp | Typ * |
+|---|--------|------------------------|----------------------|------------|-------------|--------------|------------|-----------|-----------------------------|-------------------|-------------------|---------------|------------------|---------------|------------------|-------|"""]
+    parent = {}
+    for nr, f, al, ns in rows:
+        if ns is None:
+            parent[f["id"]] = nr
+            st = " eller ".join(esc(d["startpunkter"][x]) for x in starts(f["start"]))
+            namn = f"{esc(f['namn'])} ({esc(f['källa'])})"
+            tid = kort(f["längd"])
+            ers = ""
+            typ = "Ordinarie"
+            följd = esc(f["följd"])
+        else:
+            a0 = al[0]
+            st = esc(d["startpunkter"][ns])
+            namn = f"{esc(f['namn'])} {NYSTART.get(ns, '')} ({esc(a0['källa'])})"
+            tid = ("högst " if a0.get("högst") else "") + kort(a0["längd"])
+            ers = parent[f["id"]]
+            typ = "Ny frist (" + TYP[a0["typ"]].lower() + ")"
+            följd = esc(a0.get("följd", f["följd"]))
+            if a0.get("återgång"):
+                följd += ". Därefter gäller fristen i rad " + parent[f["id"]] + " igen"
+        o.append(f"| {nr} | | {f['process'][0]} | {f['process'][1]} | {namn} | {tid} | {st} | {ers} | {villkor(f, al, ns is not None)} | {följd} | | | | | | | {typ} |")
     o.append("")
-    o.append("## Åtgärdsmeny")
-    o.append("")
-    o.append("| Frist * | Åtgärdsattribut * | Typ * | Ny frist * | Ny startpunkt * | Utlöses * | Omfattning * | Krav * | Källa * | Tidigare rad * |")
-    o.append("|---------|-------------------|-------|------------|-----------------|---------|--------------|--------|---------|----------------|")
-    for f in fr:
-        for a in f["åtgärder"]:
-            attr = " + ".join(code(x) for x in a["attribut"])
-            omf = "; ".join(dict.fromkeys(A[x].get("omfattning", "Ärendet") for x in a["attribut"]))
-            krav = a.get("krav", "")
-            if a.get("utesluter"):
-                krav = (krav + ". " if krav else "") + "Inte med " + ", ".join(code(x) for x in a["utesluter"])
-            o.append(f"| {f['id']} | {attr} | {TYP[a['typ']]} | {esc(ny_frist(f, a))} | {code(a['ny_start']) if a.get('ny_start') else ''} | {UTL[a['utlöses']]} | {esc(omf)} | {esc(krav)} | {esc(a['källa'])} | {esc(a.get('tidigare', ''))} |")
-    o.append("")
-    o.append("## Åtgärdsattribut")
-    o.append("")
-    o.append("| Kod * | Namn * | Slag * | Omfattning * | Beskrivning * |")
-    o.append("|-------|--------|--------|--------------|---------------|")
-    for k, v in A.items():
-        o.append(f"| {code(k)} | {esc(v['namn'])} | {v['slag']} | {esc(v.get('omfattning', 'Ärendet'))} | {esc(v['beskrivning'])} |")
-    o.append("")
-    o.append("## Startpunkter och händelser")
-    o.append("")
-    o.append("| Kod * | Betydelse * |")
-    o.append("|-------|-------------|")
-    for k, v in list(d["startpunkter"].items()) + list(d["händelser"].items()):
-        o.append(f"| {code(k)} | {esc(v)} |")
+    o.append(f"{len(rows)} rader: {len(fr)} ordinarie frister och {len(rows) - len(fr)} frister med ny startpunkt.")
     o.append("")
     WORK.write_text("\n".join(o), encoding="utf-8")
-    print(f"{WORK.relative_to(ROOT)}: arbetssida")
+    print(f"{WORK.relative_to(ROOT)}: {len(rows)} rader")
 
 
 if __name__ == "__main__":

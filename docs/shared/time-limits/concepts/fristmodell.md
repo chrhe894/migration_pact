@@ -97,12 +97,12 @@ FRIST
 | `SÅRBAR` | Särskilda behov | Nödvändigt stöd kan inte ges till sökande med särskilda mottagandebehov eller behov av särskilda förfarandegarantier, eller det finns medicinska skäl | Ärende | [F-APR-35-3](#f-apr-35-3), [F-APR-51-2](#f-apr-51-2) |
 | `OMFÖRD` | Omfördelad | Personen har omfördelats enligt AMMR 67.11 till en stat som tillämpar gränsförfarandet | Ärende | [F-APR-51-2](#f-apr-51-2) |
 | `ANSVSTAT` | Utfärdad av ansvarig stat | Sökandehandlingen utfärdas av den ansvariga medlemsstaten | Ärende | [F-APR-29-9](#f-apr-29-9) |
-| `OSÄKURSPR` | Osäkert ursprungsland | Osäkra förhållanden i ursprungslandet som väntas vara tillfälliga gör att beslut inte rimligen kan fattas i tid | Ärende | [F-APR-35-4](#f-apr-35-4) |
+| `OSÄKURSPR` | Uppskjutet ärende | Osäkra förhållanden i ursprungslandet som väntas vara tillfälliga gör att beslut inte rimligen kan fattas i tid | Ärende | [F-APR-35-4](#f-apr-35-4) |
 | `TSKYDD` | Tillfälligt skydd består | Det tillfälliga skyddet varar fortfarande | Ärende | [F-EUR-29-9](#f-eur-29-9) |
-| `MASSINFL` | Oproportionellt många ansökningar | Oproportionellt stort antal ansökningar inom samma tid, så att fristen inte kan hållas. Inte kris, inget EU-beslut | Läge | [F-AMMR-23](#f-ammr-23), [F-APR-23](#f-apr-23), [F-APR-27](#f-apr-27), [F-APR-28](#f-apr-28), [F-APR-35-1](#f-apr-35-1), [F-APR-35-4](#f-apr-35-4), [F-RCD-27](#f-rcd-27) |
+| `MASSINFL` | Högt tryck | Oproportionellt stort antal ansökningar inom samma tid, så att fristen inte kan hållas. Inte kris, inget EU-beslut | Läge | [F-AMMR-23](#f-ammr-23), [F-APR-23](#f-apr-23), [F-APR-27](#f-apr-27), [F-APR-28](#f-apr-28), [F-APR-35-1](#f-apr-35-1), [F-APR-35-4](#f-apr-35-4), [F-RCD-27](#f-rcd-27) |
 | `EXCEPT` | Andra exceptionella situationer | Andra exceptionella situationer än ett oproportionellt stort antal ansökningar. Texten ger inga exempel. Gäller bara företrädare för ensamkommande barn | Läge | [F-AMMR-23](#f-ammr-23), [F-APR-23](#f-apr-23), [F-RCD-27](#f-rcd-27) |
-| `KOMPLEX` | Komplext ärende | Komplexa faktiska eller rättsliga omständigheter | Ärende | [F-AMMR-67-9](#f-ammr-67-9), [F-APR-35-1](#f-apr-35-1), [F-APR-35-4](#f-apr-35-4), [F-APR-35-3](#f-apr-35-3) |
-| `SÖKFÖRS` | Sökandens försummelse | Förseningen kan uppenbart och enbart hänföras till att sökanden inte fullgjort sina skyldigheter enligt APR art. 9 | Ärende | [F-APR-35-1](#f-apr-35-1), [F-APR-35-4](#f-apr-35-4) |
+| `KOMPLEX` | Komplexitet | Komplexa faktiska eller rättsliga omständigheter | Ärende | [F-AMMR-67-9](#f-ammr-67-9), [F-APR-35-1](#f-apr-35-1), [F-APR-35-4](#f-apr-35-4), [F-APR-35-3](#f-apr-35-3) |
+| `SÖKFÖRS` | Sökande ej fullgjort | Förseningen kan uppenbart och enbart hänföras till att sökanden inte fullgjort sina skyldigheter enligt APR art. 9 | Ärende | [F-APR-35-1](#f-apr-35-1), [F-APR-35-4](#f-apr-35-4) |
 | `MÅNGAÄR` | Många ärenden samtidigt | Ett stort antal ärenden behöver kontrolleras samtidigt (omfördelning) | Läge | [F-AMMR-67-9](#f-ammr-67-9) |
 | `TEKNIK` | Tekniska problem | Allvarliga tekniska problem. Förlängningen används för att genomföra nationella kontinuitetsplaner | Läge | [F-EUR-15](#f-eur-15), [F-EUR-22](#f-eur-22), [F-EUR-23](#f-eur-23), [F-EUR-24](#f-eur-24), [F-EUR-26](#f-eur-26) |
 | `PLÖTSL` | Plötslig tillströmning | Plötslig tillströmning vid sök och räddning. Anmäls till kommissionen och övriga medlemsstater | Läge | [F-EUR-24](#f-eur-24) |
@@ -248,9 +248,9 @@ Varianter: ÖVERT eller ÅTERT avgör startpunkten (S-GODT eller S-BEKR). UT ell
 |----------|-----|----------|---------------|---------|------|-------|-------|--------------|
 | `FRIHETSB` | Förlängning | högst 1 år | Oförändrad | Myndigheten beslutar | **Oklart:** Texten säger inte om förlängningen till ett år kan kombineras med förlängningen till tre år | Som fristen | AMMR 46.2 | 15a–15d |
 | `AVVIK` | Förlängning | högst 3 år | `S-UNDERR` | Myndigheten beslutar | Underrättelse till den ansvariga staten utan dröjsmål och inom sexmånadersperioden (2025/2055 art. 28.2–28.3) | Som fristen | AMMR 46.2 | 16a–16d |
-| `MOTST` | Förlängning | högst 3 år | `S-UNDERR` | Myndigheten beslutar | Som AVVIK | Som fristen | AMMR 46.2 | 16a–16d |
-| `AVSIKT` | Förlängning | högst 3 år | `S-UNDERR` | Myndigheten beslutar | Som AVVIK | Som fristen | AMMR 46.2 | 16a–16d |
-| `MEDICIN` | Förlängning | högst 3 år | `S-UNDERR` | Myndigheten beslutar | Som AVVIK | Som fristen | AMMR 46.2 | 16a–16d |
+| `MOTST` | Förlängning | högst 3 år | `S-UNDERR` | Myndigheten beslutar | Underrättelse till den ansvariga staten utan dröjsmål och inom sexmånadersperioden (2025/2055 art. 28.2–28.3) | Som fristen | AMMR 46.2 | 16a–16d |
+| `AVSIKT` | Förlängning | högst 3 år | `S-UNDERR` | Myndigheten beslutar | Underrättelse till den ansvariga staten utan dröjsmål och inom sexmånadersperioden (2025/2055 art. 28.2–28.3) | Som fristen | AMMR 46.2 | 16a–16d |
+| `MEDICIN` | Förlängning | högst 3 år | `S-UNDERR` | Myndigheten beslutar | Underrättelse till den ansvariga staten utan dröjsmål och inom sexmånadersperioden (2025/2055 art. 28.2–28.3) | Som fristen | AMMR 46.2 | 16a–16d |
 | `TILLGÄNG` | Förlängning | 3 månader | `S-TILLG` | Gäller direkt | **Oklart:** Texten hänvisar till perioden i punkt 1 (sex månader). Den säger inte om regeln också gäller när en förlängd frist närmar sig slutet | Som fristen | AMMR 46.2 andra st. | — |
 | `SUSP` | Frysning | 6 månader på nytt | `S-SLUTBESL` | Domstol | — | Som fristen | AMMR 46.1 | 17a–17d |
 | `SUSPBEG` | Uppskjutande | till `H-DOMSUSP` | Oförändrad | Domstol | Överföring får inte verkställas förrän domstolen beslutat, inom en månad. Fristen löper under tiden. Avslås begäran blir det ingen ny startpunkt | Som fristen | AMMR 43.3 | — |

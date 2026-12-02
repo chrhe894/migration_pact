@@ -89,13 +89,13 @@ attribut:
   SÅRBAR: {namn: Särskilda behov, beskrivning: "Nödvändigt stöd kan inte ges till sökande med särskilda mottagandebehov eller behov av särskilda förfarandegarantier, eller det finns medicinska skäl", slag: Ärende}
   OMFÖRD: {namn: Omfördelad, beskrivning: Personen har omfördelats enligt AMMR 67.11 till en stat som tillämpar gränsförfarandet, slag: Ärende}
   ANSVSTAT: {namn: Utfärdad av ansvarig stat, beskrivning: Sökandehandlingen utfärdas av den ansvariga medlemsstaten, slag: Ärende}
-  OSÄKURSPR: {namn: Osäkert ursprungsland, beskrivning: Osäkra förhållanden i ursprungslandet som väntas vara tillfälliga gör att beslut inte rimligen kan fattas i tid, slag: Ärende}
+  OSÄKURSPR: {namn: Uppskjutet ärende, beskrivning: Osäkra förhållanden i ursprungslandet som väntas vara tillfälliga gör att beslut inte rimligen kan fattas i tid, slag: Ärende}
   TSKYDD: {namn: Tillfälligt skydd består, beskrivning: Det tillfälliga skyddet varar fortfarande, slag: Ärende}
   # Lägen för myndigheten eller staten
-  MASSINFL: {namn: Oproportionellt många ansökningar, beskrivning: "Oproportionellt stort antal ansökningar inom samma tid, så att fristen inte kan hållas. Inte kris, inget EU-beslut", slag: Läge, omfattning: "Verksamhetsbeslut: nationellt, region eller enhet. Texten säger inte vilken nivå"}
+  MASSINFL: {namn: Högt tryck, beskrivning: "Oproportionellt stort antal ansökningar inom samma tid, så att fristen inte kan hållas. Inte kris, inget EU-beslut", slag: Läge, omfattning: "Verksamhetsbeslut: nationellt, region eller enhet. Texten säger inte vilken nivå"}
   EXCEPT: {namn: Andra exceptionella situationer, beskrivning: "Andra exceptionella situationer än ett oproportionellt stort antal ansökningar. Texten ger inga exempel. Gäller bara företrädare för ensamkommande barn", slag: Läge, omfattning: "Verksamhetsbeslut: nationellt, region eller enhet. Texten säger inte vilken nivå"}
-  KOMPLEX: {namn: Komplext ärende, beskrivning: Komplexa faktiska eller rättsliga omständigheter, eller särskilt komplicerad granskning, slag: Ärende}
-  SÖKFÖRS: {namn: Sökandens försummelse, beskrivning: Förseningen kan uppenbart och enbart hänföras till att sökanden inte fullgjort sina skyldigheter enligt APR art. 9, slag: Ärende}
+  KOMPLEX: {namn: Komplexitet, beskrivning: Komplexa faktiska eller rättsliga omständigheter, eller särskilt komplicerad granskning, slag: Ärende}
+  SÖKFÖRS: {namn: Sökande ej fullgjort, beskrivning: Förseningen kan uppenbart och enbart hänföras till att sökanden inte fullgjort sina skyldigheter enligt APR art. 9, slag: Ärende}
   MÅNGAÄR: {namn: Många ärenden samtidigt, beskrivning: Ett stort antal ärenden behöver kontrolleras samtidigt (omfördelning), slag: Läge, omfattning: "Omfördelningsstaten"}
   TEKNIK: {namn: Tekniska problem, beskrivning: Allvarliga tekniska problem. Förlängningen används för att genomföra nationella kontinuitetsplaner, slag: Läge, omfattning: "System eller medlemsstat (nationell kontinuitetsplan)"}
   PLÖTSL: {namn: Plötslig tillströmning, beskrivning: Plötslig tillströmning vid sök och räddning. Anmäls till kommissionen och övriga medlemsstater, slag: Läge, omfattning: "Medlemsstaten, under den period som anmälts"}
@@ -205,9 +205,9 @@ frister:
     åtgärder:
       - {attribut: [FRIHETSB], typ: FÖRLÄNGNING, sätt: ERSÄTT, längd: [1, år], högst: true, utlöses: MYNDIGHET, källa: AMMR 46.2, oklart: "Texten säger inte om förlängningen till ett år kan kombineras med förlängningen till tre år", tidigare: 15a–15d}
       - {attribut: [AVVIK], typ: FÖRLÄNGNING, sätt: ERSÄTT, längd: [3, år], högst: true, ny_start: S-UNDERR, utlöses: MYNDIGHET, krav: "Underrättelse till den ansvariga staten utan dröjsmål och inom sexmånadersperioden (2025/2055 art. 28.2–28.3)", källa: AMMR 46.2, tidigare: 16a–16d}
-      - {attribut: [MOTST], typ: FÖRLÄNGNING, sätt: ERSÄTT, längd: [3, år], högst: true, ny_start: S-UNDERR, utlöses: MYNDIGHET, krav: "Som AVVIK", källa: AMMR 46.2, tidigare: 16a–16d}
-      - {attribut: [AVSIKT], typ: FÖRLÄNGNING, sätt: ERSÄTT, längd: [3, år], högst: true, ny_start: S-UNDERR, utlöses: MYNDIGHET, krav: "Som AVVIK", källa: AMMR 46.2, tidigare: 16a–16d}
-      - {attribut: [MEDICIN], typ: FÖRLÄNGNING, sätt: ERSÄTT, längd: [3, år], högst: true, ny_start: S-UNDERR, utlöses: MYNDIGHET, krav: "Som AVVIK", källa: AMMR 46.2, tidigare: 16a–16d}
+      - {attribut: [MOTST], typ: FÖRLÄNGNING, sätt: ERSÄTT, längd: [3, år], högst: true, ny_start: S-UNDERR, utlöses: MYNDIGHET, krav: "Underrättelse till den ansvariga staten utan dröjsmål och inom sexmånadersperioden (2025/2055 art. 28.2–28.3)", källa: AMMR 46.2, tidigare: 16a–16d}
+      - {attribut: [AVSIKT], typ: FÖRLÄNGNING, sätt: ERSÄTT, längd: [3, år], högst: true, ny_start: S-UNDERR, utlöses: MYNDIGHET, krav: "Underrättelse till den ansvariga staten utan dröjsmål och inom sexmånadersperioden (2025/2055 art. 28.2–28.3)", källa: AMMR 46.2, tidigare: 16a–16d}
+      - {attribut: [MEDICIN], typ: FÖRLÄNGNING, sätt: ERSÄTT, längd: [3, år], högst: true, ny_start: S-UNDERR, utlöses: MYNDIGHET, krav: "Underrättelse till den ansvariga staten utan dröjsmål och inom sexmånadersperioden (2025/2055 art. 28.2–28.3)", källa: AMMR 46.2, tidigare: 16a–16d}
       - {attribut: [TILLGÄNG], typ: FÖRLÄNGNING, sätt: ERSÄTT, längd: [3, månader], ny_start: S-TILLG, utlöses: DIREKT, källa: AMMR 46.2 andra st., oklart: "Texten hänvisar till perioden i punkt 1 (sex månader). Den säger inte om regeln också gäller när en förlängd frist närmar sig slutet"}
       - {attribut: [SUSP], typ: FRYSNING, sätt: SAMMA, längd: [6, månader], ny_start: S-SLUTBESL, utlöses: DOMSTOL, källa: AMMR 46.1, tidigare: 17a–17d}
       - {attribut: [SUSPBEG], typ: UPPSKJUTANDE, sätt: INGEN, till: H-DOMSUSP, utlöses: DOMSTOL, krav: "Överföring får inte verkställas förrän domstolen beslutat, inom en månad. Fristen löper under tiden. Avslås begäran blir det ingen ny startpunkt", källa: AMMR 43.3}
@@ -457,7 +457,7 @@ frister:
       - {attribut: [KOMPLEX], typ: FÖRLÄNGNING, sätt: TILLÄGG, längd: [6, månader], högst: true, utlöses: MYNDIGHET, källa: APR 35.5, tidigare: "20"}
       - {attribut: [SÖKFÖRS], typ: FÖRLÄNGNING, sätt: TILLÄGG, längd: [6, månader], högst: true, utlöses: MYNDIGHET, källa: APR 35.5, tidigare: "20"}
       - {attribut: [PÅSKYND], typ: FÖRKORTNING, sätt: ERSÄTT, längd: [3, månader], utlöses: DIREKT, källa: "APR 35.3, 42", tidigare: FK11}
-      - {attribut: [OSÄKURSPR], typ: UPPSKJUTANDE, sätt: ERSÄTT, längd: [21, månader], högst: true, utlöses: MYNDIGHET, krav: "Översyn av ursprungslandet minst var fjärde månad. Sökanden informeras om skälen. Kommissionen och asylbyrån informeras", källa: APR 35.7}
+      - {attribut: [OSÄKURSPR], typ: UPPSKJUTANDE, sätt: ERSÄTT, längd: [21, månader], högst: true, utlöses: MYNDIGHET, krav: "Översyn av ursprungslandet minst var fjärde månad. Sökanden informeras om skälen. Kommissionen och asylbyrån informeras", d: "bevakning var 4:e mån. Sökanden, kommissionen och asylbyrån informeras", källa: APR 35.7}
 
   - id: F-APR-35-3
     namn: Påskyndat prövningsförfarande
