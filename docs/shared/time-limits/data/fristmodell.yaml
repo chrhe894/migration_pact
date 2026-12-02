@@ -1,0 +1,527 @@
+# Fristmodell: frister, startpunkter, åtgärdsattribut och åtgärder.
+# Källa för sidan concepts/fristmodell.md (genereras av scripts/gen-fristmodell.py).
+# Ändra här, inte på sidan.
+#
+# En FRIST har en ordinarie längd och en startpunkt (händelse).
+# En ÅTGÄRD kopplar ett eller flera ÅTGÄRDSATTRIBUT till en frist. När alla
+# attribut i åtgärden är aktiva ändras fristen enligt åtgärden:
+#   typ        FÖRLÄNGNING | FÖRKORTNING | FRYSNING | UPPSKJUTANDE | FÖRFARANDEBYTE | FÖLJD_UTEBLIR | INGEN_PÅVERKAN
+#   sätt       ERSÄTT (ny total längd) | TILLÄGG (läggs till) | TILL_HÄNDELSE | ENLIGT_AVTAL | SAMMA (samma längd igen) | INGEN
+#   längd      värde och enhet för ny längd eller tillägg
+#   högst      true om längden är ett tak ("högst")
+#   ny_start   startpunkt för den nya fristen. Saknas den gäller fristens ordinarie startpunkt
+#   till       händelse som avslutar fristen (sätt TILL_HÄNDELSE)
+#   utlöses    DIREKT | MYNDIGHET | DOMSTOL | RÅDSBESLUT | ANNAN_STAT | AVTAL
+#   krav       vad som måste göras för att åtgärden ska gälla
+#   följd      följd om den ändrade fristen passeras (om den skiljer sig från fristens följd)
+#   återgång   true om den ordinarie fristen gäller igen när den ändrade fristen passeras
+#   utesluter  åtgärdsattribut som inte får kombineras med åtgärden
+#   oklart     det texten inte säger
+#   tidigare   radnummer på arbetssidan tmp-forlangning-frysning-per-doman.md
+
+enheter: [timmar, dagar, arbetsdagar, veckor, månader, år]
+
+startpunkter:
+  S-OMHÄND: Personen omhändertas vid yttre gräns, landsätts eller infinner sig vid gränsövergångsställe
+  S-OMHÄNDT: Personen omhändertas inom territoriet
+  S-LANDS: Landsättning efter sök- och räddningsinsats
+  S-OLAGL: Olaglig vistelse konstateras
+  S-BIOTAG: Biometriska uppgifter har tagits
+  S-HINDSLUT: Hälsorelaterade hinder har undanröjts
+  S-TSKYDD: Registrering som tillfälligt skyddad
+  S-GJORD: Ansökan görs (APR art. 26)
+  S-REG: Ansökan registreras (APR art. 27)
+  S-INL: Ansökan lämnas in (APR art. 28)
+  S-INLANSV: Ansökan lämnas in i den ansvariga staten efter överföring (APR art. 28.2)
+  S-TRÄFF: Träff i Eurodac eller VIS
+  S-FÖRVAR: Personen tas i förvar
+  S-MOTTFR: Framställan om övertagande tas emot
+  S-MOTTAV: Avisering om återtagande tas emot
+  S-GODT: Framställan om övertagande godtas, uttryckligen eller tyst (AMMR 40.8)
+  S-BEKR: Avisering om återtagande bekräftas, uttryckligen eller tyst (AMMR 41.4)
+  S-SLUTBESL: Slutligt beslut om överklagande eller omprövning med suspensiv verkan
+  S-SUSPSLUT: Överklagandet har inte längre suspensiv verkan
+  S-UNDERR: Den ansvariga staten underrättas om avvikande, motstånd eller medicinska hinder
+  S-TILLG: Personen blir tillgänglig för myndigheterna igen
+  S-SLUTGR: Beslut i gränsförfarandet för asyl har blivit slutligt
+  S-INFOBEG: Begäran om information tas emot
+  S-OMFINFO: Omfördelningsstaten tar emot information om omfördelning
+  S-OMFBEKR: Omfördelningsstaten bekräftar omfördelningen
+  S-UTFÄRD: Sökandehandlingen utfärdas
+  S-BEVILJ: Internationellt skydd eller humanitär status beviljas (nationell vidarebosättning)
+  S-EJSTANNA: Personen har inte längre rätt att stanna kvar och tillåts inte stanna kvar
+  S-DELGIV: Beslutet delges
+
+händelser:
+  H-ÅTERTKLAR: Återtagandeförfarandet är slutfört, eller fristerna för överföring enligt AMMR art. 46 har löpt ut
+  H-FÖRSTBESL: Ett första beslut i sak har fattats
+  H-KRISSLUT: Den ansvariga staten står inte längre inför krisen eller force majeure-situationen
+  H-SKYDDSLUT: Det tillfälliga skyddet upphör
+  H-EJSTANNA: Rätten att stanna kvar upphör
+  H-SVARFÖRS: Svaret på begäran om information har kommit (förseningens längd)
+  H-DOMSUSP: Domstolen har beslutat om suspensiv verkan
+
+attribut:
+  # Ärendehändelser
+  FRIHETSB: {namn: Frihetsberövad, beskrivning: Överföringen har inte kunnat verkställas därför att personen varit frihetsberövad, slag: Ärende}
+  AVVIK: {namn: Avvikit, beskrivning: Personen eller en familjemedlem som ska överföras tillsammans med personen har avvikit, slag: Ärende}
+  MOTST: {namn: Fysiskt motstånd, beskrivning: Personen eller familjemedlemmen motsätter sig fysiskt överföringen, slag: Ärende}
+  AVSIKT: {namn: Avsiktligt olämplig, beskrivning: Personen eller familjemedlemmen ser avsiktligt till att tillståndet inte medger överföringen, slag: Ärende}
+  MEDICIN: {namn: Medicinska krav, beskrivning: Personen eller familjemedlemmen uppfyller inte de medicinska kraven för överföringen, slag: Ärende}
+  TILLGÄNG: {namn: Åter tillgänglig, beskrivning: Personen blir tillgänglig igen och mindre än tre månader återstår av sexmånadersfristen, slag: Ärende}
+  SUSP: {namn: Suspensiv verkan, beskrivning: Domstolen har beviljat suspensiv verkan vid överklagande eller omprövning av överföringsbeslutet (AMMR 43.3), slag: Ärende}
+  SUSPBEG: {namn: Begärd suspensiv verkan, beskrivning: Personen har begärt suspensiv verkan och domstolen har ännu inte beslutat, slag: Ärende}
+  FÖRVAR: {namn: Förvar, beskrivning: Personen hålls i förvar enligt AMMR art. 44, slag: Ärende}
+  FÖRVSEN: {namn: Senare förvar, beskrivning: Förvaret började senare än vid registreringen. Används tillsammans med FÖRVAR, slag: Ärende}
+  TRÄFF: {namn: Träff i Eurodac eller VIS, beskrivning: Träff på uppgifter enligt Eurodac art. 22 eller 24, eller träff i VIS, slag: Ärende}
+  BRÅDSK: {namn: Brådskande svar, beskrivning: Anmodande stat har begärt brådskande svar eftersom ansökan registrerats efter beslut om nekad inresa eller återvändande (AMMR 39.2), slag: Ärende}
+  UNDANH: {namn: Undanhållna uppgifter, beskrivning: Den anmodade staten har vid informationsutbyte undanhållit uppgifter som visar att den är ansvarig, slag: Ärende}
+  UAM: {namn: Ensamkommande barn, beskrivning: Sökanden är ett ensamkommande barn och det bedöms vara för barnets bästa, slag: Ärende}
+  ÅTERTPÅG: {namn: Återtagande pågår, beskrivning: Personen har ansökt i en annan medlemsstat inom perioden och ett återtagande pågår när perioden löper ut, slag: Ärende}
+  MERUTRED: {namn: Mer utredning, beskrivning: Övertygande bevisning visar att ytterligare undersökningar ger mer exakt information, slag: Ärende}
+  OMPRÖV: {namn: Begäran om omprövning, beskrivning: Anmodande stat begär omprövning efter avslag eller icke-bekräftelse, slag: Ärende}
+  HÄLSA: {namn: Hälsohinder, beskrivning: Biometrin kan inte tas på grund av åtgärder för att skydda personens hälsa eller folkhälsan, slag: Ärende}
+  GRÄNS72: {namn: Mer än 72 timmar vid gränsen, beskrivning: "Person enligt Screening art. 5.1 a, som omfattas av Eurodac art. 23.1 och 23.4, har fysiskt uppehållit sig vid den yttre gränsen i mer än 72 timmar", slag: Ärende}
+  GRÄNS: {namn: Gränsförfarande, beskrivning: Ansökan prövas i gränsförfarandet för asyl, slag: Ärende}
+  PÅSKYND: {namn: Påskyndat förfarande, beskrivning: En grund i APR art. 42.1 eller 42.3 är tillämplig, slag: Ärende}
+  SENANS: {namn: Sen ansökan efter återvändandebeslut, beskrivning: "Ansökan gjordes först efter sju arbetsdagar från att beslutet om återvändande mottogs, sökanden var informerad om följderna och inga nya relevanta faktorer har framkommit (APR 38.1 e)", slag: Ärende}
+  NEKAPÅSK: {namn: Beslut med kortare överklagandefrist, beskrivning: "Beslut att neka prövning, eller avslag som implicit återkallad, ogrundad eller uppenbart ogrundad när en grund i APR 42.1 eller 42.3 gällde", slag: Ärende}
+  SÅRBAR: {namn: Särskilda behov, beskrivning: "Nödvändigt stöd kan inte ges till sökande med särskilda mottagandebehov eller behov av särskilda förfarandegarantier, eller det finns medicinska skäl", slag: Ärende}
+  OMFÖRD: {namn: Omfördelad, beskrivning: Personen har omfördelats enligt AMMR 67.11 till en stat som tillämpar gränsförfarandet, slag: Ärende}
+  ANSVSTAT: {namn: Utfärdad av ansvarig stat, beskrivning: Sökandehandlingen utfärdas av den ansvariga medlemsstaten, slag: Ärende}
+  OSÄKURSPR: {namn: Osäkert ursprungsland, beskrivning: Osäkra förhållanden i ursprungslandet som väntas vara tillfälliga gör att beslut inte rimligen kan fattas i tid, slag: Ärende}
+  TSKYDD: {namn: Tillfälligt skydd består, beskrivning: Det tillfälliga skyddet varar fortfarande, slag: Ärende}
+  # Lägen för myndigheten eller staten
+  MASSINFL: {namn: Oproportionellt många ansökningar, beskrivning: "Oproportionellt stort antal ansökningar inom samma tid, så att fristen inte kan hållas. Inte kris, inget EU-beslut", slag: Läge, omfattning: "Verksamhetsbeslut: nationellt, region eller enhet. Texten säger inte vilken nivå"}
+  EXCEPT: {namn: Andra exceptionella situationer, beskrivning: "Andra exceptionella situationer än ett oproportionellt stort antal ansökningar. Texten ger inga exempel. Gäller bara företrädare för ensamkommande barn", slag: Läge, omfattning: "Verksamhetsbeslut: nationellt, region eller enhet. Texten säger inte vilken nivå"}
+  KOMPLEX: {namn: Komplext ärende, beskrivning: Komplexa faktiska eller rättsliga omständigheter, eller särskilt komplicerad granskning, slag: Ärende}
+  SÖKFÖRS: {namn: Sökandens försummelse, beskrivning: Förseningen kan uppenbart och enbart hänföras till att sökanden inte fullgjort sina skyldigheter enligt APR art. 9, slag: Ärende}
+  MÅNGAÄR: {namn: Många ärenden samtidigt, beskrivning: Ett stort antal ärenden behöver kontrolleras samtidigt (omfördelning), slag: Läge, omfattning: "Omfördelningsstaten"}
+  TEKNIK: {namn: Tekniska problem, beskrivning: Allvarliga tekniska problem. Förlängningen används för att genomföra nationella kontinuitetsplaner, slag: Läge, omfattning: "System eller medlemsstat (nationell kontinuitetsplan)"}
+  PLÖTSL: {namn: Plötslig tillströmning, beskrivning: Plötslig tillströmning vid sök och räddning. Anmäls till kommissionen och övriga medlemsstater, slag: Läge, omfattning: "Medlemsstaten, under den period som anmälts"}
+  DRIFT: {namn: Driftsavbrott, beskrivning: Driftsavbrott i en nationell åtkomstpunkt (DubliNet), slag: Läge, omfattning: "Nationell åtkomstpunkt"}
+  BILAT: {namn: Bilateral överenskommelse, beskrivning: Medlemsstaterna har ingått en bilateral administrativ överenskommelse enligt AMMR 53.1 b, slag: Läge, omfattning: "Två medlemsstater"}
+  # EU-beslut
+  KRIS: {namn: Kris eller force majeure, beskrivning: "Rådets genomförandebeslut godkänner undantaget för medlemsstaten (krisförordningen art. 4)", slag: EU-beslut, omfattning: "Medlemsstaten. Rådets beslut riktas till staten och texten begränsar inte undantagen geografiskt"}
+  KRISANSV: {namn: Ansvarig stat i kris, beskrivning: Den ansvariga staten står inför kris eller force majeure och tillämpar krisförordningen art. 12, slag: EU-beslut, omfattning: "Den ansvariga medlemsstaten"}
+
+frister:
+
+  # ---------------- AMMR, ansvar ----------------
+  - id: F-AMMR-23
+    namn: Företrädare för ensamkommande barn (ansvar)
+    akt: AMMR
+    källa: AMMR art. 23.2 b
+    process: [Ansvar, Ansvar]
+    längd: [15, arbetsdagar]
+    start: S-INL
+    följd: Ingen följd angiven
+    åtgärder:
+      - {attribut: [MASSINFL], typ: FÖRLÄNGNING, sätt: TILLÄGG, längd: [10, arbetsdagar], utlöses: MYNDIGHET, källa: AMMR 23.2 tredje st., tidigare: "13"}
+      - {attribut: [EXCEPT], typ: FÖRLÄNGNING, sätt: TILLÄGG, längd: [10, arbetsdagar], utlöses: MYNDIGHET, källa: AMMR 23.2 tredje st., tidigare: "13"}
+
+  - id: F-AMMR-39
+    namn: Framställan om övertagande
+    akt: AMMR
+    källa: AMMR art. 39.1
+    process: [Registrering, Ansvar]
+    längd: [2, månader]
+    start: S-REG
+    följd: Registreringsstaten blir ansvarig (39.1 tredje st.)
+    åtgärder:
+      - {attribut: [TRÄFF], typ: FÖRKORTNING, sätt: ERSÄTT, längd: [1, månader], ny_start: S-TRÄFF, utlöses: DIREKT, källa: AMMR 39.1 andra st., tidigare: FK3}
+      - {attribut: [FÖRVAR], typ: FÖRKORTNING, sätt: ERSÄTT, längd: [2, veckor], ny_start: S-REG, utlöses: DIREKT, följd: "Personen ska friges (45.4)", återgång: true, källa: AMMR 45.1 första st., oklart: "Har ingen ny ansökan registrerats räknas fristen från träffen i Eurodac", tidigare: FK5}
+      - {attribut: [FÖRVAR, FÖRVSEN], typ: FÖRKORTNING, sätt: ERSÄTT, längd: [1, veckor], ny_start: S-FÖRVAR, utlöses: DIREKT, följd: "Personen ska friges (45.4)", återgång: true, källa: AMMR 45.1 andra st., tidigare: FK6}
+      - {attribut: [UNDANH], typ: FÖRLÄNGNING, sätt: TILL_HÄNDELSE, till: H-SVARFÖRS, utlöses: DIREKT, krav: "Förlängningen är lika lång som svaret på begäran om information försenats (51.5)", källa: AMMR 51.5, tidigare: "14"}
+      - {attribut: [KRIS], typ: FÖRLÄNGNING, sätt: ERSÄTT, längd: [4, månader], ny_start: S-REG, utlöses: RÅDSBESLUT, följd: "Krisstaten blir ansvarig (Kris 12.3)", källa: Kris 12.2 a, oklart: "Texten anger 4 månader från registreringen. Den säger inte vad som gäller vid träff (1 månad)", tidigare: K2}
+      - {attribut: [UAM], typ: FÖLJD_UTEBLIR, sätt: TILL_HÄNDELSE, till: H-FÖRSTBESL, utlöses: MYNDIGHET, krav: "Staten bedömer att det är för barnets bästa. Särskilt vid art. 26, 27 och 34", källa: AMMR 39.1 fjärde st.}
+      - {attribut: [BILAT], typ: FÖRKORTNING, sätt: ENLIGT_AVTAL, utlöses: AVTAL, källa: AMMR 53.1 b, tidigare: FK9}
+      - {attribut: [DRIFT], typ: INGEN_PÅVERKAN, sätt: INGEN, utlöses: DIREKT, krav: "Fristen får inte skjutas upp under avbrottet. Översändandeloggen visar tidpunkten", källa: 2025/2055 art. 6.3}
+
+  - id: F-AMMR-40
+    namn: Svar på framställan om övertagande
+    akt: AMMR
+    källa: AMMR art. 40.1
+    process: [Ansvar, Ansvar]
+    längd: [1, månader]
+    start: S-MOTTFR
+    följd: Tyst godkännande, framställan anses godtagen (40.8)
+    åtgärder:
+      - {attribut: [TRÄFF], typ: FÖRKORTNING, sätt: ERSÄTT, längd: [2, veckor], utlöses: DIREKT, källa: AMMR 40.2, tidigare: FK4}
+      - {attribut: [BRÅDSK], typ: FÖRKORTNING, sätt: ERSÄTT, längd: [1, veckor], högst: false, utlöses: ANNAN_STAT, krav: "Anmodande stat anger svarsfristen, minst en vecka. Går det inte ska svar ges inom två veckor (40.7)", källa: "AMMR 39.2, 40.7", oklart: "Fiktionen i 40.8 nämner bara två veckor. Det är oklart om tystnad redan efter den kortare fristen räknas som godtagande"}
+      - {attribut: [FÖRVAR], typ: FÖRKORTNING, sätt: ERSÄTT, längd: [1, veckor], utlöses: DIREKT, följd: "Tyst godkännande (45.2)", källa: AMMR 45.2, tidigare: FK7}
+      - {attribut: [KRIS], typ: FÖRLÄNGNING, sätt: ERSÄTT, längd: [2, månader], utlöses: RÅDSBESLUT, följd: "Krisstaten blir ansvarig (Kris 12.3)", källa: Kris 12.2 b, tidigare: K3}
+      - {attribut: [OMPRÖV], typ: INGEN_PÅVERKAN, sätt: INGEN, utlöses: DIREKT, krav: "En begäran om omprövning förlänger inte fristerna i 40.1 och 40.7", källa: 2025/2055 art. 9.2}
+      - {attribut: [BILAT], typ: FÖRKORTNING, sätt: ENLIGT_AVTAL, utlöses: AVTAL, källa: AMMR 53.1 b, tidigare: FK9}
+      - {attribut: [DRIFT], typ: INGEN_PÅVERKAN, sätt: INGEN, utlöses: DIREKT, källa: 2025/2055 art. 6.3}
+
+  - id: F-AMMR-41A
+    namn: Avisering om återtagande
+    akt: AMMR
+    källa: AMMR art. 41.1
+    process: [Eurodac, Ansvar]
+    längd: [2, veckor]
+    start: S-TRÄFF
+    följd: Den ansvariga statens skyldighet att återta påverkas inte (41.1)
+    åtgärder:
+      - {attribut: [FÖRVAR], typ: FÖRKORTNING, sätt: ERSÄTT, längd: [2, veckor], ny_start: S-REG, utlöses: DIREKT, följd: "Personen ska friges (45.4)", återgång: true, källa: AMMR 45.1 första st., oklart: "Har ingen ny ansökan registrerats räknas fristen från träffen, alltså samma frist som ordinarie", tidigare: FK5}
+      - {attribut: [FÖRVAR, FÖRVSEN], typ: FÖRKORTNING, sätt: ERSÄTT, längd: [1, veckor], ny_start: S-FÖRVAR, utlöses: DIREKT, följd: "Personen ska friges (45.4)", återgång: true, källa: AMMR 45.1 andra st., tidigare: FK6}
+      - {attribut: [KRIS], typ: FÖRLÄNGNING, sätt: ERSÄTT, längd: [1, månader], utlöses: RÅDSBESLUT, källa: Kris 12.2 c, oklart: "Kris 12.3 anger ingen följd för punkt c", tidigare: K4}
+      - {attribut: [BILAT], typ: FÖRKORTNING, sätt: ENLIGT_AVTAL, utlöses: AVTAL, källa: AMMR 53.1 b, tidigare: FK9}
+      - {attribut: [DRIFT], typ: INGEN_PÅVERKAN, sätt: INGEN, utlöses: DIREKT, källa: 2025/2055 art. 6.3}
+
+  - id: F-AMMR-41B
+    namn: Bekräftelse av avisering om återtagande
+    akt: AMMR
+    källa: AMMR art. 41.3
+    process: [Ansvar, Ansvar]
+    längd: [2, veckor]
+    start: S-MOTTAV
+    följd: Tyst bekräftelse (41.4)
+    åtgärder:
+      - {attribut: [KRIS], typ: FÖRLÄNGNING, sätt: ERSÄTT, längd: [1, månader], utlöses: RÅDSBESLUT, källa: Kris 12.2 c, oklart: "Det är oklart om tyst bekräftelse enligt 41.4 gäller efter den förlängda fristen", tidigare: K5}
+      - {attribut: [BILAT], typ: FÖRKORTNING, sätt: ENLIGT_AVTAL, utlöses: AVTAL, källa: AMMR 53.1 b, tidigare: FK9}
+      - {attribut: [DRIFT], typ: INGEN_PÅVERKAN, sätt: INGEN, utlöses: DIREKT, källa: 2025/2055 art. 6.3}
+
+  - id: F-AMMR-42
+    namn: Beslut om överföring
+    akt: AMMR
+    källa: AMMR art. 42.1
+    process: [Ansvar, Ansvar]
+    längd: [2, veckor]
+    start: [S-GODT, S-BEKR]
+    följd: "Ingen följd angiven. Hålls personen i förvar ska den friges (45.4)"
+    åtgärder: []
+
+  - id: F-AMMR-46
+    namn: Överföring
+    akt: AMMR
+    källa: AMMR art. 46.1
+    process: [Ansvar, Ansvar]
+    längd: [6, månader]
+    start: [S-GODT, S-BEKR]
+    följd: Den ansvariga staten befrias och ansvaret övergår till den överförande staten (46.2)
+    varianter: "ÖVERT eller ÅTERT avgör startpunkten (S-GODT eller S-BEKR). UT eller IN avgör om Sverige äger fristen eller bevakar den. Varianterna ändrar inte åtgärderna"
+    åtgärder:
+      - {attribut: [FRIHETSB], typ: FÖRLÄNGNING, sätt: ERSÄTT, längd: [1, år], högst: true, utlöses: MYNDIGHET, källa: AMMR 46.2, oklart: "Texten säger inte om förlängningen till ett år kan kombineras med förlängningen till tre år", tidigare: 15a–15d}
+      - {attribut: [AVVIK], typ: FÖRLÄNGNING, sätt: ERSÄTT, längd: [3, år], högst: true, ny_start: S-UNDERR, utlöses: MYNDIGHET, krav: "Underrättelse till den ansvariga staten utan dröjsmål och inom sexmånadersperioden (2025/2055 art. 28.2–28.3)", källa: AMMR 46.2, tidigare: 16a–16d}
+      - {attribut: [MOTST], typ: FÖRLÄNGNING, sätt: ERSÄTT, längd: [3, år], högst: true, ny_start: S-UNDERR, utlöses: MYNDIGHET, krav: "Som AVVIK", källa: AMMR 46.2, tidigare: 16a–16d}
+      - {attribut: [AVSIKT], typ: FÖRLÄNGNING, sätt: ERSÄTT, längd: [3, år], högst: true, ny_start: S-UNDERR, utlöses: MYNDIGHET, krav: "Som AVVIK", källa: AMMR 46.2, tidigare: 16a–16d}
+      - {attribut: [MEDICIN], typ: FÖRLÄNGNING, sätt: ERSÄTT, längd: [3, år], högst: true, ny_start: S-UNDERR, utlöses: MYNDIGHET, krav: "Som AVVIK", källa: AMMR 46.2, tidigare: 16a–16d}
+      - {attribut: [TILLGÄNG], typ: FÖRLÄNGNING, sätt: ERSÄTT, längd: [3, månader], ny_start: S-TILLG, utlöses: DIREKT, källa: AMMR 46.2 andra st., oklart: "Texten hänvisar till perioden i punkt 1 (sex månader). Den säger inte om regeln också gäller när en förlängd frist närmar sig slutet"}
+      - {attribut: [SUSP], typ: FRYSNING, sätt: SAMMA, längd: [6, månader], ny_start: S-SLUTBESL, utlöses: DOMSTOL, källa: AMMR 46.1, tidigare: 17a–17d}
+      - {attribut: [SUSPBEG], typ: UPPSKJUTANDE, sätt: INGEN, till: H-DOMSUSP, utlöses: DOMSTOL, krav: "Överföring får inte verkställas förrän domstolen beslutat, inom en månad. Fristen löper under tiden. Avslås begäran blir det ingen ny startpunkt", källa: AMMR 43.3}
+      - {attribut: [FÖRVAR], typ: FÖRKORTNING, sätt: ERSÄTT, längd: [5, veckor], utlöses: DIREKT, följd: "Personen ska friges (45.4)", återgång: true, källa: AMMR 45.3 a, tidigare: FK8}
+      - {attribut: [FÖRVAR, SUSP], typ: FRYSNING, sätt: SAMMA, längd: [5, veckor], ny_start: S-SUSPSLUT, utlöses: DOMSTOL, följd: "Personen ska friges (45.4)", återgång: true, källa: AMMR 45.3 b, tidigare: 18a–18d}
+      - {attribut: [KRIS], typ: FÖRLÄNGNING, sätt: ERSÄTT, längd: [1, år], utlöses: RÅDSBESLUT, följd: "Krisstaten blir ansvarig (Kris 12.3)", källa: Kris 12.2 d, tidigare: K6}
+      - {attribut: [KRIS, SUSP], typ: FRYSNING, sätt: SAMMA, längd: [1, år], ny_start: S-SLUTBESL, utlöses: DOMSTOL, följd: "Krisstaten blir ansvarig (Kris 12.3)", källa: Kris 12.2 d, tidigare: K7}
+      - {attribut: [KRISANSV], typ: UPPSKJUTANDE, sätt: ERSÄTT, längd: [1, år], högst: true, till: H-KRISSLUT, utlöses: RÅDSBESLUT, krav: "Överföring verkställs inte förrän den ansvariga staten inte längre är i kris, om den inte samtycker", följd: "Den ansvariga staten befrias, ansvaret övergår till den överförande staten (Kris 12.4)", källa: Kris 12.4}
+
+  - id: F-AMMR-37
+    namn: Ansvarets upphörande efter gränsförfarandet
+    akt: AMMR
+    källa: AMMR art. 37.2
+    process: [Gränsförfarande, Ansvar]
+    längd: [15, månader]
+    start: S-SLUTGR
+    följd: "Skyldigheterna enligt 36.1 upphör. En senare ansökan är en ny ansökan"
+    åtgärder:
+      - {attribut: [ÅTERTPÅG], typ: FÖRLÄNGNING, sätt: TILL_HÄNDELSE, till: H-ÅTERTKLAR, utlöses: DIREKT, källa: AMMR 37.3}
+
+  - id: F-AMMR-IR10
+    namn: Svar på begäran om information (beroende person, familj till ensamkommande barn)
+    akt: AMMR
+    källa: 2025/2055 art. 10.2, 11.4
+    process: [Ansvar, Ansvar]
+    längd: [2, veckor]
+    start: S-INFOBEG
+    följd: "Ingen följd angiven. Texten säger \"ska sträva efter\""
+    åtgärder:
+      - {attribut: [MERUTRED], typ: FÖRLÄNGNING, sätt: TILLÄGG, längd: [2, veckor], utlöses: MYNDIGHET, krav: "Den anmodade staten informerar om att ytterligare två veckor behövs. Fristerna i AMMR 39.1 och 40.1 förlängs inte (11.5)", källa: "2025/2055 art. 10.2, 11.4"}
+
+  # ---------------- AMMR, omfördelning ----------------
+  - id: F-AMMR-67-9
+    namn: Besked från omfördelningsstaten
+    akt: AMMR
+    källa: AMMR art. 67.9
+    process: [Solidaritet, Solidaritet]
+    längd: [1, veckor]
+    start: S-OMFINFO
+    följd: Tyst bekräftelse, skyldighet att omfördela (67.9 sista st.)
+    åtgärder:
+      - {attribut: [KOMPLEX], typ: FÖRLÄNGNING, sätt: ERSÄTT, längd: [2, veckor], högst: true, utlöses: MYNDIGHET, krav: "Meddela den gynnade staten inom den första veckan (2025/2055 art. 19)", källa: AMMR 67.9 tredje st., tidigare: S1}
+      - {attribut: [MÅNGAÄR], typ: FÖRLÄNGNING, sätt: ERSÄTT, längd: [2, veckor], högst: true, utlöses: MYNDIGHET, krav: "Meddela via DubliNet med exakt period, även till EU-solidaritetssamordnaren och asylbyrån (2025/2055 art. 19.2)", källa: AMMR 67.9 tredje st., tidigare: S1}
+
+  - id: F-AMMR-67-10
+    namn: Beslut om överföring vid omfördelning
+    akt: AMMR
+    källa: AMMR art. 67.10
+    process: [Solidaritet, Solidaritet]
+    längd: [1, veckor]
+    start: S-OMFBEKR
+    följd: Ingen följd angiven
+    åtgärder: []
+
+  - id: F-AMMR-67-11
+    namn: Överföring vid omfördelning
+    akt: AMMR
+    källa: AMMR art. 67.11
+    process: [Solidaritet, Solidaritet]
+    längd: [4, veckor]
+    start: S-OMFBEKR
+    följd: "Ingen följd angiven. 67.13 hänvisar inte till 46.2"
+    åtgärder:
+      - {attribut: [SUSP], typ: FRYSNING, sätt: SAMMA, längd: [4, veckor], ny_start: S-SLUTBESL, utlöses: DOMSTOL, källa: AMMR 67.11, tidigare: S2}
+
+  # ---------------- Screening ----------------
+  - id: F-SCR-8-3
+    namn: Screening vid yttre gräns
+    akt: Screening
+    källa: Screening art. 8.3
+    process: [Screening, Screening]
+    längd: [7, dagar]
+    start: S-OMHÄND
+    följd: Screeningen avslutas ändå och personen hänvisas vidare (18.5)
+    åtgärder:
+      - {attribut: [GRÄNS72], typ: FÖRKORTNING, sätt: ERSÄTT, längd: [4, dagar], utlöses: DIREKT, källa: Screening 8.3 andra st., oklart: "Startpunkten för de fyra dagarna anges inte. Texten säger att screeningen ska genomföras därefter", tidigare: FK1}
+
+  - id: F-SCR-8-4
+    namn: Screening inom territoriet
+    akt: Screening
+    källa: Screening art. 8.4
+    process: [Screening, Screening]
+    längd: [3, dagar]
+    start: S-OMHÄNDT
+    följd: Screeningen avslutas ändå och personen hänvisas vidare (18.5)
+    åtgärder: []
+
+  # ---------------- Eurodac ----------------
+  - id: F-EUR-15
+    namn: Biometri för sökande till Eurodac
+    akt: Eurodac
+    källa: Eurodac art. 15.1
+    process: [Registrering, Eurodac]
+    längd: [72, timmar]
+    start: [S-REG, S-BIOTAG]
+    följd: Skyldigheten kvarstår (15.1 andra st.)
+    varianter: "15.1 a räknas från registreringen, 15.1 b (ansökan vid gränsövergångsställe eller transitzon) från att biometrin togs"
+    åtgärder:
+      - {attribut: [TEKNIK], typ: FÖRLÄNGNING, sätt: TILLÄGG, längd: [48, timmar], högst: true, utlöses: MYNDIGHET, källa: Eurodac 15.2 andra st., tidigare: "4, 10"}
+      - {attribut: [HÄLSA], typ: FRYSNING, sätt: ERSÄTT, längd: [48, timmar], ny_start: S-HINDSLUT, utlöses: DIREKT, källa: Eurodac 15.2, tidigare: "11"}
+
+  - id: F-EUR-22
+    namn: Biometri vid irreguljär gränspassage
+    akt: Eurodac
+    källa: Eurodac art. 22.2
+    process: [Screening, Eurodac]
+    längd: [72, timmar]
+    start: S-OMHÄND
+    följd: Skyldigheten kvarstår (22.5)
+    åtgärder:
+      - {attribut: [TEKNIK], typ: FÖRLÄNGNING, sätt: TILLÄGG, längd: [48, timmar], högst: true, utlöses: MYNDIGHET, källa: Eurodac 22.6 andra st., tidigare: "3"}
+      - {attribut: [HÄLSA], typ: FRYSNING, sätt: ERSÄTT, längd: [48, timmar], ny_start: S-HINDSLUT, utlöses: DIREKT, källa: Eurodac 22.6, tidigare: "6"}
+
+  - id: F-EUR-23
+    namn: Biometri vid olaglig vistelse
+    akt: Eurodac
+    källa: Eurodac art. 23.2
+    process: [Screening, Eurodac]
+    längd: [72, timmar]
+    start: S-OLAGL
+    följd: Skyldigheten kvarstår (23.4)
+    åtgärder:
+      - {attribut: [TEKNIK], typ: FÖRLÄNGNING, sätt: TILLÄGG, längd: [48, timmar], högst: true, utlöses: MYNDIGHET, källa: Eurodac 23.5 andra st., tidigare: "5"}
+      - {attribut: [HÄLSA], typ: FRYSNING, sätt: ERSÄTT, längd: [48, timmar], ny_start: S-HINDSLUT, utlöses: DIREKT, källa: Eurodac 23.5, tidigare: "6"}
+
+  - id: F-EUR-24
+    namn: Biometri efter sök och räddning
+    akt: Eurodac
+    källa: Eurodac art. 24.2
+    process: [Screening, Eurodac]
+    längd: [72, timmar]
+    start: S-LANDS
+    följd: Skyldigheten kvarstår (24.4)
+    åtgärder:
+      - {attribut: [TEKNIK], typ: FÖRLÄNGNING, sätt: TILLÄGG, längd: [48, timmar], högst: true, utlöses: MYNDIGHET, källa: Eurodac 24.5 andra st., tidigare: "1"}
+      - {attribut: [PLÖTSL], typ: FÖRLÄNGNING, sätt: TILLÄGG, längd: [48, timmar], högst: true, utlöses: MYNDIGHET, krav: "Anmälan till kommissionen och övriga medlemsstater. Gäller under den period som anges i anmälan, högst en månad", källa: Eurodac 24.6, tidigare: "2"}
+      - {attribut: [HÄLSA], typ: FRYSNING, sätt: ERSÄTT, längd: [48, timmar], ny_start: S-HINDSLUT, utlöses: DIREKT, källa: Eurodac 24.5, tidigare: "6"}
+
+  - id: F-EUR-20
+    namn: Biometri vid nationell vidarebosättning
+    akt: Eurodac
+    källa: Eurodac art. 20.1
+    process: [Eurodac, Eurodac]
+    längd: [72, timmar]
+    start: S-BEVILJ
+    följd: Skyldigheten kvarstår (20.2)
+    åtgärder:
+      - {attribut: [HÄLSA], typ: FRYSNING, sätt: ERSÄTT, längd: [48, timmar], ny_start: S-HINDSLUT, utlöses: DIREKT, källa: Eurodac 20.3, tidigare: "23"}
+
+  - id: F-EUR-26
+    namn: Biometri vid tillfälligt skydd
+    akt: Eurodac
+    källa: Eurodac art. 26.2
+    process: [Eurodac, Eurodac]
+    längd: [10, dagar]
+    start: S-TSKYDD
+    följd: Skyldigheten kvarstår (26.3). Tillämpas från 12 juni 2029 (63.2)
+    åtgärder:
+      - {attribut: [TEKNIK], typ: FÖRLÄNGNING, sätt: TILLÄGG, längd: [48, timmar], högst: true, utlöses: MYNDIGHET, källa: Eurodac 26.4 andra st., tidigare: "22"}
+      - {attribut: [HÄLSA], typ: FRYSNING, sätt: ERSÄTT, längd: [48, timmar], ny_start: S-HINDSLUT, utlöses: DIREKT, källa: Eurodac 26.4, tidigare: "23"}
+
+  - id: F-EUR-29-9
+    namn: Lagring vid tillfälligt skydd
+    akt: Eurodac
+    källa: Eurodac art. 29.9
+    process: [Eurodac, Eurodac]
+    längd: [1, år]
+    start: S-TSKYDD
+    startnot: "Från att rådets genomförandebeslut om tillfälligt skydd träder i kraft"
+    följd: Uppgifterna raderas automatiskt (29.10)
+    åtgärder:
+      - {attribut: [TSKYDD], typ: FÖRLÄNGNING, sätt: TILL_HÄNDELSE, till: H-SKYDDSLUT, utlöses: DIREKT, krav: "Förlängs med ett år i taget", källa: Eurodac 29.9, tidigare: "24"}
+
+  # ---------------- APR ----------------
+  - id: F-APR-23
+    namn: Företrädare för ensamkommande barn (asyl)
+    akt: APR
+    källa: APR art. 23.2 b
+    process: [Registrering, Registrering]
+    längd: [15, arbetsdagar]
+    start: S-GJORD
+    följd: Ingen följd angiven
+    åtgärder:
+      - {attribut: [MASSINFL], typ: FÖRLÄNGNING, sätt: TILLÄGG, längd: [10, arbetsdagar], utlöses: MYNDIGHET, källa: APR 23.3, tidigare: "8"}
+      - {attribut: [EXCEPT], typ: FÖRLÄNGNING, sätt: TILLÄGG, längd: [10, arbetsdagar], utlöses: MYNDIGHET, källa: APR 23.3, tidigare: "8"}
+
+  - id: F-APR-27
+    namn: Registrering av ansökan
+    akt: APR
+    källa: APR art. 27.1
+    process: [Registrering, Registrering]
+    längd: [5, dagar]
+    start: S-GJORD
+    följd: Ingen följd angiven
+    åtgärder:
+      - {attribut: [MASSINFL], typ: FÖRLÄNGNING, sätt: ERSÄTT, längd: [15, dagar], utlöses: DIREKT, källa: APR 27.5, tidigare: "7"}
+      - {attribut: [KRIS], typ: FÖRLÄNGNING, sätt: ERSÄTT, längd: [4, veckor], utlöses: RÅDSBESLUT, krav: "Vid kris enligt art. 1.4 a bara under perioden i det ursprungliga rådsbeslutet (Kris 10.4). Personer med särskilda mottagandebehov och barn med familj registreras först (10.2)", källa: Kris 10.1, tidigare: K1}
+
+  - id: F-APR-28
+    namn: Inlämnande av ansökan
+    akt: APR
+    källa: APR art. 28.1
+    process: [Registrering, Registrering]
+    längd: [21, dagar]
+    start: S-REG
+    följd: "Implicit återkallelse om sökanden utan godtagbara skäl inte lämnat in (41.1 a). Myndigheten får skjuta upp beslutet (41.4)"
+    åtgärder:
+      - {attribut: [MASSINFL], typ: FÖRLÄNGNING, sätt: ERSÄTT, längd: [2, månader], högst: true, utlöses: DIREKT, krav: "Sökanden får en bokad tid senast två månader från registreringen", källa: APR 28.5, tidigare: "12"}
+      - {attribut: [GRÄNS], typ: FÖRKORTNING, sätt: ERSÄTT, längd: [5, dagar], utlöses: DIREKT, följd: "Gränsförfarandet påverkas inte (51.1)", källa: APR 51.1, oklart: "Efter omfördelning räknas fristen från ankomsten till omfördelningsstaten. Texten säger inte om 41.1 a gäller femdagarsfristen", tidigare: FK2}
+
+  - id: F-APR-29-9
+    namn: Sökandehandlingens giltighet
+    akt: APR
+    källa: APR art. 29.9
+    process: [Registrering, Asylförfarande]
+    längd: [12, månader]
+    start: S-UTFÄRD
+    följd: Handlingen slutar gälla. Giltigheten ger inte i sig rätt att stanna kvar
+    åtgärder:
+      - {attribut: [ANSVSTAT], typ: FÖRLÄNGNING, sätt: TILL_HÄNDELSE, till: H-EJSTANNA, utlöses: DIREKT, källa: APR 29.9, tidigare: "9"}
+
+  - id: F-APR-35-1
+    namn: Upptagandeprövning
+    akt: APR
+    källa: APR art. 35.1
+    process: [Registrering, Asylförfarande]
+    längd: [2, månader]
+    start: S-INL
+    följd: Uttryckligen ingen följd. Ansökan blir inte prövningsbar (35.1 tredje st.)
+    åtgärder:
+      - {attribut: [MASSINFL], typ: FÖRLÄNGNING, sätt: TILLÄGG, längd: [2, månader], högst: true, utlöses: MYNDIGHET, källa: APR 35.2, tidigare: "19"}
+      - {attribut: [KOMPLEX], typ: FÖRLÄNGNING, sätt: TILLÄGG, längd: [2, månader], högst: true, utlöses: MYNDIGHET, källa: APR 35.2, tidigare: "19"}
+      - {attribut: [SÖKFÖRS], typ: FÖRLÄNGNING, sätt: TILLÄGG, längd: [2, månader], högst: true, utlöses: MYNDIGHET, källa: APR 35.2, tidigare: "19"}
+      - {attribut: [SENANS], typ: FÖRKORTNING, sätt: ERSÄTT, längd: [10, arbetsdagar], utlöses: DIREKT, källa: "APR 35.1 andra st., 38.1 e", oklart: "Startpunkten anges inte uttryckligen", tidigare: FK10}
+
+  - id: F-APR-35-4
+    namn: Prövning i sak
+    akt: APR
+    källa: APR art. 35.4
+    process: [Registrering, Asylförfarande]
+    längd: [6, månader]
+    start: [S-INL, S-INLANSV]
+    startnot: "S-INLANSV gäller när sökanden överförts enligt AMMR (35.6)"
+    följd: Ingen följd angiven
+    åtgärder:
+      - {attribut: [MASSINFL], typ: FÖRLÄNGNING, sätt: TILLÄGG, längd: [6, månader], högst: true, utlöses: MYNDIGHET, källa: APR 35.5, tidigare: "20"}
+      - {attribut: [KOMPLEX], typ: FÖRLÄNGNING, sätt: TILLÄGG, längd: [6, månader], högst: true, utlöses: MYNDIGHET, källa: APR 35.5, tidigare: "20"}
+      - {attribut: [SÖKFÖRS], typ: FÖRLÄNGNING, sätt: TILLÄGG, längd: [6, månader], högst: true, utlöses: MYNDIGHET, källa: APR 35.5, tidigare: "20"}
+      - {attribut: [PÅSKYND], typ: FÖRKORTNING, sätt: ERSÄTT, längd: [3, månader], utlöses: DIREKT, källa: "APR 35.3, 42", tidigare: FK11}
+      - {attribut: [OSÄKURSPR], typ: UPPSKJUTANDE, sätt: ERSÄTT, längd: [21, månader], högst: true, utlöses: MYNDIGHET, krav: "Översyn av ursprungslandet minst var fjärde månad. Sökanden informeras om skälen. Kommissionen och asylbyrån informeras", källa: APR 35.7}
+
+  - id: F-APR-35-3
+    namn: Påskyndat prövningsförfarande
+    akt: APR
+    källa: APR art. 35.3
+    process: [Registrering, Asylförfarande]
+    längd: [3, månader]
+    start: S-INL
+    följd: Ingen följd angiven
+    åtgärder:
+      - {attribut: [KOMPLEX], typ: FÖRFARANDEBYTE, sätt: ERSÄTT, längd: [6, månader], utlöses: MYNDIGHET, krav: "Prövningen fortsätter enligt 35.4. Sökanden underrättas", källa: APR 42.2, oklart: "Texten säger inte om sex månader räknas från inlämnandet eller från bytet. Hänvisningen till 35.4 talar för inlämnandet"}
+      - {attribut: [SÅRBAR], typ: FÖRFARANDEBYTE, sätt: ERSÄTT, längd: [6, månader], utlöses: MYNDIGHET, källa: APR 21.2, oklart: "Som ovan"}
+
+  - id: F-APR-51-2
+    namn: Gränsförfarandet för asyl
+    akt: APR
+    källa: APR art. 51.2
+    process: [Registrering, Gränsförfarande]
+    längd: [12, veckor]
+    start: S-REG
+    följd: "Sökanden tillåts resa in, utom när 2024/1349 art. 4 tar vid"
+    åtgärder:
+      - {attribut: [OMFÖRD], typ: FÖRLÄNGNING, sätt: ERSÄTT, längd: [16, veckor], utlöses: DIREKT, utesluter: [KRIS], källa: APR 51.2 tredje st., tidigare: "21"}
+      - {attribut: [KRIS], typ: FÖRLÄNGNING, sätt: TILLÄGG, längd: [6, veckor], högst: true, utlöses: RÅDSBESLUT, utesluter: [OMFÖRD], källa: Kris 11.1, tidigare: K8}
+      - {attribut: [SÅRBAR], typ: FÖRFARANDEBYTE, sätt: ERSÄTT, längd: [6, månader], utlöses: MYNDIGHET, krav: "Sökanden tillåts resa in och prövas i ordinarie förfarande. Gäller också grunderna i 53.2 a och e", källa: "APR 53.2, Kris 11.7, 11.9"}
+
+  - id: F-APR-67-7
+    namn: Överklagandefrist
+    akt: APR
+    källa: APR art. 67.7 b, UtlL 14:1 a
+    process: [Asylförfarande, Asylförfarande]
+    längd: [3, veckor]
+    start: S-DELGIV
+    startnot: "Svensk längd. APR: minst två veckor, högst en månad. UtlL 14:1 a räknar från att den som överklagar fick del av beslutet"
+    följd: Ingen följd angiven
+    åtgärder:
+      - {attribut: [NEKAPÅSK], typ: FÖRKORTNING, sätt: ERSÄTT, längd: [1, veckor], utlöses: DIREKT, krav: "Svensk längd (UtlL 14:1 a). APR: minst 5, högst 10 dagar", källa: "APR 67.7 a, UtlL 14:1 a", tidigare: FK13}
+
+  # ---------------- Mottagande ----------------
+  - id: F-RCD-27
+    namn: Företrädare för ensamkommande barn (mottagande)
+    akt: Mottagandedirektivet
+    källa: Mottagandedirektivet art. 27.1 b
+    process: [Registrering, Registrering]
+    längd: [15, arbetsdagar]
+    start: S-GJORD
+    följd: Ingen följd angiven
+    åtgärder:
+      - {attribut: [MASSINFL], typ: FÖRLÄNGNING, sätt: TILLÄGG, längd: [10, arbetsdagar], utlöses: MYNDIGHET, krav: "Åtgärderna i beredskapsplanen (art. 32) räcker inte. Kommissionen och asylbyrån underrättas. Upp till 50 barn per företrädare", källa: Mottagandedirektivet 27.1, tidigare: "8, 13"}
+      - {attribut: [EXCEPT], typ: FÖRLÄNGNING, sätt: TILLÄGG, längd: [10, arbetsdagar], utlöses: MYNDIGHET, krav: "Kommissionen och asylbyrån underrättas", källa: Mottagandedirektivet 27.1, tidigare: "8, 13"}
+
+  # ---------------- Gränsförfarandet för återvändande ----------------
+  - id: F-RET-4-2
+    namn: Gränsförfarandet för återvändande
+    akt: 2024/1349
+    källa: 2024/1349 art. 4.2
+    process: [Gränsförfarande, Återvändande vid gräns]
+    längd: [12, veckor]
+    start: S-EJSTANNA
+    följd: Återvändandet fortsätter enligt direktiv 2008/115/EG (4.4)
+    åtgärder:
+      - {attribut: [KRIS], typ: FÖRLÄNGNING, sätt: TILLÄGG, längd: [6, veckor], högst: true, utlöses: RÅDSBESLUT, krav: "Gäller vid kris, inte vid force majeure", källa: 2024/1349 art. 6.1, tidigare: K9}
+
+# Rader på arbetssidan som inte blir en åtgärd
+tidigare_utan_åtgärd:
+  FK12: "Ingår som fristen F-APR-51-2 (12 veckor). Gränsförfarandet är ett eget förfarande, inte en förkortning av en löpande frist"
+  FK14: "Frivillig avresa högst 15 dagar (2024/1349 art. 4.5) är en egen frist utan åtgärder. Jämförelsen med 2008/115/EG (7–30 dagar) är ingen åtgärd"

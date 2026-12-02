@@ -86,7 +86,11 @@ Om sökanden avviker, inte samarbetar eller inte inställer sig till intervju ut
 |-----------|-------|-----------|
 | **Reguljär prövning** — 6 månader | [APR art. 35](../articles/apr-035.md) | Från inlämnande till beslut |
 | **Påskyndat förfarande** — 3 månader | [APR art. 42](../articles/apr-042.md) | Om grunder enligt art. 42 föreligger |
-| **Vid komplexitet** — 12 månader (6+6) | [APR art. 35.5](../articles/apr-035.md) | Förlängning av sakfristen med högst sex månader |
+| **Förlängd prövning** — högst 12 månader (6 + 6) | [APR art. 35.5](../articles/apr-035.md) | Förlängning med högst sex månader, en gång. Tre grunder: oproportionellt många ansökningar, komplexa omständigheter, eller försening som enbart beror på sökanden |
+| **Uppskjuten prövning** — högst 21 månader | [APR art. 35.7](../articles/apr-035.md) | Bara vid tillfälligt osäkra förhållanden i ursprungslandet. Översyn minst var fjärde månad. Räknas från inlämnandet |
+| **Upptagandeprövning** — 2 månader (+2) | [APR art. 35.1–35.2](../articles/apr-035.md) | Samma tre förlängningsgrunder. 10 arbetsdagar vid art. 38.1 e |
+
+> **Ändrat innehåll (2026-09):** raden "Vid komplexitet" angav bara en av tre förlängningsgrunder, och 21 månader och upptagandeprövningen saknades.
 
 ### Koppling till statistik
 

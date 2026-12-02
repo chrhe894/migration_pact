@@ -8,6 +8,7 @@ search:
 > **Tillfällig arbetssida.** Sidan finns inte i menyn och är utesluten från sökningen. Den nås bara via direktlänk.
 > Kolumner markerade med * är förifyllda. Övriga kolumner är tomma för ifyllnad.
 > Underlag och detaljer: [Frysning och förlängning av tidsfrister](concepts/frysning-och-forlangning.md).
+> **Ny struktur:** raderna är omarbetade till [Fristmodell med åtgärdsattribut](concepts/fristmodell.md), där varje frist står en gång. Sidan där visar vilken tidigare rad som motsvarar vilken frist och vilket attribut.
 
 **Så är kolumnerna ifyllda**
 

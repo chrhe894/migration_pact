@@ -29,6 +29,14 @@ Obligation
 
 Om överföringen inte sker inom fristen övergår ansvaret till den överförande staten.
 
+**Så fungerar förlängningen:**
+
+- Förlängningen görs **en gång**. Sexmånadersfristen ersätts av en längre frist. Den förlängs inte med sex månader i taget.
+- Vid avvikande m.m. räknas den nya fristen från **underrättelsen** till den ansvariga staten, inte från godtagandet. Underrättelsen ska skickas utan dröjsmål och inom sexmånadersperioden, med samma standardformulär som framställan eller aviseringen ([genomförandeförordning 2025/2055 art. 28](../../../references/legislation/ammr-implementing.md)). Fristen löper alltså ut som senast tre år efter underrättelsen, och därmed mellan tre och tre och ett halvt år efter godtagandet.
+- Vid frihetsberövande anges ingen ny startpunkt. Fristen räknas då från samma startpunkt som sexmånadersfristen.
+- "Högst" betyder att tre år (ett år) är taket. Texten säger inte om staten ska ange en kortare förlängning eller om taket gäller direkt.
+- Om personen blir tillgänglig igen och mindre än tre månader återstår "av den period som avses i punkt 1" har den överförande staten tre månader på sig (46.2 andra st.). Texten hänvisar till perioden i punkt 1, alltså sexmånadersfristen. Den säger inte uttryckligen att regeln också gäller när en förlängd frist närmar sig sitt slut.
+
 ---
 
 ## Syfte

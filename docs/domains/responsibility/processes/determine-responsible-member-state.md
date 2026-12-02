@@ -58,7 +58,7 @@ Den överförande staten ska inom en **skälig tidsperiod** före överföringen
 
 ## Alternativt flöde — medicinska hinder mot överföring
 
-Om personen eller en medföljande familjemedlem inte uppfyller de medicinska kraven för överföringen, eller avsiktligt ser till att tillståndet inte medger överföring, får överföringsfristen förlängas till högst **3 år** från underrättelsen till den ansvariga staten ([AMMR art. 46.2](../articles/ammr-046.md), [RULE-AMMR-046-001](../rules/rule-ammr-046-001.md)). Blir personen tillgänglig igen när mindre än 3 månader återstår har den överförande staten 3 månader på sig.
+Om personen eller en medföljande familjemedlem inte uppfyller de medicinska kraven för överföringen, eller avsiktligt ser till att tillståndet inte medger överföring, får överföringsfristen förlängas till högst **3 år** från underrättelsen till den ansvariga staten ([AMMR art. 46.2](../articles/ammr-046.md), [RULE-AMMR-046-001](../rules/rule-ammr-046-001.md)). Förlängningen görs en gång och räknas från underrättelsen, som ska skickas inom sexmånadersperioden (genomförandeförordning 2025/2055 art. 28.3). Blir personen tillgänglig igen när mindre än 3 månader återstår av sexmånadersperioden har den överförande staten 3 månader på sig.
 
 ---
 

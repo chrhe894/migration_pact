@@ -832,6 +832,7 @@ nav:
       - shared/time-limits/README.md
       - Begrepp:
         - Frysning och förlängning: shared/time-limits/concepts/frysning-och-forlangning.md
+        - Fristmodell med åtgärdsattribut: shared/time-limits/concepts/fristmodell.md
         - Konsekvens vid överskriden frist: shared/time-limits/concepts/konsekvens-vid-overskriden-frist.md
         - Obestämda tidsangivelser: shared/time-limits/concepts/obestamda-tidsangivelser.md
         - "Fristtyp: Accept till beslut (ATB)": shared/time-limits/concepts/fristtyp-accept-till-beslut.md

@@ -276,6 +276,7 @@ Regeln om minst två arbetsdagar biter bara på frister uttryckta i **dagar** (i
 ## Koncept
 
 - [Frysning och förlängning av tidsfrister](concepts/frysning-och-forlangning.md) — Samlad lista över alla tidsfrister som kan frysas (ny startpunkt vid suspensiv verkan) eller förlängas, per förordning och process, samt sammanräkning av förvarstid
+- [Fristmodell med åtgärdsattribut](concepts/fristmodell.md) — Varje frist en gång, med en meny av åtgärder (förlängning, förkortning, frysning m.fl.) som utlöses av åtgärdsattribut. Maskinläsbar källa i `data/fristmodell.yaml`
 - [Konsekvens vid överskriden frist](concepts/konsekvens-vid-overskriden-frist.md) — Vad texterna säger händer när en frist eller maxtid passeras, för alla frister i ärenden och mellan stater
 - [Obestämda tidsangivelser](concepts/obestamda-tidsangivelser.md) — "Så snart som möjligt", "utan dröjsmål", "omedelbart", "skyndsamt" och liknande, genererad från källtexterna
 - [Fristtyp: Accept till beslut (ATB)](concepts/fristtyp-accept-till-beslut.md) — Återanvändbar fristtyp som startar vid accept (uttrycklig/tyst) och löper till beslut resp. verkställighet
