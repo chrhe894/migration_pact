@@ -401,7 +401,7 @@ def work_page(d):
             for a in group:
                 names.append(" + ".join(A[x]["namn"] for x in a["attribut"]))
             utl = UTL[group[0]["utlöses"]].lower()
-            item = [f"**{i}. {esc(', '.join(dict.fromkeys(names)))}** ({esc(källa)}, {utl})", "a. start *", f"b. {esc(b)}", f"c. {esc(c)}"]
+            item = [f"**{i}. {esc(', '.join(dict.fromkeys(names)))}** ({esc(källa)}, {utl})", "a. start \\*", f"b. {esc(b)}", f"c. {esc(c)}"]
             if dd:
                 item.append(f"d. {esc(dd)}")
             out.append("<br>".join(item))
@@ -419,18 +419,22 @@ search:
 
 **Så läses tabellen**
 
+- **Två tabeller.** Den första har frister och villkor. Den andra har de tomma kolumnerna för aktiviteter, flöden och händelser, med samma nummer.
 - **En rad per frist.** Raderna följer [livscykeln](../../CASE_LIFECYCLE.md) efter var fristen startar.
 - **Ny startpunkt blir en egen frist.** Den står på en rad med bokstav under fristen den ersätter, till exempel 20a. Kolumnen *Ersätter* visar vilken.
 - **Villkor** är en numrerad lista. Varje punkt har formatet:
     - rubrik: skälet (åtgärdsattribut), källa och vem som utlöser
-    - a. start * (startpunkten står i kolumnen *Aktivitet - start*)
+    - a. start \\* (startpunkten står i kolumnen *Aktivitet - start* i den andra tabellen)
     - b. förlängning eller förkortning
     - c. max
     - d. krav eller bevakning
 - **Förlängning 0** betyder att fristen inte får en fast förlängning, men att taket i c gäller.
 
-| # | Status | Processlista - start * | Processlista stopp * | Kortnamn * | Tidsfrist * | Startpunkt * | Ersätter * | Villkor * | Följd om fristen passeras * | Aktivitet - start | Aktivitet - stopp | Flöde - start | Händelse - start | Flöde - stopp | Händelse - stopp | Typ * |
-|---|--------|------------------------|----------------------|------------|-------------|--------------|------------|-----------|-----------------------------|-------------------|-------------------|---------------|------------------|---------------|------------------|-------|"""]
+## Frister och villkor
+
+| # | Status | Process start * | Process stopp * | Kortnamn * | Tidsfrist * | Startpunkt * | Ersätter * | Villkor * | Följd om fristen passeras * | Typ * |
+|---|--------|-----------------|-----------------|------------|-------------|--------------|------------|-----------|-----------------------------|-------|"""]
+    fill = []
     parent = {}
     for nr, f, al, ns in rows:
         if ns is None:
@@ -451,9 +455,18 @@ search:
             följd = esc(a0.get("följd", f["följd"]))
             if a0.get("återgång"):
                 följd += ". Därefter gäller fristen i rad " + parent[f["id"]] + " igen"
-        o.append(f"| {nr} | | {f['process'][0]} | {f['process'][1]} | {namn} | {tid} | {st} | {ers} | {villkor(f, al, ns is not None)} | {följd} | | | | | | | {typ} |")
+        o.append(f"| {nr} | | {f['process'][0]} | {f['process'][1]} | {namn} | {tid} | {st} | {ers} | {villkor(f, al, ns is not None)} | {följd} | {typ} |")
+        fill.append(f"| {nr} | {namn} | | | | | | |")
     o.append("")
     o.append(f"{len(rows)} rader: {len(fr)} ordinarie frister och {len(rows) - len(fr)} frister med ny startpunkt.")
+    o.append("")
+    o.append("## Aktiviteter, flöden och händelser")
+    o.append("")
+    o.append("Tomma för ifyllnad. Numren är desamma som i tabellen ovan.")
+    o.append("")
+    o.append("| # | Kortnamn * | Aktivitet - start | Aktivitet - stopp | Flöde - start | Händelse - start | Flöde - stopp | Händelse - stopp |")
+    o.append("|---|------------|-------------------|-------------------|---------------|------------------|---------------|------------------|")
+    o.extend(fill)
     o.append("")
     WORK.write_text("\n".join(o), encoding="utf-8")
     print(f"{WORK.relative_to(ROOT)}: {len(rows)} rader")
