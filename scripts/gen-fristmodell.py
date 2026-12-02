@@ -410,6 +410,9 @@ def work_page(d):
     o = ["""---
 search:
   exclude: true
+hide:
+  - navigation
+  - toc
 ---
 
 # Fristmodell (arbetssida)
@@ -421,7 +424,7 @@ search:
 
 - **Två tabeller.** Den första har frister och villkor. Den andra har de tomma kolumnerna för aktiviteter, flöden och händelser, med samma nummer.
 - **En rad per frist.** Raderna följer [livscykeln](../../CASE_LIFECYCLE.md) efter var fristen startar.
-- **Ny startpunkt blir en egen frist.** Den står på en rad med bokstav under fristen den ersätter, till exempel 20a. Kolumnen *Ersätter* visar vilken.
+- **Ny startpunkt blir en egen frist.** Den står på en rad med bokstav under fristen den ersätter, till exempel 20a. Kolumnen *Typ* visar vilken rad den ersätter.
 - **Villkor** är en numrerad lista. Varje punkt har formatet:
     - rubrik: skälet (åtgärdsattribut), källa och vem som utlöser
     - a. start \\* (startpunkten står i kolumnen *Aktivitet - start* i den andra tabellen)
@@ -432,8 +435,8 @@ search:
 
 ## Frister och villkor
 
-| # | Status | Process start * | Process stopp * | Kortnamn * | Tidsfrist * | Startpunkt * | Ersätter * | Villkor * | Följd om fristen passeras * | Typ * |
-|---|--------|-----------------|-----------------|------------|-------------|--------------|------------|-----------|-----------------------------|-------|"""]
+| # | Status | Process * | Kortnamn * | Tidsfrist * | Startpunkt * | Villkor * | Följd om fristen passeras * | Typ * |
+|---|--------|-----------|------------|-------------|--------------|-----------|-----------------------------|-------|"""]
     fill = []
     parent = {}
     for nr, f, al, ns in rows:
@@ -451,11 +454,12 @@ search:
             namn = f"{esc(f['namn'])} {NYSTART.get(ns, '')} ({esc(a0['källa'])})"
             tid = ("högst " if a0.get("högst") else "") + kort(a0["längd"])
             ers = parent[f["id"]]
-            typ = "Ny frist (" + TYP[a0["typ"]].lower() + ")"
+            typ = "Ny frist (" + TYP[a0["typ"]].lower() + "), ersätter " + parent[f["id"]]
             följd = esc(a0.get("följd", f["följd"]))
             if a0.get("återgång"):
                 följd += ". Därefter gäller fristen i rad " + parent[f["id"]] + " igen"
-        o.append(f"| {nr} | | {f['process'][0]} | {f['process'][1]} | {namn} | {tid} | {st} | {ers} | {villkor(f, al, ns is not None)} | {följd} | {typ} |")
+        proc = f["process"][0] if f["process"][0] == f["process"][1] else f"{f['process'][0]} → {f['process'][1]}"
+        o.append(f"| {nr} | | {proc} | {namn} | {tid} | {st} | {villkor(f, al, ns is not None)} | {följd} | {typ} |")
         fill.append(f"| {nr} | {namn} | | | | | | |")
     o.append("")
     o.append(f"{len(rows)} rader: {len(fr)} ordinarie frister och {len(rows) - len(fr)} frister med ny startpunkt.")
