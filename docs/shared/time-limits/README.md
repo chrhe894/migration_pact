@@ -95,6 +95,11 @@ Alla förvarsfrister, även nationella, samlas i modulen [Förvar](../detention/
 | 1 vecka (högst 2) — besked från omfördelningsmedlemsstaten (IN), tystnad = bekräftelse | [AMMR art. 67.9](../../domains/solidarity/articles/ammr-067.md) | [RULE-AMMR-067-001](../../domains/solidarity/rules/rule-ammr-067-001.md), [Omfördelning IN](../../domains/solidarity/processes/relocation-in.md) |
 | 1 vecka — överföringsbeslut av gynnad stat (UT), från bekräftelsen | [AMMR art. 67.10](../../domains/solidarity/articles/ammr-067.md) | [RULE-AMMR-067-001](../../domains/solidarity/rules/rule-ammr-067-001.md), [Omfördelning UT](../../domains/solidarity/processes/relocation-out.md) |
 | 4 veckor — överföring vid omfördelning (UT) | [AMMR art. 67.11](../../domains/solidarity/articles/ammr-067.md) | [RULE-AMMR-067-001](../../domains/solidarity/rules/rule-ammr-067-001.md) |
+| 30 dagar — svar på framställan om frivillig ansvarskompensation (IN), från mottagandet. Får godta färre ansökningar. Ingen följd angiven, tystnad är inte godtagande | [AMMR art. 69.2](../../domains/solidarity/articles/ammr-069.md) | [RULE-AMMR-063-002](../../domains/solidarity/rules/rule-ammr-063-002.md) |
+| Så snart som möjligt efter årets slut — obligatorisk ansvarskompensation (IN), på begäran av den gynnade staten, när utfästa omfördelningar inte genomförts | [AMMR art. 63.5](../../domains/solidarity/articles/ammr-063.md) | [RULE-AMMR-063-001](../../domains/solidarity/rules/rule-ammr-063-001.md) |
+| Villkor, ingen egen frist: ansvarskompensation får bara ske om fristen för framställan om övertagande (art. 39.1, 2 månader från registreringen) inte har löpt ut | [AMMR art. 63.8 c](../../domains/solidarity/articles/ammr-063.md) | [RULE-AMMR-063-001](../../domains/solidarity/rules/rule-ammr-063-001.md), [RULE-AMMR-063-002](../../domains/solidarity/rules/rule-ammr-063-002.md) |
+
+> **Ansvarskompensation flyttar ingen person.** Fristerna för överföringsbeslut och överföring (67.10, 67.11) gäller därför inte. Det frivilliga och det obligatoriska spåret beskrivs i [PROC-SOL-001](../../domains/solidarity/processes/relocation.md#separat-spar-ansvarskompensation).
 
 ### Återvändande vid gräns
 
@@ -163,6 +168,8 @@ Sårbarhet påverkar fristerna på två sätt. Bedömningarna har **egna frister
 | Framställan om övertagande | 2 månader | 4 månader | [RULE-CRI-012-001](../../domains/crisis/rules/rule-cri-012-001.md) |
 | Svar på framställan | 1 månad | 2 månader | [RULE-CRI-012-001](../../domains/crisis/rules/rule-cri-012-001.md) |
 | Överföring | 6 månader | 1 år | [RULE-CRI-012-001](../../domains/crisis/rules/rule-cri-012-001.md) |
+| Ansvarskompensation, svar på framställan | 30 dagar (AMMR 69.2) | 30 dagar, samma förfarande (Kris 9.3). Därutöver obligatorisk kompensation upp till 100 % av behoven (Kris 9.1) | [RULE-CRI-009-001](../../domains/crisis/rules/rule-cri-009-001.md) |
+| Nedsättning av framtida bidrag efter ansvar utöver den rättvisa andelen | — | Inom 5 år från att krisbeslutet upphört (Kris 9.4 b) | [RULE-CRI-009-001](../../domains/crisis/rules/rule-cri-009-001.md) |
 
 ---
 

@@ -22,8 +22,10 @@ AMMR:s solidaritetsmekanism är inte enbart omfördelning — den består av fle
 - Överföring inom 4 veckor efter bekräftelse.
 
 **2. Ansvarskompensationer (responsibility offsets, art. 63)**
-- Obligatorisk konsekvens om en stat inte omfördelar.
-- Staten tar istället på sig prövningsansvar för ett antal ansökningar som annars skulle tillhöra den utsatta staten.
+- Staten tar på sig prövningsansvar för ett antal ansökningar som annars skulle tillhöra den utsatta staten. Ingen person flyttas.
+- **Frivilligt** (63.1–63.2, art. 69): den gynnade staten anmodar, eller en bidragande stat erbjuder sig. Svar inom 30 dagar.
+- **Obligatoriskt** (63.3–63.5): när utfästelserna ligger under tröskelvärdena, eller när en stat inte har genomfört sina utfästa omfördelningar vid årets slut och den gynnade staten begär det. Vid kris upp till 100 % av behoven ([Kris 9](../../crisis/articles/crisis-009.md)).
+- Se [CON-SOL-003](../concepts/responsibility-offset.md).
 
 **3. Ekonomiska bidrag (art. 64)**
 - Minst 20 000 euro per person som inte omfördelas.
@@ -33,7 +35,7 @@ AMMR:s solidaritetsmekanism är inte enbart omfördelning — den består av fle
 - Kapacitetsuppbyggnad, tekniskt bistånd, personal etc.
 - Flexibel form som inte innebär fysisk omfördelning.
 
-**Hierarkin:** Omfördelning → Ansvarskompensation → Ekonomiska bidrag → Alternativa åtgärder. En stat som inte omfördelar tvingas kompensera — systemet är designat så att ingen kan undvika solidaritet helt.
+**Ordningen:** Omfördelning → Ansvarskompensation → Ekonomiska bidrag → Alternativa åtgärder. En stat som inte genomför sina utfästa omfördelningar kan, på begäran av den gynnade staten, bli skyldig att ta ansvar för motsvarande antal ansökningar (63.5).
 
 ---
 

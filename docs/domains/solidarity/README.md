@@ -89,7 +89,8 @@ Ansvar övergår till mottagande stat (art. 68)
 
 | Regel | Beskrivning |
 |-------|-------------|
-| [RULE-AMMR-063-001](rules/rule-ammr-063-001.md) | Obligatorisk ansvarskompensation vid vägran att omfördela |
+| [RULE-AMMR-063-001](rules/rule-ammr-063-001.md) | Obligatorisk ansvarskompensation (63.3–63.5) |
+| [RULE-AMMR-063-002](rules/rule-ammr-063-002.md) | Frivillig ansvarskompensation (63.1–63.2, art. 69) |
 
 ### AMMR artikel 66 — Referensnyckel
 

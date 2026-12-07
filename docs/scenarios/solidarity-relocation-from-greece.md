@@ -58,8 +58,8 @@ Om Finland åberopar säkerhetsskäl för just Amara:
 - Motiverad vägran
 - Grekland föreslår annan sökande
 
-Om Finland systematiskt inte omfördelar sin kvot:
-- Ansvarskompensation aktiveras (art. 63) — Finland tar istället över prövningsansvar för motsvarande antal ansökningar
+Om Finland inte har genomfört sina utfästa omfördelningar vid årets slut:
+- Grekland kan begära ansvarskompensation (art. 63.5). Finland ska då, så snart som möjligt, ta över prövningsansvaret för upp till det utfästa antalet ansökningar. Villkoren i 63.8 gäller, bland annat att fristen i art. 39.1 inte har löpt ut
 
 → [RULE-AMMR-063-001](../domains/solidarity/rules/rule-ammr-063-001.md)
 
@@ -70,4 +70,4 @@ Om Finland systematiskt inte omfördelar sin kvot:
 - Omfördelning innebär fysisk överföring + ansvarsövergång
 - 4 veckor för överföring (kortare än ordinarie 6 månader)
 - Säkerhetsvägran möjlig per individ men inte systematiskt
-- Ansvarskompensation = "konsekvensen av att inte omfördela"
+- Ansvarskompensation är obligatorisk på begäran när utfästelserna inte genomförts (63.5), men kan också avtalas frivilligt (63.1–63.2)

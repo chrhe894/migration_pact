@@ -45,6 +45,8 @@ def esc(t):
 
 
 def dur(x):
+    if x is None:
+        return "ingen fast längd"
     v, u = x
     if v == 1:
         u = {"månader": "månad", "veckor": "vecka", "dagar": "dag", "timmar": "timme",
@@ -92,6 +94,7 @@ def validate(d):
         assert f["id"] not in ids, f["id"]
         ids.add(f["id"])
         assert f["akt"] in AKTER, f["akt"]
+        assert f["längd"] or f.get("tidsangivelse"), (f["id"], "längd saknas: ange tidsangivelse")
         for x in starts(f["start"]):
             assert x in S, (f["id"], x)
         for a in f["åtgärder"]:
@@ -142,7 +145,8 @@ Underlag och detaljer finns på [Frysning och förlängning](frysning-och-forlan
 ```text
 FRIST
   id, namn, akt, källa
-  längd        ordinarie längd (värde, enhet)
+  längd        ordinarie längd (värde, enhet), eller null när texten inte anger någon längd
+  tidsangivelse  texten när längd är null, till exempel "så snart som möjligt"
   start        startpunkt (S-kod), ibland flera alternativ
   följd        vad som händer om fristen passeras
   åtgärder     meny av ÅTGÄRDER
@@ -219,7 +223,8 @@ FRIST
             o.append(f"### {f['id']}")
             o.append("")
             st = " eller ".join(code(x) for x in starts(f["start"]))
-            o.append(f"**{esc(f['namn'])}.** {dur(f['längd'])} från {st}. Källa: {esc(f['källa'])}. Process: {f['process'][0]} → {f['process'][1]}.")
+            längd = dur(f["längd"]) if f["längd"] else f"Ingen fast längd ({esc(f['tidsangivelse'])})"
+            o.append(f"**{esc(f['namn'])}.** {längd} från {st}. Källa: {esc(f['källa'])}. Process: {f['process'][0]} → {f['process'][1]}.")
             o.append("")
             o.append(f"Följd om fristen passeras: {esc(f['följd'])}.")
             if f.get("startnot"):
@@ -444,7 +449,7 @@ hide:
             parent[f["id"]] = nr
             st = " eller ".join(esc(d["startpunkter"][x]) for x in starts(f["start"]))
             namn = f"{esc(f['namn'])} ({esc(f['källa'])})"
-            tid = kort(f["längd"])
+            tid = kort(f["längd"]) if f["längd"] else esc(f["tidsangivelse"])
             ers = ""
             typ = "Ordinarie"
             följd = esc(f["följd"])

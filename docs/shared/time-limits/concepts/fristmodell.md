@@ -22,7 +22,8 @@ Underlag och detaljer finns på [Frysning och förlängning](frysning-och-forlan
 ```text
 FRIST
   id, namn, akt, källa
-  längd        ordinarie längd (värde, enhet)
+  längd        ordinarie längd (värde, enhet), eller null när texten inte anger någon längd
+  tidsangivelse  texten när längd är null, till exempel "så snart som möjligt"
   start        startpunkt (S-kod), ibland flera alternativ
   följd        vad som händer om fristen passeras
   åtgärder     meny av ÅTGÄRDER
@@ -81,7 +82,7 @@ FRIST
 | `SUSPBEG` | Begärd suspensiv verkan | Personen har begärt suspensiv verkan och domstolen har ännu inte beslutat | Ärende | [F-AMMR-46](#f-ammr-46) |
 | `FÖRVAR` | Förvar | Personen hålls i förvar enligt AMMR art. 44 | Ärende | [F-AMMR-39](#f-ammr-39), [F-AMMR-40](#f-ammr-40), [F-AMMR-41A](#f-ammr-41a), [F-AMMR-46](#f-ammr-46) |
 | `FÖRVSEN` | Senare förvar | Förvaret började senare än vid registreringen. Används tillsammans med FÖRVAR | Ärende | [F-AMMR-39](#f-ammr-39), [F-AMMR-41A](#f-ammr-41a) |
-| `TRÄFF` | Träff i Eurodac eller VIS | Träff på uppgifter enligt Eurodac art. 22 eller 24 | Ärende | [F-AMMR-39](#f-ammr-39), [F-AMMR-40](#f-ammr-40) |
+| `TRÄFF` | Träff i Eurodac eller VIS | Träff på uppgifter enligt Eurodac art. 22 eller 24, eller träff i VIS | Ärende | [F-AMMR-39](#f-ammr-39), [F-AMMR-40](#f-ammr-40) |
 | `BRÅDSK` | Brådskande svar | Anmodande stat har begärt brådskande svar eftersom ansökan registrerats efter beslut om nekad inresa eller återvändande (AMMR 39.2) | Ärende | [F-AMMR-40](#f-ammr-40) |
 | `UNDANH` | Undanhållna uppgifter | Den anmodade staten har vid informationsutbyte undanhållit uppgifter som visar att den är ansvarig | Ärende | [F-AMMR-39](#f-ammr-39) |
 | `UAM` | Ensamkommande barn | Sökanden är ett ensamkommande barn och det bedöms vara för barnets bästa | Ärende | [F-AMMR-39](#f-ammr-39) |
@@ -90,7 +91,9 @@ FRIST
 | `OMPRÖV` | Begäran om omprövning | Anmodande stat begär omprövning efter avslag eller icke-bekräftelse | Ärende | [F-AMMR-40](#f-ammr-40) |
 | `HÄLSA` | Hälsohinder | Biometrin kan inte tas på grund av åtgärder för att skydda personens hälsa eller folkhälsan | Ärende | [F-EUR-15](#f-eur-15), [F-EUR-22](#f-eur-22), [F-EUR-23](#f-eur-23), [F-EUR-24](#f-eur-24), [F-EUR-20](#f-eur-20), [F-EUR-26](#f-eur-26) |
 | `GRÄNS72` | Mer än 72 timmar vid gränsen | Person enligt Screening art. 5.1 a, som omfattas av Eurodac art. 23.1 och 23.4, har fysiskt uppehållit sig vid den yttre gränsen i mer än 72 timmar | Ärende | [F-SCR-8-3](#f-scr-8-3) |
+| `ANNMYND` | Ansökan hos annan myndighet | Ansökan gjordes hos en myndighet som tar emot men inte registrerar ansökningar, till exempel Polismyndigheten vid screening (APR 27.3) | Ärende | [F-APR-27](#f-apr-27) |
 | `GRÄNS` | Gränsförfarande | Ansökan prövas i gränsförfarandet för asyl | Ärende | [F-APR-28](#f-apr-28) |
+| `EFTERF` | Efterföljande ansökan | Ansökan är en efterföljande ansökan enligt APR art. 3.19 och prövas först i en förhandsprövning (art. 55) | Ärende | [F-APR-35-1](#f-apr-35-1), [F-APR-35-4](#f-apr-35-4) |
 | `PÅSKYND` | Påskyndat förfarande | En grund i APR art. 42.1 eller 42.3 är tillämplig | Ärende | [F-APR-35-4](#f-apr-35-4) |
 | `SENANS` | Sen ansökan efter återvändandebeslut | Ansökan gjordes först efter sju arbetsdagar från att beslutet om återvändande mottogs, sökanden var informerad om följderna och inga nya relevanta faktorer har framkommit (APR 38.1 e) | Ärende | [F-APR-35-1](#f-apr-35-1) |
 | `NEKAPÅSK` | Beslut med kortare överklagandefrist | Beslut att neka prövning, eller avslag som implicit återkallad, ogrundad eller uppenbart ogrundad när en grund i APR 42.1 eller 42.3 gällde | Ärende | [F-APR-67-7](#f-apr-67-7) |
@@ -101,14 +104,14 @@ FRIST
 | `TSKYDD` | Tillfälligt skydd består | Det tillfälliga skyddet varar fortfarande | Ärende | [F-EUR-29-9](#f-eur-29-9) |
 | `MASSINFL` | Högt tryck | Oproportionellt stort antal ansökningar inom samma tid, så att fristen inte kan hållas. Inte kris, inget EU-beslut | Läge | [F-AMMR-23](#f-ammr-23), [F-APR-23](#f-apr-23), [F-APR-27](#f-apr-27), [F-APR-28](#f-apr-28), [F-APR-35-1](#f-apr-35-1), [F-APR-35-4](#f-apr-35-4), [F-RCD-27](#f-rcd-27) |
 | `EXCEPT` | Andra exceptionella situationer | Andra exceptionella situationer än ett oproportionellt stort antal ansökningar. Texten ger inga exempel. Gäller bara företrädare för ensamkommande barn | Läge | [F-AMMR-23](#f-ammr-23), [F-APR-23](#f-apr-23), [F-RCD-27](#f-rcd-27) |
-| `KOMPLEX` | Komplexitet | Komplexa faktiska eller rättsliga omständigheter | Ärende | [F-AMMR-67-9](#f-ammr-67-9), [F-APR-35-1](#f-apr-35-1), [F-APR-35-4](#f-apr-35-4), [F-APR-35-3](#f-apr-35-3) |
+| `KOMPLEX` | Komplexitet | Komplexa faktiska eller rättsliga omständigheter, eller särskilt komplicerad granskning | Ärende | [F-AMMR-67-9](#f-ammr-67-9), [F-APR-35-1](#f-apr-35-1), [F-APR-35-4](#f-apr-35-4), [F-APR-35-3](#f-apr-35-3) |
 | `SÖKFÖRS` | Sökande ej fullgjort | Förseningen kan uppenbart och enbart hänföras till att sökanden inte fullgjort sina skyldigheter enligt APR art. 9 | Ärende | [F-APR-35-1](#f-apr-35-1), [F-APR-35-4](#f-apr-35-4) |
 | `MÅNGAÄR` | Många ärenden samtidigt | Ett stort antal ärenden behöver kontrolleras samtidigt (omfördelning) | Läge | [F-AMMR-67-9](#f-ammr-67-9) |
 | `TEKNIK` | Tekniska problem | Allvarliga tekniska problem. Förlängningen används för att genomföra nationella kontinuitetsplaner | Läge | [F-EUR-15](#f-eur-15), [F-EUR-22](#f-eur-22), [F-EUR-23](#f-eur-23), [F-EUR-24](#f-eur-24), [F-EUR-26](#f-eur-26) |
 | `PLÖTSL` | Plötslig tillströmning | Plötslig tillströmning vid sök och räddning. Anmäls till kommissionen och övriga medlemsstater | Läge | [F-EUR-24](#f-eur-24) |
 | `DRIFT` | Driftsavbrott | Driftsavbrott i en nationell åtkomstpunkt (DubliNet) | Läge | [F-AMMR-39](#f-ammr-39), [F-AMMR-40](#f-ammr-40), [F-AMMR-41A](#f-ammr-41a), [F-AMMR-41B](#f-ammr-41b) |
 | `BILAT` | Bilateral överenskommelse | Medlemsstaterna har ingått en bilateral administrativ överenskommelse enligt AMMR 53.1 b | Läge | [F-AMMR-39](#f-ammr-39), [F-AMMR-40](#f-ammr-40), [F-AMMR-41A](#f-ammr-41a), [F-AMMR-41B](#f-ammr-41b) |
-| `KRIS` | Kris eller force majeure | Rådets genomförandebeslut godkänner undantaget för medlemsstaten (krisförordningen art. 4) | EU-beslut | [F-AMMR-39](#f-ammr-39), [F-AMMR-40](#f-ammr-40), [F-AMMR-41A](#f-ammr-41a), [F-AMMR-41B](#f-ammr-41b), [F-AMMR-46](#f-ammr-46), [F-APR-27](#f-apr-27), [F-APR-51-2](#f-apr-51-2), [F-RET-4-2](#f-ret-4-2) |
+| `KRIS` | Kris eller force majeure | Rådets genomförandebeslut godkänner undantaget för medlemsstaten (krisförordningen art. 4) | EU-beslut | [F-AMMR-39](#f-ammr-39), [F-AMMR-40](#f-ammr-40), [F-AMMR-41A](#f-ammr-41a), [F-AMMR-41B](#f-ammr-41b), [F-AMMR-46](#f-ammr-46), [F-AMMR-69-2](#f-ammr-69-2), [F-APR-27](#f-apr-27), [F-APR-51-2](#f-apr-51-2), [F-RET-4-2](#f-ret-4-2) |
 | `KRISANSV` | Ansvarig stat i kris | Den ansvariga staten står inför kris eller force majeure och tillämpar krisförordningen art. 12 | EU-beslut | [F-AMMR-46](#f-ammr-46) |
 
 ## Startpunkter och händelser
@@ -123,6 +126,7 @@ FRIST
 | `S-HINDSLUT` | Hälsorelaterade hinder har undanröjts |
 | `S-TSKYDD` | Registrering som tillfälligt skyddad |
 | `S-GJORD` | Ansökan görs (APR art. 26) |
+| `S-INFOMOTT` | Den registrerande myndigheten tar emot information om en ansökan som gjorts hos en annan myndighet (APR art. 27.3) |
 | `S-REG` | Ansökan registreras (APR art. 27) |
 | `S-INL` | Ansökan lämnas in (APR art. 28) |
 | `S-INLANSV` | Ansökan lämnas in i den ansvariga staten efter överföring (APR art. 28.2) |
@@ -140,6 +144,8 @@ FRIST
 | `S-INFOBEG` | Begäran om information tas emot |
 | `S-OMFINFO` | Omfördelningsstaten tar emot information om omfördelning |
 | `S-OMFBEKR` | Omfördelningsstaten bekräftar omfördelningen |
+| `S-KOMPFR` | Den bidragande staten tar emot en framställan om frivillig ansvarskompensation (AMMR 63.1–63.2, 69.1) |
+| `S-KOMPBEG` | Den bidragande staten tar emot en begäran om obligatorisk ansvarskompensation efter årets slut (AMMR 63.5) |
 | `S-UTFÄRD` | Sökandehandlingen utfärdas |
 | `S-BEVILJ` | Internationellt skydd eller humanitär status beviljas (nationell vidarebosättning) |
 | `S-EJSTANNA` | Personen har inte längre rätt att stanna kvar och tillåts inte stanna kvar |
@@ -309,6 +315,28 @@ Följd om fristen passeras: Ingen följd angiven. 67.13 hänvisar inte till 46.2
 |----------|-----|----------|---------------|---------|------|-------|-------|--------------|
 | `SUSP` | Frysning | 4 veckor på nytt | `S-SLUTBESL` | Domstol | — | Som fristen | AMMR 67.11 | S2 |
 
+### F-AMMR-69-2
+
+**Svar på framställan om frivillig ansvarskompensation.** 30 dagar från `S-KOMPFR`. Källa: AMMR art. 69.2. Process: Solidaritet → Ansvar.
+
+Följd om fristen passeras: Ingen följd angiven. Tystnad räknas inte som godtagande.
+
+Startpunkt: Gäller det frivilliga spåret (63.1–63.2). Den bidragande staten får godta ett lägre antal. Ansvarskompensation får bara gälla ansökningar där fristen i art. 39.1 inte har löpt ut (63.8 c).
+
+| Attribut | Typ | Ny frist | Ny startpunkt | Utlöses | Krav | Följd | Källa | Tidigare rad |
+|----------|-----|----------|---------------|---------|------|-------|-------|--------------|
+| `KRIS` | Ingen påverkan | — | Oförändrad | Rådsbeslut | Vid kris används samma förfarande och samma frist (Kris 9.3) | Som fristen | Kris 9.3 | — |
+
+### F-AMMR-63-5
+
+**Obligatorisk ansvarskompensation efter årets slut.** Ingen fast längd (så snart som möjligt) från `S-KOMPBEG`. Källa: AMMR art. 63.5. Process: Solidaritet → Ansvar.
+
+Följd om fristen passeras: Ingen följd angiven. Skyldigheten att ta ansvar kvarstår.
+
+Startpunkt: Den bidragande staten har inte genomfört sina utfästa omfördelningar vid årets slut. Upp till det utfästa antalet. Ansvarskompensation får bara gälla ansökningar där fristen i art. 39.1 inte har löpt ut (63.8 c).
+
+Inga åtgärder. Fristen kan inte förlängas, förkortas eller frysas.
+
 ---
 
 ## Screening
@@ -440,6 +468,15 @@ Följd om fristen passeras: Ingen följd angiven.
 |----------|-----|----------|---------------|---------|------|-------|-------|--------------|
 | `MASSINFL` | Förlängning | 15 dagar | Oförändrad | Gäller direkt | — | Som fristen | APR 27.5 | 7 |
 | `KRIS` | Förlängning | 4 veckor | Oförändrad | Rådsbeslut | Vid kris enligt art. 1.4 a bara under perioden i det ursprungliga rådsbeslutet (Kris 10.4). Personer med särskilda mottagandebehov och barn med familj registreras först (10.2) | Som fristen | Kris 10.1 | K1 |
+| `ANNMYND` | Förlängning | 5 dagar | `S-INFOMOTT` | Gäller direkt | Den mottagande myndigheten underrättar utan dröjsmål och senast inom tre arbetsdagar från att ansökan gjordes (F-APR-27-3). **Oklart:** Texten säger inte vad som gäller om underrättelsen kommer efter tre arbetsdagar | Som fristen | APR 27.3 | — |
+
+### F-APR-27-3
+
+**Underrättelse från myndighet som inte registrerar.** 3 arbetsdagar från `S-GJORD`. Källa: APR art. 27.3. Process: Registrering → Registrering.
+
+Följd om fristen passeras: Ingen följd angiven.
+
+Inga åtgärder. Fristen kan inte förlängas, förkortas eller frysas.
 
 ### F-APR-28
 
@@ -473,6 +510,7 @@ Följd om fristen passeras: Uttryckligen ingen följd. Ansökan blir inte prövn
 | `MASSINFL` | Förlängning | +högst 2 månader (totalt högst 4 månader) | Oförändrad | Myndigheten beslutar | — | Som fristen | APR 35.2 | 19 |
 | `KOMPLEX` | Förlängning | +högst 2 månader (totalt högst 4 månader) | Oförändrad | Myndigheten beslutar | — | Som fristen | APR 35.2 | 19 |
 | `SÖKFÖRS` | Förlängning | +högst 2 månader (totalt högst 4 månader) | Oförändrad | Myndigheten beslutar | — | Som fristen | APR 35.2 | 19 |
+| `EFTERF` | Ingen påverkan | — | Oförändrad | Gäller direkt | Förhandsprövningen (art. 55) har ingen egen frist och ryms inom två månader. Samma frist gäller om prövning nekas (art. 38.2) | Som fristen | APR 35.1, 38.2, 55 | — |
 | `SENANS` | Förkortning | 10 arbetsdagar | Oförändrad | Gäller direkt | **Oklart:** Startpunkten anges inte uttryckligen | Som fristen | APR 35.1 andra st., 38.1 e | FK10 |
 
 ### F-APR-35-4
@@ -489,6 +527,7 @@ Startpunkt: S-INLANSV gäller när sökanden överförts enligt AMMR (35.6).
 | `KOMPLEX` | Förlängning | +högst 6 månader (totalt högst 12 månader) | Oförändrad | Myndigheten beslutar | — | Som fristen | APR 35.5 | 20 |
 | `SÖKFÖRS` | Förlängning | +högst 6 månader (totalt högst 12 månader) | Oförändrad | Myndigheten beslutar | — | Som fristen | APR 35.5 | 20 |
 | `PÅSKYND` | Förkortning | 3 månader | Oförändrad | Gäller direkt | — | Som fristen | APR 35.3, 42 | FK11 |
+| `EFTERF` | Förkortning | 3 månader | Oförändrad | Gäller direkt | Prövningen ska påskyndas när prövning inte nekas (42.1 g). För underåriga 42.3 c. Byte till ordinarie prövning vid komplexitet (42.2) eller särskilda behov (21.2) | Som fristen | APR 42.1 g, 35.3 | — |
 | `OSÄKURSPR` | Uppskjutande | högst 21 månader | Oförändrad | Myndigheten beslutar | Översyn av ursprungslandet minst var fjärde månad. Sökanden informeras om skälen. Kommissionen och asylbyrån informeras | Som fristen | APR 35.7 | — |
 
 ### F-APR-35-3
@@ -621,4 +660,4 @@ Följd om fristen passeras: Återvändandet fortsätter enligt direktiv 2008/115
 | FK13 | [F-APR-67-7](#f-apr-67-7) | NEKAPÅSK |
 | FK14 | — | Frivillig avresa högst 15 dagar (2024/1349 art. 4.5) är en egen frist utan åtgärder. Jämförelsen med 2008/115/EG (7–30 dagar) är ingen åtgärd |
 
-Modellen har 32 frister, 82 åtgärder och 39 åtgärdsattribut.
+Modellen har 35 frister, 86 åtgärder och 41 åtgärdsattribut.

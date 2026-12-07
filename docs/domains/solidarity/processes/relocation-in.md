@@ -121,7 +121,7 @@ Besked-fristen startar vid **mottagandet av begäran**, inte vid en accept, och 
 
 - [RULE-AMMR-067-001](../rules/rule-ammr-067-001.md) — Förfarande inför omfördelning
 - [RULE-AMMR-057-001](../rules/rule-ammr-057-001.md) — Skyldighet att bidra
-- [RULE-AMMR-063-001](../rules/rule-ammr-063-001.md) — Ansvarskompensation (separat spår, se översikten)
+- [RULE-AMMR-063-001](../rules/rule-ammr-063-001.md), [RULE-AMMR-063-002](../rules/rule-ammr-063-002.md) — Obligatorisk och frivillig ansvarskompensation (separat spår, se [översikten](relocation.md#separat-spar-ansvarskompensation))
 
 ---
 

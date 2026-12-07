@@ -54,7 +54,7 @@ Omfördelning är den primära men inte den enda formen av solidaritet. En stat 
 
 | Om staten inte omfördelar | Konsekvens | Rättslig grund |
 |---------------------------|------------|----------------|
-| Ansvarskompensation | Staten övertar prövningsansvar för motsvarande antal ansökningar | [RULE-AMMR-063-001](../rules/rule-ammr-063-001.md) (art. 63) |
+| Ansvarskompensation | Staten övertar prövningsansvar för upp till det utfästa antalet ansökningar, på begäran av den gynnade staten (63.5). Det finns också ett frivilligt spår (63.1–63.2) | [RULE-AMMR-063-001](../rules/rule-ammr-063-001.md), [RULE-AMMR-063-002](../rules/rule-ammr-063-002.md) (art. 63, 69) |
 | Ekonomiskt bidrag | Minst 20 000 euro per person som inte omfördelas | [art. 64](../articles/ammr-064.md) |
 | Alternativa åtgärder | Kapacitetsstöd, personal, tekniskt bistånd | [art. 65](../articles/ammr-065.md) |
 

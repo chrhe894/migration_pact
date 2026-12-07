@@ -496,11 +496,12 @@ nav:
       - Begrepp:
         - Solidaritetspool: domains/solidarity/concepts/solidarity-pool.md
         - Omfördelning: domains/solidarity/concepts/relocation.md
-        - Ansvarsavräkning: domains/solidarity/concepts/responsibility-offset.md
+        - Ansvarskompensation: domains/solidarity/concepts/responsibility-offset.md
         - Referensnyckel: domains/solidarity/concepts/reference-key.md
       - Regler:
         - RULE-AMMR-057-001: domains/solidarity/rules/rule-ammr-057-001.md
         - RULE-AMMR-063-001: domains/solidarity/rules/rule-ammr-063-001.md
+        - RULE-AMMR-063-002: domains/solidarity/rules/rule-ammr-063-002.md
         - RULE-AMMR-066-001: domains/solidarity/rules/rule-ammr-066-001.md
         - RULE-AMMR-067-001: domains/solidarity/rules/rule-ammr-067-001.md
       - Tolkningar:
@@ -538,6 +539,7 @@ nav:
         - Force majeure: domains/crisis/concepts/force-majeure.md
         - Instrumentalisering: domains/crisis/concepts/instrumentalisation.md
       - Regler:
+        - RULE-CRI-009-001: domains/crisis/rules/rule-cri-009-001.md
         - RULE-CRI-010-001: domains/crisis/rules/rule-cri-010-001.md
         - RULE-CRI-011-001: domains/crisis/rules/rule-cri-011-001.md
         - RULE-CRI-012-001: domains/crisis/rules/rule-cri-012-001.md
