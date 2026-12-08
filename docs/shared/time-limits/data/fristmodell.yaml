@@ -218,9 +218,9 @@ frister:
       - {attribut: [SUSPBEG], typ: UPPSKJUTANDE, sätt: INGEN, till: H-DOMSUSP, utlöses: DOMSTOL, krav: "Överföring får inte verkställas förrän domstolen beslutat, inom en månad. Fristen löper under tiden. Avslås begäran blir det ingen ny startpunkt", källa: AMMR 43.3}
       - {attribut: [FÖRVAR], typ: FÖRKORTNING, sätt: ERSÄTT, längd: [5, veckor], utlöses: DIREKT, följd: "Personen ska friges (45.4)", återgång: true, källa: AMMR 45.3 a, tidigare: FK8}
       - {attribut: [FÖRVAR, SUSP], typ: FRYSNING, sätt: SAMMA, längd: [5, veckor], ny_start: S-SUSPSLUT, utlöses: DOMSTOL, följd: "Personen ska friges (45.4)", återgång: true, källa: AMMR 45.3 b, tidigare: 18a–18d}
-      - {attribut: [KRIS], typ: FÖRLÄNGNING, sätt: ERSÄTT, längd: [1, år], utlöses: RÅDSBESLUT, följd: "Krisstaten blir ansvarig (Kris 12.3)", källa: Kris 12.2 d, tidigare: K6}
-      - {attribut: [KRIS, SUSP], typ: FRYSNING, sätt: SAMMA, längd: [1, år], ny_start: S-SLUTBESL, utlöses: DOMSTOL, följd: "Krisstaten blir ansvarig (Kris 12.3)", källa: Kris 12.2 d, tidigare: K7}
-      - {attribut: [KRISANSV], typ: UPPSKJUTANDE, sätt: ERSÄTT, längd: [1, år], högst: true, till: H-KRISSLUT, utlöses: RÅDSBESLUT, krav: "Överföring verkställs inte förrän den ansvariga staten inte längre är i kris, om den inte samtycker", följd: "Den ansvariga staten befrias, ansvaret övergår till den överförande staten (Kris 12.4)", källa: Kris 12.4}
+      - {attribut: [KRIS], typ: FÖRLÄNGNING, sätt: ERSÄTT, längd: [1, år], utlöses: RÅDSBESLUT, följd: "Krisstaten blir ansvarig (Kris 12.3)", källa: Kris 12.2 d, tidigare: K6a–K6b}
+      - {attribut: [KRIS, SUSP], typ: FRYSNING, sätt: SAMMA, längd: [1, år], ny_start: S-SLUTBESL, utlöses: DOMSTOL, följd: "Krisstaten blir ansvarig (Kris 12.3)", källa: Kris 12.2 d, tidigare: K7a–K7b}
+      - {attribut: [KRISANSV], typ: UPPSKJUTANDE, sätt: ERSÄTT, längd: [1, år], högst: true, till: H-KRISSLUT, utlöses: RÅDSBESLUT, krav: "Överföring verkställs inte förrän den ansvariga staten inte längre är i kris, om den inte samtycker", följd: "Den ansvariga staten befrias, ansvaret övergår till den överförande staten (Kris 12.4)", källa: Kris 12.4, tidigare: K10a–K10b}
 
   - id: F-AMMR-37
     namn: Ansvarets upphörande efter gränsförfarandet

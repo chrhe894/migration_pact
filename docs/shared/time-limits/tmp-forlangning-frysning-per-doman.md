@@ -18,9 +18,9 @@ search:
 - **Tidsfrist:** ordinarie frist → frist efter förlängning eller förkortning, eller den nya startpunkten vid frysning.
 - **Frysning** betyder att en ny frist räknas från en ny startpunkt. Fristen pausas inte. Vid hälsohinder i Eurodac (rad 6, 11 och 23) är den nya fristen kortare (48 h) än den ordinarie.
 - **Oproportionellt stort antal ansökningar** (rad 7, 8, 12, 13, 19, 20) är inte kris och kräver inget EU-beslut. Myndigheten bedömer själv om det blivit omöjligt att hålla fristen. Kris (massankomst enligt krisförordningen art. 1.4 a) kräver beslut av kommissionen och rådet, se [Krisläge](#krislage).
-- **ÖVERT/ÅTERT och UT/IN** (rad 15a–18d): ÖVERT = övertagande, ÅTERT = återtagande. UT = Sverige är anmodande och överförande stat och äger fristen. IN = Sverige är anmodad och ansvarig stat och bevakar fristen, eftersom skyldigheten att överta eller återta upphör om den passeras (AMMR 46.2). Fristen startar när framställan om övertagande godtogs eller aviseringen om återtagande bekräftades, även när godtagandet eller bekräftelsen är tyst (AMMR 40.8, 41.4). Övriga Ansvar-rader (13, 14, K2–K7, FK3–FK9) är inte uppdelade ännu.
+- **ÖVERT/ÅTERT och UT/IN** (rad 15a–18d): ÖVERT = övertagande, ÅTERT = återtagande. UT = Sverige är anmodande och överförande stat och äger fristen. IN = Sverige är anmodad och ansvarig stat och bevakar fristen, eftersom skyldigheten att överta eller återta upphör om den passeras (AMMR 46.2). Fristen startar när framställan om övertagande godtogs eller aviseringen om återtagande bekräftades, även när godtagandet eller bekräftelsen är tyst (AMMR 40.8, 41.4). Krisraderna K2–K7 och K10 är märkta på samma sätt, se [Krisläge](#krislage). Övriga Ansvar-rader (13, 14, FK3–FK9) är inte uppdelade ännu.
 - **Ordning:** raderna följer [livscykeln](../../CASE_LIFECYCLE.md) och sorteras efter när fristen startar i ärendets förlopp.
-- **Egna tabeller:** [Solidaritet](#solidaritet-omfordelning) (S1–S2), [Krisläge](#krislage) (K1–K9) och [Förkortningar](#forkortningar) (FK1–FK14).
+- **Egna tabeller:** [Solidaritet](#solidaritet-omfordelning) (S1–S2), [Krisläge](#krislage) (K1–K10) och [Förkortningar](#forkortningar) (FK1–FK14).
 
 ## Ordinarie läge
 
@@ -91,15 +91,26 @@ Omfördelningen startar när en person identifieras för omfördelning från sol
 
 Gäller bara när rådet genom ett genomförandebeslut har godkänt undantagen för medlemsstaten (krisförordningen 2024/1359, art. 4). Registrering, ansvar och gränsförfarande för asyl gäller vid kris eller force majeure. Gränsförfarandet för återvändande gäller bara vid kris (Return art. 6).
 
+**Vem som är i kris avgör märkningen.** Förlängningarna i krisförordningen art. 12 gäller bara den stat som står inför krisen. Därför har raderna K2–K7 och K10 två märkningar i villkoret:
+
+- **Annan stat i kris:** Sverige bevakar fristen eller väntar på krisstaten. Det är det vanligaste fallet.
+- **Sverige i kris:** Sverige äger fristen. Missar Sverige fristerna i 12.2 a, b eller d blir Sverige ansvarigt (12.3).
+
+K6, K7 och K10 är uppdelade i ÖVERT och ÅTERT (a och b), eftersom fristen startar vid godtagandet respektive bekräftelsen. Samma princip gäller rad 15–18.
+
 | # | Status | Processlista - start * | Processlista stopp * | Kortnamn * | Villkor * | Tidsfrist * (dag/veckor/månad) | Aktivitet - start | Aktivitet - stopp | Flöde - start | Händelse - start | Flöde - stopp | Händelse - stopp | Typ * (Förlängning/Frysning) |
 |---|--------|------------------------|----------------------|------------|-----------|-------------------------------|-------------------|-------------------|---------------|------------------|---------------|------------------|------------------------------|
 | K1 | | Registrering | Registrering | Registrering vid kris (Kris 10.1) | Rådets beslut godkänner art. 10. Vid kris enligt art. 1.4 a gäller den bara under perioden i det ursprungliga beslutet, inte under förlängningar (10.4) | 5 dagar → 4 veckor från att ansökan gjordes | | | | | | | Förlängning |
-| K2 | | Registrering | Ansvar | Framställan om övertagande vid kris (Kris 12.2 a) | Rådets beslut godkänner art. 12. Missas fristen blir krisstaten ansvarig (12.3) | 2 månader → 4 månader från registreringen | | | | | | | Förlängning |
-| K3 | | Ansvar | Ansvar | Svar på framställan vid kris (Kris 12.2 b) | Rådets beslut godkänner art. 12. Missas fristen blir krisstaten ansvarig (12.3) | 1 månad → 2 månader | | | | | | | Förlängning |
-| K4 | | Eurodac | Ansvar | Avisering om återtagande vid kris (Kris 12.2 c) | Rådets beslut godkänner art. 12 | 2 veckor från Eurodac-träffen → 1 månad | | | | | | | Förlängning |
-| K5 | | Ansvar | Ansvar | Bekräftelse av återtagande vid kris (Kris 12.2 c) | Rådets beslut godkänner art. 12 | 2 veckor → 1 månad | | | | | | | Förlängning |
-| K6 | | Ansvar | Ansvar | Överföring vid kris (Kris 12.2 d) | Rådets beslut godkänner art. 12. Missas fristen blir krisstaten ansvarig (12.3) | 6 månader → 1 år | | | | | | | Förlängning |
-| K7 | | Ansvar | Ansvar | Överföring vid kris, suspensiv verkan (Kris 12.2 d) | Som K6, och överklagandet har suspensiv verkan | 1 år → ny full frist från slutligt beslut om överklagandet | | | | | | | Frysning |
+| K2 | | Registrering | Ansvar | Framställan om övertagande vid kris (Kris 12.2 a) | **Annan stat i kris:** ÖVERT-IN, krisstaten anmodar Sverige. **Sverige i kris:** ÖVERT-UT. Rådets beslut godkänner art. 12. Missas fristen blir krisstaten ansvarig (12.3) | 2 månader → 4 månader från registreringen | | | | | | | Förlängning |
+| K3 | | Ansvar | Ansvar | Svar på framställan vid kris (Kris 12.2 b) | **Annan stat i kris:** ÖVERT-UT, Sverige har anmodat och krisstaten svarar. **Sverige i kris:** ÖVERT-IN. Rådets beslut godkänner art. 12. Missas fristen blir krisstaten ansvarig (12.3) | 1 månad → 2 månader | | | | | | | Förlängning |
+| K4 | | Eurodac | Ansvar | Avisering om återtagande vid kris (Kris 12.2 c) | **Annan stat i kris:** ÅTERT-IN, krisstaten aviserar Sverige. **Sverige i kris:** ÅTERT-UT. Rådets beslut godkänner art. 12. 12.3 anger ingen följd för punkt c | 2 veckor från Eurodac-träffen → 1 månad | | | | | | | Förlängning |
+| K5 | | Ansvar | Ansvar | Bekräftelse av återtagande vid kris (Kris 12.2 c) | **Annan stat i kris:** ÅTERT-UT, Sverige har aviserat och krisstaten bekräftar. **Sverige i kris:** ÅTERT-IN. Rådets beslut godkänner art. 12. 12.3 anger ingen följd för punkt c | 2 veckor → 1 månad | | | | | | | Förlängning |
+| K6a | | Ansvar | Ansvar | Överföring vid kris, övertagande (Kris 12.2 d) | **Annan stat i kris:** ÖVERT-IN, krisstaten överför till Sverige. **Sverige i kris:** ÖVERT-UT. Rådets beslut godkänner art. 12. Missas fristen blir krisstaten ansvarig (12.3) | 6 månader från godtagandet → 1 år | | | | | | | Förlängning |
+| K6b | | Ansvar | Ansvar | Överföring vid kris, återtagande (Kris 12.2 d) | **Annan stat i kris:** ÅTERT-IN. **Sverige i kris:** ÅTERT-UT. Som K6a | 6 månader från bekräftelsen → 1 år | | | | | | | Förlängning |
+| K7a | | Ansvar | Ansvar | Överföring vid kris, övertagande, suspensiv verkan (Kris 12.2 d) | **Annan stat i kris:** ÖVERT-IN. **Sverige i kris:** ÖVERT-UT. Som K6a, och överklagandet har suspensiv verkan | 1 år → ny full frist från slutligt beslut om överklagandet | | | | | | | Frysning |
+| K7b | | Ansvar | Ansvar | Överföring vid kris, återtagande, suspensiv verkan (Kris 12.2 d) | **Annan stat i kris:** ÅTERT-IN. **Sverige i kris:** ÅTERT-UT. Som K6b, och överklagandet har suspensiv verkan | 1 år → ny full frist från slutligt beslut om överklagandet | | | | | | | Frysning |
+| K10a | | Ansvar | Ansvar | Överföring till en stat i kris, övertagande (Kris 12.4) | **Annan stat i kris:** ÖVERT-UT, Sverige ska överföra till krisstaten. **Sverige i kris:** ÖVERT-IN, andra stater får inte överföra till Sverige. Överföringen får inte verkställas så länge krisen pågår, om inte den ansvariga staten samtycker. Sker den inte inom 1 år befrias krisstaten och ansvaret övergår till den överförande staten | 6 månader från godtagandet → spärr till krisens slut, högst 1 år | | | | | | | Uppskjutande |
+| K10b | | Ansvar | Ansvar | Överföring till en stat i kris, återtagande (Kris 12.4) | **Annan stat i kris:** ÅTERT-UT. **Sverige i kris:** ÅTERT-IN. Som K10a | 6 månader från bekräftelsen → spärr till krisens slut, högst 1 år | | | | | | | Uppskjutande |
 | K8 | | Registrering | Gränsförfarande | Gränsförfarande vid kris (Kris 11.1) | Rådets beslut godkänner art. 11. Inte i kombination med rad 21 | 12 veckor → högst 18 veckor | | | | | | | Förlängning |
 | K9 | | Gränsförfarande | Återvändande vid gräns | Återvändande vid gräns vid kris (Return 6.1) | Krissituation (inte force majeure) och rådets beslut efter begäran från medlemsstaten | 12 veckor → högst 18 veckor | | | | | | | Förlängning |
 
@@ -137,7 +148,7 @@ Frister som blir **kortare** än den ordinarie fristen när ett villkor är uppf
 | Asylförfarande, efterföljande ansökan | Inga egna förlängningar. Samma som rad 19–20 när ansökan tas upp |
 | Asylförfarande, påskyndat förfarande och art. 38.1 e | 3 månader respektive 10 arbetsdagar (FK10, FK11) har ingen förlängningsgrund (APR art. 35) |
 | Återvändande vid gräns (ordinarie läge) | 12 veckor har ingen förlängning utanför kris (K9) |
-| Kris | Har inga egna frister. Förlänger frister i andra domäner (K1–K9) |
+| Kris | Har inga egna frister. Förlänger frister i andra domäner (K1–K10) |
 
 ## Avgränsning (inte med i tabellerna)
 

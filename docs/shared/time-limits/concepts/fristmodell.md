@@ -262,9 +262,9 @@ Varianter: ÖVERT eller ÅTERT avgör startpunkten (S-GODT eller S-BEKR). UT ell
 | `SUSPBEG` | Uppskjutande | till `H-DOMSUSP` | Oförändrad | Domstol | Överföring får inte verkställas förrän domstolen beslutat, inom en månad. Fristen löper under tiden. Avslås begäran blir det ingen ny startpunkt | Som fristen | AMMR 43.3 | — |
 | `FÖRVAR` | Förkortning | 5 veckor | Oförändrad | Gäller direkt | — | Personen ska friges (45.4). Den ordinarie fristen gäller sedan igen | AMMR 45.3 a | FK8 |
 | `FÖRVAR` + `SUSP` | Frysning | 5 veckor på nytt | `S-SUSPSLUT` | Domstol | — | Personen ska friges (45.4). Den ordinarie fristen gäller sedan igen | AMMR 45.3 b | 18a–18d |
-| `KRIS` | Förlängning | 1 år | Oförändrad | Rådsbeslut | — | Krisstaten blir ansvarig (Kris 12.3) | Kris 12.2 d | K6 |
-| `KRIS` + `SUSP` | Frysning | 1 år på nytt | `S-SLUTBESL` | Domstol | — | Krisstaten blir ansvarig (Kris 12.3) | Kris 12.2 d | K7 |
-| `KRISANSV` | Uppskjutande | till `H-KRISSLUT`, högst 1 år | Oförändrad | Rådsbeslut | Överföring verkställs inte förrän den ansvariga staten inte längre är i kris, om den inte samtycker | Den ansvariga staten befrias, ansvaret övergår till den överförande staten (Kris 12.4) | Kris 12.4 | — |
+| `KRIS` | Förlängning | 1 år | Oförändrad | Rådsbeslut | — | Krisstaten blir ansvarig (Kris 12.3) | Kris 12.2 d | K6a–K6b |
+| `KRIS` + `SUSP` | Frysning | 1 år på nytt | `S-SLUTBESL` | Domstol | — | Krisstaten blir ansvarig (Kris 12.3) | Kris 12.2 d | K7a–K7b |
+| `KRISANSV` | Uppskjutande | till `H-KRISSLUT`, högst 1 år | Oförändrad | Rådsbeslut | Överföring verkställs inte förrän den ansvariga staten inte längre är i kris, om den inte samtycker | Den ansvariga staten befrias, ansvaret övergår till den överförande staten (Kris 12.4) | Kris 12.4 | K10a–K10b |
 
 ### F-AMMR-37
 
@@ -636,10 +636,11 @@ Följd om fristen passeras: Återvändandet fortsätter enligt direktiv 2008/115
 | K3 | [F-AMMR-40](#f-ammr-40) | KRIS |
 | K4 | [F-AMMR-41A](#f-ammr-41a) | KRIS |
 | K5 | [F-AMMR-41B](#f-ammr-41b) | KRIS |
-| K6 | [F-AMMR-46](#f-ammr-46) | KRIS |
-| K7 | [F-AMMR-46](#f-ammr-46) | KRIS + SUSP |
+| K6a–K6b | [F-AMMR-46](#f-ammr-46) | KRIS |
+| K7a–K7b | [F-AMMR-46](#f-ammr-46) | KRIS + SUSP |
 | K8 | [F-APR-51-2](#f-apr-51-2) | KRIS |
 | K9 | [F-RET-4-2](#f-ret-4-2) | KRIS |
+| K10a–K10b | [F-AMMR-46](#f-ammr-46) | KRISANSV |
 | FK1 | [F-SCR-8-3](#f-scr-8-3) | GRÄNS72 |
 | FK2 | [F-APR-28](#f-apr-28) | GRÄNS |
 | FK3 | [F-AMMR-39](#f-ammr-39) | TRÄFF |
