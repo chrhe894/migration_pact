@@ -121,11 +121,11 @@ def main():
                 used.setdefault(x, []).append(f["id"])
 
     o = []
+    # Sidan är dold tills vidare: inte i menyn, inte i sökningen och utan taggar (då syns den inte på
+    # sidan Taggar). Återställ taggarna och raden i mkdocs.yml när sidan ska visas igen.
     o.append("""---
-tags:
-  - shared
-  - tidsfrister
-  - koncept
+search:
+  exclude: true
 ---
 
 # Fristmodell med åtgärdsattribut

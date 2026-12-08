@@ -1,8 +1,6 @@
 ---
-tags:
-  - shared
-  - tidsfrister
-  - koncept
+search:
+  exclude: true
 ---
 
 # Fristmodell med åtgärdsattribut
