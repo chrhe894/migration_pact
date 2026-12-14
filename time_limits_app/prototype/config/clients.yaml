@@ -1,0 +1,40 @@
+# Client systems connected to the service in the demo, and what each may do.
+clients:
+  mottagning:
+    name: {sv: Mottagning, en: Reception}
+    templates: [F-SCR-*, F-EUR-*]
+    events: [S-OMHÄND, S-OMHÄNDT, S-OLAGL, S-LANDS, S-GJORD, E-SCREENING-KLAR, E-EURODAC-ÖVERFÖRT]
+    attributes: [GRÄNS72, HÄLSA, TEKNIK, PLÖTSL]
+    cases: ["*"]
+  arendehantering:
+    name: {sv: Ärendehantering, en: Case management}
+    templates: ["*", adhoc]
+    events: ["*"]
+    attributes: ["*"]
+    cases: ["*"]
+  overklagande:
+    name: {sv: Överklagande, en: Appeals}
+    templates: []
+    events: [S-SLUTBESL, S-SUSPSLUT, H-DOMSUSP, BH-ÖVERKL, BH-DOM, BH-UPPHÄVT]
+    attributes: [SUSPBEG, SUSP]
+    cases: ["*"]
+  forvar:
+    name: {sv: Förvar, en: Detention}
+    templates: []
+    events: [BH-VERKST, BH-NYPRÖV, BH-FRIGIVEN, BH-FÖRFALLER, BH-SYNN-BARNSÄK]
+    attributes: [VERKFÖRS, SYNN]
+    cases: ["*"]
+  statistik:
+    name: {sv: Statistik, en: Statistics}
+    templates: []
+    events: []
+    attributes: []
+    cases: []
+    statistics: true
+  handlaggare:
+    name: {sv: Handläggare, en: Case officers}
+    templates: ["*", adhoc]
+    events: ["*"]
+    attributes: ["*"]
+    cases: ["*"]
+    manage_templates: true

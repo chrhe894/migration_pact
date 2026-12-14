@@ -127,7 +127,7 @@ Konfigurationen kontrolleras när den läses in. Ett fel i en mall stoppar start
 | Tjänstelager med SQLite: behörighet, idempotens, uppspelning, outbox, `tick`, externa id | Byggt |
 | Stöd för gränssnitt: katalog med texter, egna mallar med versioner, sökning på text, nivå och slutdatum | Byggt |
 | Statistik: händelser, direktdata, läget nu, historik, nyckeltal, dygnsräkning, pseudonymer | Byggt |
-| Gränssnitt | **Inte byggt.** Kraven finns i [ui-krav.md](ui-krav.md) |
+| Gränssnitt | **Inte byggt.** Kraven finns i [ui-krav.md](ui-krav.md). En prototyp med låtsasdata finns i [`prototype/`](../prototype/README.md) |
 | Testfall med spårbarhet mot kraven, se [testfall.md](testfall.md) | Byggt |
 | HTTP-API (planerat: FastAPI) och autentisering (OAuth2 eller mTLS) | **Inte byggt** |
 | Schemaläggare som anropar `tick` | **Inte byggt** (`tick` finns) |
@@ -148,6 +148,7 @@ python -m time_limits test --quiet           # kör alla testfall, direkt och ge
 python -m time_limits service-demo           # tjänsten steg för steg
 python -m time_limits template F-AMMR-46     # en mall med sin åtgärdsmeny
 python -m time_limits run examples/01_overforing_avvikande.yaml   # exemplet ovan
+python -m prototype                          # webbprototyp: http://127.0.0.1:8080/
 ```
 
 Bra filer att börja läsa:

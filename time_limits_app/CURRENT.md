@@ -17,13 +17,32 @@ Senast uppdaterad 2026-09-18. Läs den här filen först när arbetet fortsätte
 | Dokumentation: översikt, krav, UI-krav, design, testfall, diagram | Aktuell |
 | HTTP-API, inloggning, schemaläggare, webhooks, PostgreSQL | Inte byggt |
 | Gränssnitt | Inte byggt. Kraven finns i `docs/ui-krav.md` |
+| Demo: webbgränssnitt med 20 individer och anslutna interna system (`py -m prototype`) | Klar för att visa och pröva krav |
 | Statistik: händelser, direktdata, läget nu, historik, nyckeltal, dygnsräkning, pseudonymer | Klart |
 
 Konfiguration: version `2026.12.1`, 1 jurisdiktion (SE), 3 beräkningsregler, 44 mallar (35 EU-pakten + 9 förvar), 1 process, 6 klientsystem, språk sv och en.
 
 ---
 
-## Senast gjort: statistik
+## Senast gjort: prototyp
+
+Användaren ville kunna skapa frister, se dem i en lista, och ha 20 individer i olika faser som matas av låtsade processer. Syftet är att visa hur en riktig realisering kan se ut, och att förenkla krav- och designarbete. Bilderna kan användas som inspiration.
+
+Byggt i `prototype/` (bara standardbiblioteket, lyssnar på 127.0.0.1):
+
+- `journeys.py`: fyra låtsassystem (polisen, Migrationsverket, domstolarna, Kriminalvården) och förlopp för IND-0001–IND-0020. Planen är deterministisk. Startdag 15 mars 2027.
+- `sim.py`: tjänsten med SQLite (`prototype/prototype.db`), simulerad klocka, körning dag för dag med `daily_rollup`, notiser till en låtsad uppgiftslista, förhandsvisning utan att spara (`Demo.preview`).
+- `web.py`, `ui.py`: sidorna översikt, frister, individer, individ (tidslinje, beräkning, historik, formulär med förhandsvisning), ny frist (med provräkning), mallar och ny mall, statistik, låtsassystem, om. JSON under `/api/...`.
+- `prototype/config/`: egen `settings.yaml` som använder den riktiga konfigurationen, och egna `clients.yaml` och `catalogs.yaml` (påhittade aktiviteter och flöden).
+- Skärmbilder i `docs/prototype-bilder/` (tagna med Edge i bakgrunden).
+
+Demoläge (senare ändring): de anslutna systemen är interna (Mottagning, Ärendehantering, Överklagande, Förvar, Statistik, Handläggare) i stället för polisen, domstolarna och Kriminalvården. Gränssnittet har inga texter om låtsasdata eller "skulle kunna", och visar inga planerade händelser. Sidorna heter Anslutna system och Om.
+
+Möjliga nästa steg: förhandsvisning som metod i `Service`, inloggning och roller, fler förlopp (mottagande, återvändande, ansvarskompensation), ett riktigt gränssnitt mot ett HTTP-API.
+
+---
+
+## Tidigare: statistik
 
 Användarens svar: uppföljning och EU-rapportering sköts av en annan programvara som frågar tjänsten efter både direktdata och historik. Statistiken ska kunna användas både i gränssnittet och i ett datalager. En gång per dygn räcker.
 

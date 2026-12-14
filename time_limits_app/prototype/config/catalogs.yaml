@@ -1,0 +1,43 @@
+# The demo's catalogs. Process lists and roles are the same as in ../../config/catalogs.yaml.
+# Activities and flows come from the process model of the deployment.
+catalogs:
+  domains:
+    label: {sv: Processlista, en: Process list}
+    entries:
+      SCREENING: {label: {sv: Screening, en: Screening}}
+      REGISTRATION: {label: {sv: Registrering, en: Registration}}
+      EURODAC: {label: {sv: Eurodac, en: Eurodac}}
+      RESPONSIBILITY: {label: {sv: Ansvar, en: Responsibility}}
+      SOLIDARITY: {label: {sv: Solidaritet, en: Solidarity}}
+      ASYLUM_PROCEDURE: {label: {sv: Asylförfarande, en: Asylum procedure}}
+      BORDER_PROCEDURE: {label: {sv: Gränsförfarande, en: Border procedure}}
+      RETURN_BORDER_PROCEDURE: {label: {sv: Återvändande vid gräns, en: Return border procedure}}
+      DETENTION: {label: {sv: Förvar, en: Detention}}
+      RECEPTION: {label: {sv: Mottagande, en: Reception}}
+      RETURN: {label: {sv: Återvändande, en: Return}}
+  activities:
+    label: {sv: Aktivitet, en: Activity}
+    entries:
+      OMHANDERTA: {label: {sv: Omhändertagande vid yttre gräns, en: Apprehension at the external border}, parent: SCREENING}
+      BIOMETRI: {label: {sv: Biometri, en: Biometrics}, parent: EURODAC}
+      ANSOKAN-GRANS: {label: {sv: Ansökan vid gränsen, en: Application at the border}, parent: REGISTRATION}
+      REGISTRERA: {label: {sv: Registrering av ansökan, en: Registration of the application}, parent: REGISTRATION}
+      INLAMNING: {label: {sv: Inlämning av ansökan, en: Lodging of the application}, parent: REGISTRATION}
+      PROVA: {label: {sv: Prövning i sak, en: Examination on the merits}, parent: ASYLUM_PROCEDURE}
+      ANSVARSBEDOMNING: {label: {sv: Ansvarsbedömning, en: Determination of responsibility}, parent: RESPONSIBILITY}
+      OVERFORA: {label: {sv: Överföring, en: Transfer}, parent: RESPONSIBILITY}
+      GRANSPROVNING: {label: {sv: Prövning i gränsförfarandet, en: Examination in the border procedure}, parent: BORDER_PROCEDURE}
+      AVLAGSNA: {label: {sv: Verkställighet av återvändande, en: Enforcement of return}, parent: RETURN_BORDER_PROCEDURE}
+  flows:
+    label: {sv: Flöde, en: Flow}
+    entries:
+      ORDINARIE: {label: {sv: Ordinarie flöde, en: Ordinary flow}}
+      SUSPENSIV: {label: {sv: Suspensiv verkan vid överklagande, en: Suspensive effect on appeal}}
+      AVVIKANDE: {label: {sv: Personen avviker, en: The person absconds}}
+      SARBAR: {label: {sv: Särskilda behov, en: Special needs}}
+      FORVAR: {label: {sv: Förvar, en: Detention}}
+  roles:
+    label: {sv: Roll, en: Role}
+    entries:
+      OUT: {label: {sv: UT (Sverige anmodar eller överför), en: OUT (requesting or transferring state)}}
+      IN: {label: {sv: IN (Sverige är anmodad eller ansvarig), en: IN (requested or responsible state)}}

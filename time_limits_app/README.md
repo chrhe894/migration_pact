@@ -27,6 +27,7 @@ Appen ligger utanför `docs/` och ingår inte i den publicerade sajten.
 | `time_limits/` | Koden (Python 3.10 eller senare) |
 | `tools/import_fristmodell.py` | Bygger `time_limits.yaml` från fristmodellen i dokumentationen |
 | [`examples/`](examples/README.md) | Scenarier som visar och kontrollerar beteendet |
+| [`prototype/`](prototype/README.md) | Lokal webbprototyp med 20 påhittade individer och låtsassystem: `py -m prototype` |
 | [`tests/`](tests/README.md) | Testfall med spårbarhet mot kraven. Dokumenterade i [`docs/testfall.md`](docs/testfall.md) |
 | `tools/gen_testfall.py` | Skriver `docs/testfall.md` från testfallen och kraven |
 
@@ -42,6 +43,7 @@ pip install -r requirements.txt
 python -m time_limits demo --quiet               # alla exempel direkt i motorn
 python -m time_limits demo --quiet --service     # alla exempel genom tjänsten och SQLite
 python -m time_limits service-demo               # behörighet, idempotens, tick och outbox
+python -m prototype                              # webbprototyp på http://127.0.0.1:8080/
 python -m time_limits test --quiet               # alla testfall och exempel, direkt och genom tjänsten
 python tools/gen_testfall.py --check             # testfall.md är aktuell och alla krav har täckning
 ```

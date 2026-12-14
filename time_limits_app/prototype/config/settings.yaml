@@ -1,0 +1,31 @@
+# Deployment configuration for the demo. Legal content (jurisdictions, frameworks, processes,
+# categories, labels) comes from the shared files in ../../config. What is local to the deployment
+# (the connected systems and the activities and flows of the process model) is in this folder.
+version: "2027.1"
+default_jurisdiction: SE
+default_language: sv
+languages: [sv, en]
+adhoc_rule: EU_PACT
+jurisdictions:
+  - ../../config/jurisdictions/se.yaml
+frameworks:
+  - ../../config/frameworks/eu-pact/time_limits.yaml
+processes:
+  - ../../config/processes/detention.yaml
+reference_types: ../../config/reference_types.yaml
+catalogs: catalogs.yaml
+consequence_categories: ../../config/consequence_categories.yaml
+clients: clients.yaml
+labels:
+  - ../../config/labels/sv.yaml
+  - ../../config/labels/en.yaml
+statistics:
+  pseudonymize: true
+  salt_env: TIME_LIMITS_STATS_SALT
+  min_count: 0
+warnings:
+  default: [7, days]
+  by_unit:
+    hours: [24, hours]
+    days: [2, working_days]
+    working_days: [2, working_days]
