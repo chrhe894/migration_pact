@@ -1,0 +1,23 @@
+id: EX-04
+covers: [ÅT-06, FÖ-04]
+name: "AMMR 45.3 och 45.4: förvar, frigivning och återgång"
+description: >
+  Personen hålls i förvar. Överföringsfristen förkortas till fem veckor. Den passeras:
+  personen ska friges, och den ordinarie sexmånadersfristen gäller igen (45.4).
+case: A-4
+steps:
+  - time: 2027-03-01 09:00
+    create: F-AMMR-46
+    start_code: S-GODT
+  - attribute: FÖRVAR
+    deadline: F-AMMR-46
+  - expect: {deadline: F-AMMR-46, kind: BRANCH, end: 2027-04-05, status: RUNNING}
+  - expect: {deadline: F-AMMR-46, kind: ORDINARY, status: SHADOWED}
+  - time: 2027-04-06
+    report: true
+  - expect: {deadline: F-AMMR-46, kind: BRANCH, status: EXPIRED}
+  - expect: {deadline: F-AMMR-46, kind: ORDINARY, status: RUNNING, end: 2027-09-01}
+  - expect_outcome: {category: CEASES, count: 1, date: 2027-04-05}
+  - time: 2027-06-01
+    event: E-ÖVERFÖRD
+  - expect: {deadline: F-AMMR-46, kind: ORDINARY, status: MET}

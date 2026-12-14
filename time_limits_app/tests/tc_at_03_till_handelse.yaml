@@ -1,0 +1,22 @@
+id: TC-ÅT-03
+name: "Frist som gäller till en händelse"
+covers: [ÅT-12]
+description: >
+  Ansvaret upphör 15 månader efter gränsförfarandet (AMMR 37.2). Pågår ett återtagande gäller
+  fristen tills återtagandet är slutfört (37.3). Fristen har då inget slut förrän händelsen kommer.
+case: T-AT-3
+steps:
+  - time: 2027-02-01 10:00
+    create: F-AMMR-37
+    start_code: S-SLUTGR
+  - expect: {deadline: F-AMMR-37, end: 2028-05-02}     # 1 maj 2028 är en helgdag
+  - attribute: ÅTERTPÅG
+    deadline: F-AMMR-37
+    expect_rejection: false
+  - expect: {deadline: F-AMMR-37, end: null, status: RUNNING, flags: OPEN_ENDED}
+  - time: 2028-06-01 10:00
+    expect: {deadline: F-AMMR-37, status: RUNNING, end: null}
+  - time: 2028-06-10 12:00
+    event: H-ÅTERTKLAR
+  - expect: {deadline: F-AMMR-37, status: EXPIRED, end: "2028-06-10 12:00"}
+  - expect_outcome: {deadline: F-AMMR-37, category: RESPONSIBILITY, count: 1, date: 2028-06-10}

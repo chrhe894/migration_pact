@@ -1,0 +1,31 @@
+id: TC-FR-01
+name: "Startpunkt som redan inträffat, försenad frist och sökning"
+covers: [FR-02, FR-03, FR-08, FÖ-02]
+description: >
+  Inlämnandet är registrerat innan fristen för upptagande skapas, så den startar direkt från
+  inlämnandet. Beslutsfristen väntar på godtagandet. Den har ingen angiven följd och blir
+  försenad (OVERDUE) när den passeras. Ett sent beslut uppfyller den sent.
+case: T-FR-1
+steps:
+  - time: 2027-03-01 10:00
+    event: S-INL
+  - create: F-APR-35-1
+    wait: true
+  - expect: {deadline: F-APR-35-1, status: RUNNING, end: 2027-05-03}     # 1 maj 2027 är en lördag
+  - create: F-AMMR-42
+    wait: true
+  - expect: {deadline: F-AMMR-42, status: PENDING, end: null}
+  - time: 2027-03-05 10:00
+    event: S-GODT
+  - expect: {deadline: F-AMMR-42, status: RUNNING, end: 2027-03-19}
+  - time: 2027-03-20 10:00
+    expect: {deadline: F-AMMR-42, status: OVERDUE, level: EXPIRED}
+  - expect_outcome: {deadline: F-AMMR-42, status: OVERDUE, count: 1, date: 2027-03-19}
+  - expect_find: {status: OVERDUE, count: 1}
+  - expect_find: {references: {domain_end: RESPONSIBILITY}, count: 1}
+  - expect_find: {template: "F-A*", status: [RUNNING, OVERDUE], count: 2}
+  - time: 2027-03-22 10:00
+    event: E-ÖVERFÖRINGSBESLUT
+  - expect: {deadline: F-AMMR-42, status: MET_LATE}
+  - event: E-BESLUT-UPPTAGANDE
+  - expect: {deadline: F-APR-35-1, status: MET}

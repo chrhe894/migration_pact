@@ -1,0 +1,93 @@
+@startuml frist-aktivitet
+title Aktivitetsdiagram: hantering av en tidsfrist
+skinparam defaultFontName Arial
+skinparam activityBackgroundColor #F7F9FC
+skinparam activityBorderColor #4A6FA5
+skinparam ArrowColor #4A6FA5
+
+start
+:Skapa frist
+(från mall eller on demand);
+if (Startpunkten har inträffat?) then (ja)
+else (nej)
+  :Status PENDING
+  Vänta på startpunktshändelsen
+  (kan komma bakdaterad);
+endif
+:Status RUNNING
+Räkna slut enligt beräkningsregeln
+i fristens jurisdiktion
+(händelsedagen räknas inte, roll,
+min_working_days, holiday_kinds);
+:Räkna varningstidpunkt
+(fristens, mallens, enhetens
+eller standardgränsen);
+
+while (Fristen är öppen?) is (ja)
+  switch (Vad inträffar?)
+  case (Stopphändelse)
+    :Status MET
+    (MET_LATE om efter slutet);
+  case (Åtgärdsattribut)
+    :Välj den mest specifika
+    åtgärden i fristens meny;
+    if (Tillåten?) then (nej)
+      :Avvisa med förklaring
+      (ingen påverkan, otillåten
+      kombination, taket överskrids);
+    else (ja)
+      switch (Åtgärd)
+      case (Ändring på plats)
+        :Ny längd och nytt slut
+        Egenskap EXTENDED
+        eller SHORTENED;
+      case (Ny startpunkt)
+        :Skapa SUCCESSOR som väntar
+        Föregångaren löper tills
+        den nya startar;
+      case (Frysning)
+        :Föregångaren FROZEN
+        SUCCESSOR räknas på nytt
+        från ny startpunkt;
+      case (Återgång)
+        :Skapa BRANCH
+        Föregångaren SHADOWED;
+      case (Uppskjutande)
+        :Spärra verkställigheten
+        till en händelse
+        Fristen löper;
+      case (Förfarandebyte)
+        :Avsluta fristen
+        Starta frist i det
+        nya förfarandet;
+      endswitch
+      :Räkna om slut
+      och varningstidpunkt;
+    endif
+  case (Varningstiden nås)
+    :Nivå WARNING
+    Spara varning, outbox;
+  case (Slutet passeras)
+    if (Följden vilar till en händelse?) then (ja)
+      :Status CONSEQUENCE_PENDING;
+    elseif (Kategorin har keeps_open?) then (ja)
+      :Status OVERDUE
+      Fortsätt bevaka;
+    else (nej)
+      :Status EXPIRED
+      Skapa följd med kategorin
+      (hard_limit markeras);
+    endif
+    if (Förkortad frist med återgång?) then (ja)
+      :Föregångaren gäller igen;
+    endif
+    if (Mallen har on_expiry?) then (ja)
+      :Skapa ny händelse
+      (till exempel S-GODT
+      vid tyst godkännande);
+    endif
+  endswitch
+endwhile (nej)
+:Logga slutstatus;
+stop
+@enduml

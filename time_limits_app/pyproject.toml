@@ -1,0 +1,15 @@
+[project]
+name = "time-limits"
+version = "0.2.0"
+description = "General time limit engine and service, driven by configuration"
+requires-python = ">=3.10"
+dependencies = ["PyYAML>=6.0"]
+
+[project.optional-dependencies]
+tz = ["tzdata"]
+
+[project.scripts]
+time-limits = "time_limits.cli:main"
+
+[tool.setuptools]
+packages = ["time_limits"]

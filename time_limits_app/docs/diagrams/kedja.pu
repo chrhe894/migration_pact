@@ -1,0 +1,30 @@
+@startuml kedja
+title Kedja av frister: exempel med överföringsfristen (F-AMMR-46)
+skinparam defaultFontName Arial
+
+object "ORDINARY\nF-AMMR-46" as ORD {
+  duration = 6 months
+  start = S-GODT
+}
+object "SUCCESSOR\n[AVVIK från S-UNDERR]" as AVV {
+  duration = högst 3 years
+  start = S-UNDERR
+}
+object "SUCCESSOR\n[SUSP från S-SLUTBESL]" as SUS {
+  duration = 6 months på nytt
+  start = S-SLUTBESL
+}
+object "BRANCH\n[FÖRVAR]" as FV {
+  duration = 5 weeks
+  start = S-GODT
+}
+object "BRANCH\n[FÖRVAR + SUSP från S-SUSPSLUT]" as FVS {
+  duration = 5 weeks på nytt
+  start = S-SUSPSLUT
+}
+
+ORD --> AVV : förlängning med ny startpunkt\nföregångaren löper tills den nya startar,\nblir sedan SUPERSEDED
+ORD --> SUS : frysning\nföregångaren blir FROZEN,\nsedan SUPERSEDED
+ORD --> FV : förkortning med återgång\nföregångaren blir SHADOWED,\ngäller igen när den förkortade passeras
+FV --> FVS : frysning av den förkortade\n(45.3 b)
+@enduml

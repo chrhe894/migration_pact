@@ -1,0 +1,1639 @@
+# GENERATED FILE. Do not edit by hand.
+# Source: docs/shared/time-limits/data/fristmodell.yaml and overrides.yaml in this folder.
+# Rebuild: python tools/import_fristmodell.py
+framework: eu-pact
+name: {sv: 'EU:s migrationspakt', en: EU Pact on Migration and Asylum}
+calculation_rules:
+  EU_PACT:
+    name: {sv: Pakten, en: The Pact}
+    source: AMMR art. 75, APR art. 73, 2024/1349 art. 11
+    roll: forward
+    min_working_days: 0
+    hours_start: exact
+    holiday_kinds: [public]
+  EU_1182:
+    name: {sv: Förordning 1182/71, en: Regulation 1182/71}
+    source: Förordning (EEG, Euratom) nr 1182/71 art. 3
+    roll: forward
+    min_working_days: 2
+    hours_start: next_full_hour
+    holiday_kinds: [public]
+codes:
+  start_points:
+    S-OMHÄND:
+      sv: Personen omhändertas vid yttre gräns, landsätts eller infinner sig vid gränsövergångsställe
+    S-OMHÄNDT: {sv: Personen omhändertas inom territoriet}
+    S-LANDS:
+      sv: Landsättning efter sök- och räddningsinsats
+    S-OLAGL: {sv: Olaglig vistelse konstateras}
+    S-BIOTAG: {sv: Biometriska uppgifter har tagits}
+    S-HINDSLUT: {sv: Hälsorelaterade hinder har undanröjts}
+    S-TSKYDD: {sv: Registrering som tillfälligt skyddad}
+    S-GJORD: {sv: Ansökan görs (APR art. 26)}
+    S-INFOMOTT:
+      sv: Den registrerande myndigheten tar emot information om en ansökan som gjorts hos en annan myndighet (APR
+        art. 27.3)
+    S-REG: {sv: Ansökan registreras (APR art. 27)}
+    S-INL: {sv: Ansökan lämnas in (APR art. 28)}
+    S-INLANSV:
+      sv: Ansökan lämnas in i den ansvariga staten efter överföring (APR art. 28.2)
+    S-TRÄFF: {sv: Träff i Eurodac eller VIS}
+    S-FÖRVAR: {sv: Personen tas i förvar}
+    S-MOTTFR: {sv: Framställan om övertagande tas emot}
+    S-MOTTAV: {sv: Avisering om återtagande tas emot}
+    S-GODT:
+      sv: Framställan om övertagande godtas, uttryckligen eller tyst (AMMR 40.8)
+    S-BEKR:
+      sv: Avisering om återtagande bekräftas, uttryckligen eller tyst (AMMR 41.4)
+    S-SLUTBESL:
+      sv: Slutligt beslut om överklagande eller omprövning med suspensiv verkan
+    S-SUSPSLUT:
+      sv: Överklagandet har inte längre suspensiv verkan
+    S-UNDERR:
+      sv: Den ansvariga staten underrättas om avvikande, motstånd eller medicinska hinder
+    S-TILLG:
+      sv: Personen blir tillgänglig för myndigheterna igen
+    S-SLUTGR:
+      sv: Beslut i gränsförfarandet för asyl har blivit slutligt
+    S-INFOBEG: {sv: Begäran om information tas emot}
+    S-OMFINFO:
+      sv: Omfördelningsstaten tar emot information om omfördelning
+    S-OMFBEKR:
+      sv: Omfördelningsstaten bekräftar omfördelningen
+    S-KOMPFR:
+      sv: Den bidragande staten tar emot en framställan om frivillig ansvarskompensation (AMMR 63.1–63.2, 69.1)
+    S-KOMPBEG:
+      sv: Den bidragande staten tar emot en begäran om obligatorisk ansvarskompensation efter årets slut (AMMR 63.5)
+    S-UTFÄRD: {sv: Sökandehandlingen utfärdas}
+    S-BEVILJ:
+      sv: Internationellt skydd eller humanitär status beviljas (nationell vidarebosättning)
+    S-EJSTANNA:
+      sv: Personen har inte längre rätt att stanna kvar och tillåts inte stanna kvar
+    S-DELGIV: {sv: Beslutet delges}
+  events:
+    H-ÅTERTKLAR:
+      sv: Återtagandeförfarandet är slutfört, eller fristerna för överföring enligt AMMR art. 46 har löpt ut
+    H-FÖRSTBESL: {sv: Ett första beslut i sak har fattats}
+    H-KRISSLUT:
+      sv: Den ansvariga staten står inte längre inför krisen eller force majeure-situationen
+    H-SKYDDSLUT: {sv: Det tillfälliga skyddet upphör}
+    H-EJSTANNA: {sv: Rätten att stanna kvar upphör}
+    H-SVARFÖRS:
+      sv: Svaret på begäran om information har kommit (förseningens längd)
+    H-DOMSUSP:
+      sv: Domstolen har beslutat om suspensiv verkan
+    E-FÖRETRÄDARE-UTSEDD: {sv: Företrädare har utsetts, en: A representative has been appointed}
+    E-FRAMSTÄLLAN-SKICKAD: {sv: Framställan om övertagande har skickats, en: The take charge request has been sent}
+    E-SVAR-SKICKAT: {sv: Svar på framställan har skickats, en: The reply to the request has been sent}
+    E-AVISERING-SKICKAD:
+      sv: Avisering om återtagande har skickats
+      en: The take back notification has been sent
+    E-BEKRÄFTELSE-SKICKAD:
+      sv: Bekräftelse av avisering har skickats
+      en: The confirmation of the notification has been sent
+    E-ÖVERFÖRINGSBESLUT: {sv: Beslut om överföring har fattats, en: The transfer decision has been taken}
+    E-ÖVERFÖRD: {sv: Personen har överförts, en: The person has been transferred}
+    E-ÅTERTAGANDE-KLART: {sv: Återtagandeförfarandet är slutfört, en: The take back procedure is completed}
+    E-INFO-SVAR:
+      sv: Svar på begäran om information har kommit
+      en: The reply to the information request has arrived
+    E-OMF-NEJ:
+      sv: Omfördelningsstaten avböjer (hot mot inre säkerhet
+      AMMR 67.9): null
+      en: The relocating state declines (threat to internal security
+    E-ÖVERFÖRINGSBESLUT-OMF: {sv: Beslut om överföring vid omfördelning, en: Transfer decision in relocation}
+    E-ÖVERFÖRD-OMF:
+      sv: Personen har överförts vid omfördelning
+      en: The person has been transferred in relocation
+    E-SCREENING-KLAR: {sv: Screeningen är slutförd, en: The screening is completed}
+    E-EURODAC-ÖVERFÖRT:
+      sv: Uppgifterna är överförda till Eurodac
+      en: The data has been transmitted to Eurodac
+    E-RADERAD: {sv: Uppgifterna är raderade, en: The data has been erased}
+    E-HANDLING-ÅTERLÄMNAD:
+      sv: Sökandehandlingen gäller inte längre
+      en: The applicant document is no longer valid
+    E-BESLUT-UPPTAGANDE: {sv: Beslut om upptagande till prövning, en: Admissibility decision}
+    E-BESLUT-SAK: {sv: Beslut i sak, en: Decision on the merits}
+    E-ÖVERKLAGAT: {sv: Beslutet har överklagats, en: The decision has been appealed}
+    E-AVLÄGSNAD: {sv: Personen har avlägsnats, en: The person has been removed}
+    E-AVREST: {sv: Personen har rest frivilligt, en: The person has left voluntarily}
+    E-KOMPSVAR:
+      sv: Svar på framställan om ansvarskompensation har skickats
+      en: The reply to the responsibility offset request has been sent
+    E-KOMPIDENT:
+      sv: Ansökningarna är identifierade och ansvaret är angivet i Eurodac (63.6)
+      en: The applications are identified and responsibility is indicated in Eurodac (63.6)
+    E-ÖVERSYN:
+      sv: Översyn har gjorts (startar om översynsfristen)
+      en: A review has been made (restarts the review time limit)
+  attributes:
+    FRIHETSB:
+      name: {sv: Frihetsberövad}
+      description:
+        sv: Överföringen har inte kunnat verkställas därför att personen varit frihetsberövad
+      kind: CASE
+    AVVIK:
+      name: {sv: Avvikit}
+      description:
+        sv: Personen eller en familjemedlem som ska överföras tillsammans med personen har avvikit
+      kind: CASE
+    MOTST:
+      name: {sv: Fysiskt motstånd}
+      description:
+        sv: Personen eller familjemedlemmen motsätter sig fysiskt överföringen
+      kind: CASE
+    AVSIKT:
+      name: {sv: Avsiktligt olämplig}
+      description:
+        sv: Personen eller familjemedlemmen ser avsiktligt till att tillståndet inte medger överföringen
+      kind: CASE
+    MEDICIN:
+      name: {sv: Medicinska krav}
+      description:
+        sv: Personen eller familjemedlemmen uppfyller inte de medicinska kraven för överföringen
+      kind: CASE
+    TILLGÄNG:
+      name: {sv: Åter tillgänglig}
+      description:
+        sv: Personen blir tillgänglig igen och mindre än tre månader återstår av sexmånadersfristen
+      kind: CASE
+    SUSP:
+      name: {sv: Suspensiv verkan}
+      description:
+        sv: Domstolen har beviljat suspensiv verkan vid överklagande eller omprövning av överföringsbeslutet (AMMR
+          43.3)
+      kind: CASE
+    SUSPBEG:
+      name: {sv: Begärd suspensiv verkan}
+      description:
+        sv: Personen har begärt suspensiv verkan och domstolen har ännu inte beslutat
+      kind: CASE
+    FÖRVAR:
+      name: {sv: Förvar}
+      description:
+        sv: Personen hålls i förvar enligt AMMR art. 44
+      kind: CASE
+    FÖRVSEN:
+      name: {sv: Senare förvar}
+      description:
+        sv: Förvaret började senare än vid registreringen. Används tillsammans med FÖRVAR
+      kind: CASE
+    TRÄFF:
+      name: {sv: Träff i Eurodac eller VIS}
+      description:
+        sv: Träff på uppgifter enligt Eurodac art. 22 eller 24, eller träff i VIS
+      kind: CASE
+    BRÅDSK:
+      name: {sv: Brådskande svar}
+      description:
+        sv: Anmodande stat har begärt brådskande svar eftersom ansökan registrerats efter beslut om nekad inresa
+          eller återvändande (AMMR 39.2)
+      kind: CASE
+    UNDANH:
+      name: {sv: Undanhållna uppgifter}
+      description:
+        sv: Den anmodade staten har vid informationsutbyte undanhållit uppgifter som visar att den är ansvarig
+      kind: CASE
+    UAM:
+      name: {sv: Ensamkommande barn}
+      description:
+        sv: Sökanden är ett ensamkommande barn och det bedöms vara för barnets bästa
+      kind: CASE
+    ÅTERTPÅG:
+      name: {sv: Återtagande pågår}
+      description:
+        sv: Personen har ansökt i en annan medlemsstat inom perioden och ett återtagande pågår när perioden löper
+          ut
+      kind: CASE
+    MERUTRED:
+      name: {sv: Mer utredning}
+      description:
+        sv: Övertygande bevisning visar att ytterligare undersökningar ger mer exakt information
+      kind: CASE
+    OMPRÖV:
+      name: {sv: Begäran om omprövning}
+      description:
+        sv: Anmodande stat begär omprövning efter avslag eller icke-bekräftelse
+      kind: CASE
+    HÄLSA:
+      name: {sv: Hälsohinder}
+      description:
+        sv: Biometrin kan inte tas på grund av åtgärder för att skydda personens hälsa eller folkhälsan
+      kind: CASE
+    GRÄNS72:
+      name: {sv: Mer än 72 timmar vid gränsen}
+      description:
+        sv: Person enligt Screening art. 5.1 a, som omfattas av Eurodac art. 23.1 och 23.4, har fysiskt uppehållit
+          sig vid den yttre gränsen i mer än 72 timmar
+      kind: CASE
+    ANNMYND:
+      name: {sv: Ansökan hos annan myndighet}
+      description:
+        sv: Ansökan gjordes hos en myndighet som tar emot men inte registrerar ansökningar, till exempel Polismyndigheten
+          vid screening (APR 27.3)
+      kind: CASE
+    GRÄNS:
+      name: {sv: Gränsförfarande}
+      description:
+        sv: Ansökan prövas i gränsförfarandet för asyl
+      kind: CASE
+    EFTERF:
+      name: {sv: Efterföljande ansökan}
+      description:
+        sv: Ansökan är en efterföljande ansökan enligt APR art. 3.19 och prövas först i en förhandsprövning (art.
+          55)
+      kind: CASE
+    PÅSKYND:
+      name: {sv: Påskyndat förfarande}
+      description:
+        sv: En grund i APR art. 42.1 eller 42.3 är tillämplig
+      kind: CASE
+    SENANS:
+      name: {sv: Sen ansökan efter återvändandebeslut}
+      description:
+        sv: Ansökan gjordes först efter sju arbetsdagar från att beslutet om återvändande mottogs, sökanden var
+          informerad om följderna och inga nya relevanta faktorer har framkommit (APR 38.1 e)
+      kind: CASE
+    NEKAPÅSK:
+      name: {sv: Beslut med kortare överklagandefrist}
+      description:
+        sv: Beslut att neka prövning, eller avslag som implicit återkallad, ogrundad eller uppenbart ogrundad när
+          en grund i APR 42.1 eller 42.3 gällde
+      kind: CASE
+    SÅRBAR:
+      name: {sv: Särskilda behov}
+      description:
+        sv: Nödvändigt stöd kan inte ges till sökande med särskilda mottagandebehov eller behov av särskilda förfarandegarantier,
+          eller det finns medicinska skäl
+      kind: CASE
+    OMFÖRD:
+      name: {sv: Omfördelad}
+      description:
+        sv: Personen har omfördelats enligt AMMR 67.11 till en stat som tillämpar gränsförfarandet
+      kind: CASE
+    ANSVSTAT:
+      name: {sv: Utfärdad av ansvarig stat}
+      description:
+        sv: Sökandehandlingen utfärdas av den ansvariga medlemsstaten
+      kind: CASE
+    OSÄKURSPR:
+      name: {sv: Uppskjutet ärende}
+      description:
+        sv: Osäkra förhållanden i ursprungslandet som väntas vara tillfälliga gör att beslut inte rimligen kan fattas
+          i tid
+      kind: CASE
+    TSKYDD:
+      name: {sv: Tillfälligt skydd består}
+      description:
+        sv: Det tillfälliga skyddet varar fortfarande
+      kind: CASE
+    MASSINFL:
+      name: {sv: Högt tryck}
+      description:
+        sv: Oproportionellt stort antal ansökningar inom samma tid, så att fristen inte kan hållas. Inte kris, inget
+          EU-beslut
+      kind: SITUATION
+      scope:
+        sv: 'Verksamhetsbeslut: nationellt, region eller enhet. Texten säger inte vilken nivå'
+    EXCEPT:
+      name: {sv: Andra exceptionella situationer}
+      description:
+        sv: Andra exceptionella situationer än ett oproportionellt stort antal ansökningar. Texten ger inga exempel.
+          Gäller bara företrädare för ensamkommande barn
+      kind: SITUATION
+      scope:
+        sv: 'Verksamhetsbeslut: nationellt, region eller enhet. Texten säger inte vilken nivå'
+    KOMPLEX:
+      name: {sv: Komplexitet}
+      description:
+        sv: Komplexa faktiska eller rättsliga omständigheter, eller särskilt komplicerad granskning
+      kind: CASE
+    SÖKFÖRS:
+      name: {sv: Sökande ej fullgjort}
+      description:
+        sv: Förseningen kan uppenbart och enbart hänföras till att sökanden inte fullgjort sina skyldigheter enligt
+          APR art. 9
+      kind: CASE
+    MÅNGAÄR:
+      name: {sv: Många ärenden samtidigt}
+      description:
+        sv: Ett stort antal ärenden behöver kontrolleras samtidigt (omfördelning)
+      kind: SITUATION
+      scope: {sv: Omfördelningsstaten}
+    TEKNIK:
+      name: {sv: Tekniska problem}
+      description:
+        sv: Allvarliga tekniska problem. Förlängningen används för att genomföra nationella kontinuitetsplaner
+      kind: SITUATION
+      scope:
+        sv: System eller medlemsstat (nationell kontinuitetsplan)
+    PLÖTSL:
+      name: {sv: Plötslig tillströmning}
+      description:
+        sv: Plötslig tillströmning vid sök och räddning. Anmäls till kommissionen och övriga medlemsstater
+      kind: SITUATION
+      scope:
+        sv: Medlemsstaten, under den period som anmälts
+    DRIFT:
+      name: {sv: Driftsavbrott}
+      description:
+        sv: Driftsavbrott i en nationell åtkomstpunkt (DubliNet)
+      kind: SITUATION
+      scope: {sv: Nationell åtkomstpunkt}
+    BILAT:
+      name: {sv: Bilateral överenskommelse}
+      description:
+        sv: Medlemsstaterna har ingått en bilateral administrativ överenskommelse enligt AMMR 53.1 b
+      kind: SITUATION
+      scope: {sv: Två medlemsstater}
+    KRIS:
+      name: {sv: Kris eller force majeure}
+      description:
+        sv: Rådets genomförandebeslut godkänner undantaget för medlemsstaten (krisförordningen art. 4)
+      kind: EU_DECISION
+      scope:
+        sv: Medlemsstaten. Rådets beslut riktas till staten och texten begränsar inte undantagen geografiskt
+    KRISANSV:
+      name: {sv: Ansvarig stat i kris}
+      description:
+        sv: Den ansvariga staten står inför kris eller force majeure och tillämpar krisförordningen art. 12
+      kind: EU_DECISION
+      scope: {sv: Den ansvariga medlemsstaten}
+templates:
+- id: F-AMMR-23
+  name:
+    sv: Företrädare för ensamkommande barn (ansvar)
+  act: AMMR
+  source: AMMR art. 23.2 b
+  duration: [15, working_days]
+  start: [S-INL]
+  rule: EU_PACT
+  consequence:
+    category: NONE_STATED
+    text: {sv: Ingen följd angiven}
+  stop: [E-FÖRETRÄDARE-UTSEDD]
+  references: {domain_start: RESPONSIBILITY, domain_end: RESPONSIBILITY}
+  actions:
+  - attributes: [MASSINFL]
+    type: EXTEND
+    mode: ADD
+    duration: [10, working_days]
+    trigger: AUTHORITY
+    source: AMMR 23.2 tredje st.
+    previous_row: '13'
+  - attributes: [EXCEPT]
+    type: EXTEND
+    mode: ADD
+    duration: [10, working_days]
+    trigger: AUTHORITY
+    source: AMMR 23.2 tredje st.
+    previous_row: '13'
+- id: F-AMMR-39
+  name: {sv: Framställan om övertagande}
+  act: AMMR
+  source: AMMR art. 39.1
+  duration: [2, months]
+  start: [S-REG]
+  rule: EU_PACT
+  consequence:
+    category: RESPONSIBILITY
+    text:
+      sv: Registreringsstaten blir ansvarig (39.1 tredje st.)
+  stop: [E-FRAMSTÄLLAN-SKICKAD]
+  references: {domain_start: REGISTRATION, domain_end: RESPONSIBILITY}
+  actions:
+  - attributes: [TRÄFF]
+    type: SHORTEN
+    mode: REPLACE
+    duration: [1, months]
+    new_start: S-TRÄFF
+    trigger: DIRECT
+    source: AMMR 39.1 andra st.
+    previous_row: FK3
+  - attributes: [FÖRVAR]
+    type: SHORTEN
+    mode: REPLACE
+    duration: [2, weeks]
+    new_start: S-REG
+    trigger: DIRECT
+    consequence:
+      category: CEASES
+      text: {sv: Personen ska friges (45.4)}
+    reverts: true
+    source: AMMR 45.1 första st.
+    unclear:
+      sv: Har ingen ny ansökan registrerats räknas fristen från träffen i Eurodac
+    previous_row: FK5
+  - attributes: [FÖRVAR, FÖRVSEN]
+    type: SHORTEN
+    mode: REPLACE
+    duration: [1, weeks]
+    new_start: S-FÖRVAR
+    trigger: DIRECT
+    consequence:
+      category: CEASES
+      text: {sv: Personen ska friges (45.4)}
+    reverts: true
+    source: AMMR 45.1 andra st.
+    previous_row: FK6
+  - attributes: [UNDANH]
+    type: EXTEND
+    mode: ADD
+    until: H-SVARFÖRS
+    trigger: DIRECT
+    requirement:
+      sv: Förlängningen är lika lång som svaret på begäran om information försenats (51.5)
+    input_required: true
+    source: AMMR 51.5
+    previous_row: '14'
+  - attributes: [KRIS]
+    type: EXTEND
+    mode: REPLACE
+    duration: [4, months]
+    new_start: S-REG
+    trigger: COUNCIL
+    consequence:
+      category: RESPONSIBILITY
+      text: {sv: Krisstaten blir ansvarig (Kris 12.3)}
+    source: Kris 12.2 a
+    unclear:
+      sv: Texten anger 4 månader från registreringen. Den säger inte vad som gäller vid träff (1 månad)
+    previous_row: K2
+  - attributes: [UAM]
+    type: CONSEQUENCE_SUSPENDED
+    mode: UNTIL_EVENT
+    until: H-FÖRSTBESL
+    trigger: AUTHORITY
+    requirement:
+      sv: Staten bedömer att det är för barnets bästa. Särskilt vid art. 26, 27 och 34
+    source: AMMR 39.1 fjärde st.
+  - attributes: [BILAT]
+    type: SHORTEN
+    mode: BY_AGREEMENT
+    trigger: AGREEMENT
+    source: AMMR 53.1 b
+    previous_row: FK9
+  - attributes: [DRIFT]
+    type: NO_EFFECT
+    mode: NONE
+    trigger: DIRECT
+    requirement:
+      sv: Fristen får inte skjutas upp under avbrottet. Översändandeloggen visar tidpunkten
+    source: 2025/2055 art. 6.3
+- id: F-AMMR-40
+  name: {sv: Svar på framställan om övertagande}
+  act: AMMR
+  source: AMMR art. 40.1
+  duration: [1, months]
+  start: [S-MOTTFR]
+  rule: EU_PACT
+  consequence:
+    category: DEEMED_DECISION
+    text:
+      sv: Tyst godkännande, framställan anses godtagen (40.8)
+  stop: [E-SVAR-SKICKAT]
+  on_expiry: S-GODT
+  references: {domain_start: RESPONSIBILITY, domain_end: RESPONSIBILITY}
+  actions:
+  - attributes: [TRÄFF]
+    type: SHORTEN
+    mode: REPLACE
+    duration: [2, weeks]
+    trigger: DIRECT
+    source: AMMR 40.2
+    previous_row: FK4
+  - attributes: [BRÅDSK]
+    type: SHORTEN
+    mode: REPLACE
+    duration: [1, weeks]
+    trigger: OTHER_STATE
+    requirement:
+      sv: Anmodande stat anger svarsfristen, minst en vecka. Går det inte ska svar ges inom två veckor (40.7)
+    source: AMMR 39.2, 40.7
+    unclear:
+      sv: Fiktionen i 40.8 nämner bara två veckor. Det är oklart om tystnad redan efter den kortare fristen räknas
+        som godtagande
+  - attributes: [FÖRVAR]
+    type: SHORTEN
+    mode: REPLACE
+    duration: [1, weeks]
+    trigger: DIRECT
+    consequence:
+      category: DEEMED_DECISION
+      text: {sv: Tyst godkännande (45.2)}
+    source: AMMR 45.2
+    previous_row: FK7
+  - attributes: [KRIS]
+    type: EXTEND
+    mode: REPLACE
+    duration: [2, months]
+    trigger: COUNCIL
+    consequence:
+      category: RESPONSIBILITY
+      text: {sv: Krisstaten blir ansvarig (Kris 12.3)}
+    source: Kris 12.2 b
+    previous_row: K3
+  - attributes: [OMPRÖV]
+    type: NO_EFFECT
+    mode: NONE
+    trigger: DIRECT
+    requirement:
+      sv: En begäran om omprövning förlänger inte fristerna i 40.1 och 40.7
+    source: 2025/2055 art. 9.2
+  - attributes: [BILAT]
+    type: SHORTEN
+    mode: BY_AGREEMENT
+    trigger: AGREEMENT
+    source: AMMR 53.1 b
+    previous_row: FK9
+  - attributes: [DRIFT]
+    type: NO_EFFECT
+    mode: NONE
+    trigger: DIRECT
+    source: 2025/2055 art. 6.3
+- id: F-AMMR-41A
+  name: {sv: Avisering om återtagande}
+  act: AMMR
+  source: AMMR art. 41.1
+  duration: [2, weeks]
+  start: [S-TRÄFF]
+  rule: EU_PACT
+  consequence:
+    category: OBLIGATION_REMAINS
+    text:
+      sv: Den ansvariga statens skyldighet att återta påverkas inte (41.1)
+  stop: [E-AVISERING-SKICKAD]
+  references: {domain_start: EURODAC, domain_end: RESPONSIBILITY}
+  actions:
+  - attributes: [FÖRVAR]
+    type: SHORTEN
+    mode: REPLACE
+    duration: [2, weeks]
+    new_start: S-REG
+    trigger: DIRECT
+    consequence:
+      category: CEASES
+      text: {sv: Personen ska friges (45.4)}
+    reverts: true
+    source: AMMR 45.1 första st.
+    unclear:
+      sv: Har ingen ny ansökan registrerats räknas fristen från träffen, alltså samma frist som ordinarie
+    previous_row: FK5
+  - attributes: [FÖRVAR, FÖRVSEN]
+    type: SHORTEN
+    mode: REPLACE
+    duration: [1, weeks]
+    new_start: S-FÖRVAR
+    trigger: DIRECT
+    consequence:
+      category: CEASES
+      text: {sv: Personen ska friges (45.4)}
+    reverts: true
+    source: AMMR 45.1 andra st.
+    previous_row: FK6
+  - attributes: [KRIS]
+    type: EXTEND
+    mode: REPLACE
+    duration: [1, months]
+    trigger: COUNCIL
+    source: Kris 12.2 c
+    unclear: {sv: Kris 12.3 anger ingen följd för punkt c}
+    previous_row: K4
+  - attributes: [BILAT]
+    type: SHORTEN
+    mode: BY_AGREEMENT
+    trigger: AGREEMENT
+    source: AMMR 53.1 b
+    previous_row: FK9
+  - attributes: [DRIFT]
+    type: NO_EFFECT
+    mode: NONE
+    trigger: DIRECT
+    source: 2025/2055 art. 6.3
+- id: F-AMMR-41B
+  name: {sv: Bekräftelse av avisering om återtagande}
+  act: AMMR
+  source: AMMR art. 41.3
+  duration: [2, weeks]
+  start: [S-MOTTAV]
+  rule: EU_PACT
+  consequence:
+    category: DEEMED_DECISION
+    text: {sv: Tyst bekräftelse (41.4)}
+  stop: [E-BEKRÄFTELSE-SKICKAD]
+  on_expiry: S-BEKR
+  references: {domain_start: RESPONSIBILITY, domain_end: RESPONSIBILITY}
+  actions:
+  - attributes: [KRIS]
+    type: EXTEND
+    mode: REPLACE
+    duration: [1, months]
+    trigger: COUNCIL
+    source: Kris 12.2 c
+    unclear:
+      sv: Det är oklart om tyst bekräftelse enligt 41.4 gäller efter den förlängda fristen
+    previous_row: K5
+  - attributes: [BILAT]
+    type: SHORTEN
+    mode: BY_AGREEMENT
+    trigger: AGREEMENT
+    source: AMMR 53.1 b
+    previous_row: FK9
+  - attributes: [DRIFT]
+    type: NO_EFFECT
+    mode: NONE
+    trigger: DIRECT
+    source: 2025/2055 art. 6.3
+- id: F-AMMR-42
+  name: {sv: Beslut om överföring}
+  act: AMMR
+  source: AMMR art. 42.1
+  duration: [2, weeks]
+  start: [S-GODT, S-BEKR]
+  rule: EU_PACT
+  consequence:
+    category: NONE_STATED
+    text:
+      sv: Ingen följd angiven. Hålls personen i förvar ska den friges (45.4)
+  stop: [E-ÖVERFÖRINGSBESLUT]
+  references: {domain_start: RESPONSIBILITY, domain_end: RESPONSIBILITY}
+- id: F-AMMR-46
+  name: {sv: Överföring}
+  act: AMMR
+  source: AMMR art. 46.1
+  duration: [6, months]
+  start: [S-GODT, S-BEKR]
+  rule: EU_PACT
+  consequence:
+    category: RESPONSIBILITY
+    text:
+      sv: Den ansvariga staten befrias och ansvaret övergår till den överförande staten (46.2)
+  stop: [E-ÖVERFÖRD]
+  references: {domain_start: RESPONSIBILITY, domain_end: RESPONSIBILITY}
+  variants:
+    sv: ÖVERT eller ÅTERT avgör startpunkten (S-GODT eller S-BEKR). UT eller IN avgör om Sverige äger fristen eller
+      bevakar den. Varianterna ändrar inte åtgärderna
+  actions:
+  - attributes: [FRIHETSB]
+    type: EXTEND
+    mode: REPLACE
+    duration: [1, years]
+    cap: true
+    trigger: AUTHORITY
+    source: AMMR 46.2
+    unclear:
+      sv: Texten säger inte om förlängningen till ett år kan kombineras med förlängningen till tre år
+    previous_row: 15a–15d
+  - attributes: [AVVIK]
+    type: EXTEND
+    mode: REPLACE
+    duration: [3, years]
+    cap: true
+    new_start: S-UNDERR
+    trigger: AUTHORITY
+    requirement:
+      sv: Underrättelse till den ansvariga staten utan dröjsmål och inom sexmånadersperioden (2025/2055 art. 28.2–28.3)
+    source: AMMR 46.2
+    previous_row: 16a–16d
+  - attributes: [MOTST]
+    type: EXTEND
+    mode: REPLACE
+    duration: [3, years]
+    cap: true
+    new_start: S-UNDERR
+    trigger: AUTHORITY
+    requirement:
+      sv: Underrättelse till den ansvariga staten utan dröjsmål och inom sexmånadersperioden (2025/2055 art. 28.2–28.3)
+    source: AMMR 46.2
+    previous_row: 16a–16d
+  - attributes: [AVSIKT]
+    type: EXTEND
+    mode: REPLACE
+    duration: [3, years]
+    cap: true
+    new_start: S-UNDERR
+    trigger: AUTHORITY
+    requirement:
+      sv: Underrättelse till den ansvariga staten utan dröjsmål och inom sexmånadersperioden (2025/2055 art. 28.2–28.3)
+    source: AMMR 46.2
+    previous_row: 16a–16d
+  - attributes: [MEDICIN]
+    type: EXTEND
+    mode: REPLACE
+    duration: [3, years]
+    cap: true
+    new_start: S-UNDERR
+    trigger: AUTHORITY
+    requirement:
+      sv: Underrättelse till den ansvariga staten utan dröjsmål och inom sexmånadersperioden (2025/2055 art. 28.2–28.3)
+    source: AMMR 46.2
+    previous_row: 16a–16d
+  - attributes: [TILLGÄNG]
+    type: EXTEND
+    mode: REPLACE
+    duration: [3, months]
+    new_start: S-TILLG
+    trigger: DIRECT
+    source: AMMR 46.2 andra st.
+    unclear:
+      sv: Texten hänvisar till perioden i punkt 1 (sex månader). Den säger inte om regeln också gäller när en förlängd
+        frist närmar sig slutet
+  - attributes: [SUSP]
+    type: FREEZE
+    mode: RESTART
+    duration: [6, months]
+    new_start: S-SLUTBESL
+    trigger: COURT
+    source: AMMR 46.1
+    previous_row: 17a–17d
+  - attributes: [SUSPBEG]
+    type: POSTPONE
+    mode: NONE
+    until: H-DOMSUSP
+    trigger: COURT
+    requirement:
+      sv: Överföring får inte verkställas förrän domstolen beslutat, inom en månad. Fristen löper under tiden. Avslås
+        begäran blir det ingen ny startpunkt
+    source: AMMR 43.3
+  - attributes: [FÖRVAR]
+    type: SHORTEN
+    mode: REPLACE
+    duration: [5, weeks]
+    trigger: DIRECT
+    consequence:
+      category: CEASES
+      text: {sv: Personen ska friges (45.4)}
+    reverts: true
+    source: AMMR 45.3 a
+    previous_row: FK8
+  - attributes: [FÖRVAR, SUSP]
+    type: FREEZE
+    mode: RESTART
+    duration: [5, weeks]
+    new_start: S-SUSPSLUT
+    trigger: COURT
+    consequence:
+      category: CEASES
+      text: {sv: Personen ska friges (45.4)}
+    reverts: true
+    source: AMMR 45.3 b
+    previous_row: 18a–18d
+  - attributes: [KRIS]
+    type: EXTEND
+    mode: REPLACE
+    duration: [1, years]
+    trigger: COUNCIL
+    consequence:
+      category: RESPONSIBILITY
+      text: {sv: Krisstaten blir ansvarig (Kris 12.3)}
+    source: Kris 12.2 d
+    previous_row: K6a–K6b
+  - attributes: [KRIS, SUSP]
+    type: FREEZE
+    mode: RESTART
+    duration: [1, years]
+    new_start: S-SLUTBESL
+    trigger: COURT
+    consequence:
+      category: RESPONSIBILITY
+      text: {sv: Krisstaten blir ansvarig (Kris 12.3)}
+    source: Kris 12.2 d
+    previous_row: K7a–K7b
+  - attributes: [KRISANSV]
+    type: POSTPONE
+    mode: REPLACE
+    duration: [1, years]
+    cap: true
+    until: H-KRISSLUT
+    trigger: COUNCIL
+    requirement:
+      sv: Överföring verkställs inte förrän den ansvariga staten inte längre är i kris, om den inte samtycker
+    consequence:
+      category: RESPONSIBILITY
+      text:
+        sv: Den ansvariga staten befrias, ansvaret övergår till den överförande staten (Kris 12.4)
+    source: Kris 12.4
+    previous_row: K10a–K10b
+- id: F-AMMR-37
+  name:
+    sv: Ansvarets upphörande efter gränsförfarandet
+  act: AMMR
+  source: AMMR art. 37.2
+  duration: [15, months]
+  start: [S-SLUTGR]
+  rule: EU_PACT
+  consequence:
+    category: RESPONSIBILITY
+    text:
+      sv: Skyldigheterna enligt 36.1 upphör. En senare ansökan är en ny ansökan
+  stop: [E-ÅTERTAGANDE-KLART]
+  references: {domain_start: BORDER_PROCEDURE, domain_end: RESPONSIBILITY}
+  actions:
+  - attributes: [ÅTERTPÅG]
+    type: EXTEND
+    mode: UNTIL_EVENT
+    until: H-ÅTERTKLAR
+    trigger: DIRECT
+    source: AMMR 37.3
+- id: F-AMMR-IR10
+  name:
+    sv: Svar på begäran om information (beroende person, familj till ensamkommande barn)
+  act: AMMR
+  source: 2025/2055 art. 10.2, 11.4
+  duration: [2, weeks]
+  start: [S-INFOBEG]
+  rule: EU_PACT
+  consequence:
+    category: NONE_STATED
+    text:
+      sv: Ingen följd angiven. Texten säger "ska sträva efter"
+  stop: [E-INFO-SVAR]
+  references: {domain_start: RESPONSIBILITY, domain_end: RESPONSIBILITY}
+  actions:
+  - attributes: [MERUTRED]
+    type: EXTEND
+    mode: ADD
+    duration: [2, weeks]
+    trigger: AUTHORITY
+    requirement:
+      sv: Den anmodade staten informerar om att ytterligare två veckor behövs. Fristerna i AMMR 39.1 och 40.1 förlängs
+        inte (11.5)
+    source: 2025/2055 art. 10.2, 11.4
+- id: F-AMMR-67-9
+  name: {sv: Besked från omfördelningsstaten}
+  act: AMMR
+  source: AMMR art. 67.9
+  duration: [1, weeks]
+  start: [S-OMFINFO]
+  rule: EU_PACT
+  consequence:
+    category: DEEMED_DECISION
+    text:
+      sv: Tyst bekräftelse, skyldighet att omfördela (67.9 sista st.)
+  stop: [S-OMFBEKR, E-OMF-NEJ]
+  on_expiry: S-OMFBEKR
+  references: {domain_start: SOLIDARITY, domain_end: SOLIDARITY}
+  actions:
+  - attributes: [KOMPLEX]
+    type: EXTEND
+    mode: REPLACE
+    duration: [2, weeks]
+    cap: true
+    trigger: AUTHORITY
+    requirement:
+      sv: Meddela den gynnade staten inom den första veckan (2025/2055 art. 19)
+    source: AMMR 67.9 tredje st.
+    previous_row: S1
+  - attributes: [MÅNGAÄR]
+    type: EXTEND
+    mode: REPLACE
+    duration: [2, weeks]
+    cap: true
+    trigger: AUTHORITY
+    requirement:
+      sv: Meddela via DubliNet med exakt period, även till EU-solidaritetssamordnaren och asylbyrån (2025/2055 art.
+        19.2)
+    source: AMMR 67.9 tredje st.
+    previous_row: S1
+- id: F-AMMR-67-10
+  name: {sv: Beslut om överföring vid omfördelning}
+  act: AMMR
+  source: AMMR art. 67.10
+  duration: [1, weeks]
+  start: [S-OMFBEKR]
+  rule: EU_PACT
+  consequence:
+    category: NONE_STATED
+    text: {sv: Ingen följd angiven}
+  stop: [E-ÖVERFÖRINGSBESLUT-OMF]
+  references: {domain_start: SOLIDARITY, domain_end: SOLIDARITY}
+- id: F-AMMR-67-11
+  name: {sv: Överföring vid omfördelning}
+  act: AMMR
+  source: AMMR art. 67.11
+  duration: [4, weeks]
+  start: [S-OMFBEKR]
+  rule: EU_PACT
+  consequence:
+    category: NONE_STATED
+    text:
+      sv: Ingen följd angiven. 67.13 hänvisar inte till 46.2
+  stop: [E-ÖVERFÖRD-OMF]
+  references: {domain_start: SOLIDARITY, domain_end: SOLIDARITY}
+  actions:
+  - attributes: [SUSP]
+    type: FREEZE
+    mode: RESTART
+    duration: [4, weeks]
+    new_start: S-SLUTBESL
+    trigger: COURT
+    source: AMMR 67.11
+    previous_row: S2
+- id: F-AMMR-69-2
+  name:
+    sv: Svar på framställan om frivillig ansvarskompensation
+  act: AMMR
+  source: AMMR art. 69.2
+  duration: [30, days]
+  start: [S-KOMPFR]
+  rule: EU_PACT
+  consequence:
+    category: NONE_STATED
+    text:
+      sv: Ingen följd angiven. Tystnad räknas inte som godtagande
+  stop: [E-KOMPSVAR]
+  references: {domain_start: SOLIDARITY, domain_end: RESPONSIBILITY}
+  start_note:
+    sv: Gäller det frivilliga spåret (63.1–63.2). Den bidragande staten får godta ett lägre antal. Ansvarskompensation
+      får bara gälla ansökningar där fristen i art. 39.1 inte har löpt ut (63.8 c)
+  actions:
+  - attributes: [KRIS]
+    type: NO_EFFECT
+    mode: NONE
+    trigger: COUNCIL
+    requirement:
+      sv: Vid kris används samma förfarande och samma frist (Kris 9.3)
+    source: Kris 9.3
+- id: F-AMMR-63-5
+  name:
+    sv: Obligatorisk ansvarskompensation efter årets slut
+  act: AMMR
+  source: AMMR art. 63.5
+  duration: null
+  start: [S-KOMPBEG]
+  rule: EU_PACT
+  consequence:
+    category: NONE_STATED
+    text:
+      sv: Ingen följd angiven. Skyldigheten att ta ansvar kvarstår
+  stop: [E-KOMPIDENT]
+  target: [30, days]
+  references: {domain_start: SOLIDARITY, domain_end: RESPONSIBILITY}
+  start_note:
+    sv: Den bidragande staten har inte genomfört sina utfästa omfördelningar vid årets slut. Upp till det utfästa
+      antalet. Ansvarskompensation får bara gälla ansökningar där fristen i art. 39.1 inte har löpt ut (63.8 c)
+  note: {sv: så snart som möjligt}
+- id: F-SCR-8-3
+  name: {sv: Screening vid yttre gräns}
+  act: Screening
+  source: Screening art. 8.3
+  duration: [7, days]
+  start: [S-OMHÄND]
+  rule: EU_1182
+  consequence:
+    category: TRANSITION
+    text:
+      sv: Screeningen avslutas ändå och personen hänvisas vidare (18.5)
+  stop: [E-SCREENING-KLAR]
+  references: {domain_start: SCREENING, domain_end: SCREENING}
+  actions:
+  - attributes: [GRÄNS72]
+    type: SHORTEN
+    mode: REPLACE
+    duration: [4, days]
+    trigger: DIRECT
+    source: Screening 8.3 andra st.
+    unclear:
+      sv: Startpunkten för de fyra dagarna anges inte. Texten säger att screeningen ska genomföras därefter
+    previous_row: FK1
+- id: F-SCR-8-4
+  name: {sv: Screening inom territoriet}
+  act: Screening
+  source: Screening art. 8.4
+  duration: [3, days]
+  start: [S-OMHÄNDT]
+  rule: EU_1182
+  consequence:
+    category: TRANSITION
+    text:
+      sv: Screeningen avslutas ändå och personen hänvisas vidare (18.5)
+  stop: [E-SCREENING-KLAR]
+  references: {domain_start: SCREENING, domain_end: SCREENING}
+- id: F-EUR-15
+  name: {sv: Biometri för sökande till Eurodac}
+  act: Eurodac
+  source: Eurodac art. 15.1
+  duration: [72, hours]
+  start: [S-REG, S-BIOTAG]
+  rule: EU_1182
+  consequence:
+    category: OBLIGATION_REMAINS
+    text: {sv: Skyldigheten kvarstår (15.1 andra st.)}
+  stop: [E-EURODAC-ÖVERFÖRT]
+  references: {domain_start: REGISTRATION, domain_end: EURODAC}
+  variants:
+    sv: 15.1 a räknas från registreringen, 15.1 b (ansökan vid gränsövergångsställe eller transitzon) från att biometrin
+      togs
+  actions:
+  - attributes: [TEKNIK]
+    type: EXTEND
+    mode: ADD
+    duration: [48, hours]
+    cap: true
+    trigger: AUTHORITY
+    source: Eurodac 15.2 andra st.
+    previous_row: 4, 10
+  - attributes: [HÄLSA]
+    type: FREEZE
+    mode: REPLACE
+    duration: [48, hours]
+    new_start: S-HINDSLUT
+    trigger: DIRECT
+    source: Eurodac 15.2
+    previous_row: '11'
+- id: F-EUR-22
+  name: {sv: Biometri vid irreguljär gränspassage}
+  act: Eurodac
+  source: Eurodac art. 22.2
+  duration: [72, hours]
+  start: [S-OMHÄND]
+  rule: EU_1182
+  consequence:
+    category: OBLIGATION_REMAINS
+    text: {sv: Skyldigheten kvarstår (22.5)}
+  stop: [E-EURODAC-ÖVERFÖRT]
+  references: {domain_start: SCREENING, domain_end: EURODAC}
+  actions:
+  - attributes: [TEKNIK]
+    type: EXTEND
+    mode: ADD
+    duration: [48, hours]
+    cap: true
+    trigger: AUTHORITY
+    source: Eurodac 22.6 andra st.
+    previous_row: '3'
+  - attributes: [HÄLSA]
+    type: FREEZE
+    mode: REPLACE
+    duration: [48, hours]
+    new_start: S-HINDSLUT
+    trigger: DIRECT
+    source: Eurodac 22.6
+    previous_row: '6'
+- id: F-EUR-23
+  name: {sv: Biometri vid olaglig vistelse}
+  act: Eurodac
+  source: Eurodac art. 23.2
+  duration: [72, hours]
+  start: [S-OLAGL]
+  rule: EU_1182
+  consequence:
+    category: OBLIGATION_REMAINS
+    text: {sv: Skyldigheten kvarstår (23.4)}
+  stop: [E-EURODAC-ÖVERFÖRT]
+  references: {domain_start: SCREENING, domain_end: EURODAC}
+  actions:
+  - attributes: [TEKNIK]
+    type: EXTEND
+    mode: ADD
+    duration: [48, hours]
+    cap: true
+    trigger: AUTHORITY
+    source: Eurodac 23.5 andra st.
+    previous_row: '5'
+  - attributes: [HÄLSA]
+    type: FREEZE
+    mode: REPLACE
+    duration: [48, hours]
+    new_start: S-HINDSLUT
+    trigger: DIRECT
+    source: Eurodac 23.5
+    previous_row: '6'
+- id: F-EUR-24
+  name: {sv: Biometri efter sök och räddning}
+  act: Eurodac
+  source: Eurodac art. 24.2
+  duration: [72, hours]
+  start: [S-LANDS]
+  rule: EU_1182
+  consequence:
+    category: OBLIGATION_REMAINS
+    text: {sv: Skyldigheten kvarstår (24.4)}
+  stop: [E-EURODAC-ÖVERFÖRT]
+  references: {domain_start: SCREENING, domain_end: EURODAC}
+  actions:
+  - attributes: [TEKNIK]
+    type: EXTEND
+    mode: ADD
+    duration: [48, hours]
+    cap: true
+    trigger: AUTHORITY
+    source: Eurodac 24.5 andra st.
+    previous_row: '1'
+  - attributes: [PLÖTSL]
+    type: EXTEND
+    mode: ADD
+    duration: [48, hours]
+    cap: true
+    trigger: AUTHORITY
+    requirement:
+      sv: Anmälan till kommissionen och övriga medlemsstater. Gäller under den period som anges i anmälan, högst
+        en månad
+    source: Eurodac 24.6
+    previous_row: '2'
+  - attributes: [HÄLSA]
+    type: FREEZE
+    mode: REPLACE
+    duration: [48, hours]
+    new_start: S-HINDSLUT
+    trigger: DIRECT
+    source: Eurodac 24.5
+    previous_row: '6'
+- id: F-EUR-20
+  name: {sv: Biometri vid nationell vidarebosättning}
+  act: Eurodac
+  source: Eurodac art. 20.1
+  duration: [72, hours]
+  start: [S-BEVILJ]
+  rule: EU_1182
+  consequence:
+    category: OBLIGATION_REMAINS
+    text: {sv: Skyldigheten kvarstår (20.2)}
+  stop: [E-EURODAC-ÖVERFÖRT]
+  references: {domain_start: EURODAC, domain_end: EURODAC}
+  actions:
+  - attributes: [HÄLSA]
+    type: FREEZE
+    mode: REPLACE
+    duration: [48, hours]
+    new_start: S-HINDSLUT
+    trigger: DIRECT
+    source: Eurodac 20.3
+    previous_row: '23'
+- id: F-EUR-26
+  name: {sv: Biometri vid tillfälligt skydd}
+  act: Eurodac
+  source: Eurodac art. 26.2
+  duration: [10, days]
+  start: [S-TSKYDD]
+  rule: EU_1182
+  consequence:
+    category: OBLIGATION_REMAINS
+    text:
+      sv: Skyldigheten kvarstår (26.3). Tillämpas från 12 juni 2029 (63.2)
+  stop: [E-EURODAC-ÖVERFÖRT]
+  references: {domain_start: EURODAC, domain_end: EURODAC}
+  actions:
+  - attributes: [TEKNIK]
+    type: EXTEND
+    mode: ADD
+    duration: [48, hours]
+    cap: true
+    trigger: AUTHORITY
+    source: Eurodac 26.4 andra st.
+    previous_row: '22'
+  - attributes: [HÄLSA]
+    type: FREEZE
+    mode: REPLACE
+    duration: [48, hours]
+    new_start: S-HINDSLUT
+    trigger: DIRECT
+    source: Eurodac 26.4
+    previous_row: '23'
+- id: F-EUR-29-9
+  name: {sv: Lagring vid tillfälligt skydd}
+  act: Eurodac
+  source: Eurodac art. 29.9
+  duration: [1, years]
+  start: [S-TSKYDD]
+  rule: EU_1182
+  consequence:
+    category: CEASES
+    text: {sv: Uppgifterna raderas automatiskt (29.10)}
+  stop: [E-RADERAD]
+  references: {domain_start: EURODAC, domain_end: EURODAC}
+  start_note:
+    sv: Från att rådets genomförandebeslut om tillfälligt skydd träder i kraft
+  actions:
+  - attributes: [TSKYDD]
+    type: EXTEND
+    mode: UNTIL_EVENT
+    until: H-SKYDDSLUT
+    trigger: DIRECT
+    requirement: {sv: Förlängs med ett år i taget}
+    source: Eurodac 29.9
+    previous_row: '24'
+- id: F-APR-23
+  name:
+    sv: Företrädare för ensamkommande barn (asyl)
+  act: APR
+  source: APR art. 23.2 b
+  duration: [15, working_days]
+  start: [S-GJORD]
+  rule: EU_PACT
+  consequence:
+    category: NONE_STATED
+    text: {sv: Ingen följd angiven}
+  stop: [E-FÖRETRÄDARE-UTSEDD]
+  references: {domain_start: REGISTRATION, domain_end: REGISTRATION}
+  actions:
+  - attributes: [MASSINFL]
+    type: EXTEND
+    mode: ADD
+    duration: [10, working_days]
+    trigger: AUTHORITY
+    source: APR 23.3
+    previous_row: '8'
+  - attributes: [EXCEPT]
+    type: EXTEND
+    mode: ADD
+    duration: [10, working_days]
+    trigger: AUTHORITY
+    source: APR 23.3
+    previous_row: '8'
+- id: F-APR-27
+  name: {sv: Registrering av ansökan}
+  act: APR
+  source: APR art. 27.1
+  duration: [5, days]
+  start: [S-GJORD]
+  rule: EU_PACT
+  consequence:
+    category: NONE_STATED
+    text: {sv: Ingen följd angiven}
+  stop: [S-REG]
+  references: {domain_start: REGISTRATION, domain_end: REGISTRATION}
+  actions:
+  - attributes: [MASSINFL]
+    type: EXTEND
+    mode: REPLACE
+    duration: [15, days]
+    trigger: DIRECT
+    source: APR 27.5
+    previous_row: '7'
+  - attributes: [KRIS]
+    type: EXTEND
+    mode: REPLACE
+    duration: [4, weeks]
+    trigger: COUNCIL
+    requirement:
+      sv: Vid kris enligt art. 1.4 a bara under perioden i det ursprungliga rådsbeslutet (Kris 10.4). Personer med
+        särskilda mottagandebehov och barn med familj registreras först (10.2)
+    source: Kris 10.1
+    previous_row: K1
+  - attributes: [ANNMYND]
+    type: EXTEND
+    mode: REPLACE
+    duration: [5, days]
+    new_start: S-INFOMOTT
+    trigger: DIRECT
+    requirement:
+      sv: Den mottagande myndigheten underrättar utan dröjsmål och senast inom tre arbetsdagar från att ansökan
+        gjordes (F-APR-27-3)
+    source: APR 27.3
+    unclear:
+      sv: Texten säger inte vad som gäller om underrättelsen kommer efter tre arbetsdagar
+- id: F-APR-27-3
+  name:
+    sv: Underrättelse från myndighet som inte registrerar
+  act: APR
+  source: APR art. 27.3
+  duration: [3, working_days]
+  start: [S-GJORD]
+  rule: EU_PACT
+  consequence:
+    category: NONE_STATED
+    text: {sv: Ingen följd angiven}
+  stop: [S-INFOMOTT]
+  references: {domain_start: REGISTRATION, domain_end: REGISTRATION}
+- id: F-APR-28
+  name: {sv: Inlämnande av ansökan}
+  act: APR
+  source: APR art. 28.1
+  duration: [21, days]
+  start: [S-REG]
+  rule: EU_PACT
+  consequence:
+    category: LOSS_OF_RIGHT
+    text:
+      sv: Implicit återkallelse om sökanden utan godtagbara skäl inte lämnat in (41.1 a). Myndigheten får skjuta
+        upp beslutet (41.4)
+  stop: [S-INL]
+  references: {domain_start: REGISTRATION, domain_end: REGISTRATION}
+  actions:
+  - attributes: [MASSINFL]
+    type: EXTEND
+    mode: REPLACE
+    duration: [2, months]
+    cap: true
+    trigger: DIRECT
+    requirement:
+      sv: Sökanden får en bokad tid senast två månader från registreringen
+    source: APR 28.5
+    previous_row: '12'
+  - attributes: [GRÄNS]
+    type: SHORTEN
+    mode: REPLACE
+    duration: [5, days]
+    trigger: DIRECT
+    consequence:
+      category: EXPRESSLY_NONE
+      text: {sv: Gränsförfarandet påverkas inte (51.1)}
+    source: APR 51.1
+    unclear:
+      sv: Efter omfördelning räknas fristen från ankomsten till omfördelningsstaten. Texten säger inte om 41.1 a
+        gäller femdagarsfristen
+    previous_row: FK2
+- id: F-APR-29-9
+  name: {sv: Sökandehandlingens giltighet}
+  act: APR
+  source: APR art. 29.9
+  duration: [12, months]
+  start: [S-UTFÄRD]
+  rule: EU_PACT
+  consequence:
+    category: CEASES
+    text:
+      sv: Handlingen slutar gälla. Giltigheten ger inte i sig rätt att stanna kvar
+  stop: [E-HANDLING-ÅTERLÄMNAD]
+  references: {domain_start: REGISTRATION, domain_end: ASYLUM_PROCEDURE}
+  actions:
+  - attributes: [ANSVSTAT]
+    type: EXTEND
+    mode: UNTIL_EVENT
+    until: H-EJSTANNA
+    trigger: DIRECT
+    source: APR 29.9
+    previous_row: '9'
+- id: F-APR-35-1
+  name: {sv: Upptagandeprövning}
+  act: APR
+  source: APR art. 35.1
+  duration: [2, months]
+  start: [S-INL]
+  rule: EU_PACT
+  consequence:
+    category: EXPRESSLY_NONE
+    text:
+      sv: Uttryckligen ingen följd. Ansökan blir inte prövningsbar (35.1 tredje st.)
+  stop: [E-BESLUT-UPPTAGANDE]
+  references: {domain_start: REGISTRATION, domain_end: ASYLUM_PROCEDURE}
+  actions:
+  - attributes: [MASSINFL]
+    type: EXTEND
+    mode: ADD
+    duration: [2, months]
+    cap: true
+    trigger: AUTHORITY
+    source: APR 35.2
+    previous_row: '19'
+  - attributes: [KOMPLEX]
+    type: EXTEND
+    mode: ADD
+    duration: [2, months]
+    cap: true
+    trigger: AUTHORITY
+    source: APR 35.2
+    previous_row: '19'
+  - attributes: [SÖKFÖRS]
+    type: EXTEND
+    mode: ADD
+    duration: [2, months]
+    cap: true
+    trigger: AUTHORITY
+    source: APR 35.2
+    previous_row: '19'
+  - attributes: [EFTERF]
+    type: NO_EFFECT
+    mode: NONE
+    trigger: DIRECT
+    requirement:
+      sv: Förhandsprövningen (art. 55) har ingen egen frist och ryms inom två månader. Samma frist gäller om prövning
+        nekas (art. 38.2)
+    source: APR 35.1, 38.2, 55
+    summary:
+      sv: förhandsprövning inom samma 2 mån, ingen egen frist
+  - attributes: [SENANS]
+    type: SHORTEN
+    mode: REPLACE
+    duration: [10, working_days]
+    trigger: DIRECT
+    source: APR 35.1 andra st., 38.1 e
+    unclear: {sv: Startpunkten anges inte uttryckligen}
+    previous_row: FK10
+- id: F-APR-35-4
+  name: {sv: Prövning i sak}
+  act: APR
+  source: APR art. 35.4
+  duration: [6, months]
+  start: [S-INL, S-INLANSV]
+  rule: EU_PACT
+  consequence:
+    category: NONE_STATED
+    text: {sv: Ingen följd angiven}
+  stop: [E-BESLUT-SAK]
+  warning: [1, months]
+  references: {domain_start: REGISTRATION, domain_end: ASYLUM_PROCEDURE}
+  start_note:
+    sv: S-INLANSV gäller när sökanden överförts enligt AMMR (35.6)
+  actions:
+  - attributes: [MASSINFL]
+    type: EXTEND
+    mode: ADD
+    duration: [6, months]
+    cap: true
+    trigger: AUTHORITY
+    source: APR 35.5
+    previous_row: '20'
+  - attributes: [KOMPLEX]
+    type: EXTEND
+    mode: ADD
+    duration: [6, months]
+    cap: true
+    trigger: AUTHORITY
+    source: APR 35.5
+    previous_row: '20'
+  - attributes: [SÖKFÖRS]
+    type: EXTEND
+    mode: ADD
+    duration: [6, months]
+    cap: true
+    trigger: AUTHORITY
+    source: APR 35.5
+    previous_row: '20'
+  - attributes: [PÅSKYND]
+    type: SHORTEN
+    mode: REPLACE
+    duration: [3, months]
+    trigger: DIRECT
+    source: APR 35.3, 42
+    previous_row: FK11
+  - attributes: [EFTERF]
+    type: SHORTEN
+    mode: REPLACE
+    duration: [3, months]
+    trigger: DIRECT
+    requirement:
+      sv: Prövningen ska påskyndas när prövning inte nekas (42.1 g). För underåriga 42.3 c. Byte till ordinarie
+        prövning vid komplexitet (42.2) eller särskilda behov (21.2)
+    source: APR 42.1 g, 35.3
+    summary:
+      sv: gäller när prövning inte nekas. Byte till 6 mån vid komplexitet eller särskilda behov
+  - attributes: [OSÄKURSPR]
+    type: POSTPONE
+    mode: REPLACE
+    duration: [21, months]
+    cap: true
+    trigger: AUTHORITY
+    requirement:
+      sv: Översyn av ursprungslandet minst var fjärde månad. Sökanden informeras om skälen. Kommissionen och asylbyrån
+        informeras
+    review_every: [4, months]
+    review_event: E-ÖVERSYN
+    source: APR 35.7
+    summary:
+      sv: bevakning var 4:e mån. Sökanden, kommissionen och asylbyrån informeras
+- id: F-APR-35-3
+  name: {sv: Påskyndat prövningsförfarande}
+  act: APR
+  source: APR art. 35.3
+  duration: [3, months]
+  start: [S-INL]
+  rule: EU_PACT
+  consequence:
+    category: NONE_STATED
+    text: {sv: Ingen följd angiven}
+  stop: [E-BESLUT-SAK]
+  references: {domain_start: REGISTRATION, domain_end: ASYLUM_PROCEDURE}
+  actions:
+  - attributes: [KOMPLEX]
+    type: PROCEDURE_CHANGE
+    mode: REPLACE
+    duration: [6, months]
+    trigger: AUTHORITY
+    requirement:
+      sv: Prövningen fortsätter enligt 35.4. Sökanden underrättas
+    target_template: F-APR-35-4
+    source: APR 42.2
+    unclear:
+      sv: Texten säger inte om sex månader räknas från inlämnandet eller från bytet. Hänvisningen till 35.4 talar
+        för inlämnandet
+  - attributes: [SÅRBAR]
+    type: PROCEDURE_CHANGE
+    mode: REPLACE
+    duration: [6, months]
+    trigger: AUTHORITY
+    target_template: F-APR-35-4
+    source: APR 21.2
+    unclear: {sv: Som ovan}
+- id: F-APR-51-2
+  name: {sv: Gränsförfarandet för asyl}
+  act: APR
+  source: APR art. 51.2
+  duration: [12, weeks]
+  start: [S-REG]
+  rule: EU_PACT
+  consequence:
+    category: TRANSITION
+    text:
+      sv: Sökanden tillåts resa in, utom när 2024/1349 art. 4 tar vid
+  stop: [S-EJSTANNA]
+  references: {domain_start: REGISTRATION, domain_end: BORDER_PROCEDURE}
+  actions:
+  - attributes: [OMFÖRD]
+    type: EXTEND
+    mode: REPLACE
+    duration: [16, weeks]
+    trigger: DIRECT
+    excludes: [KRIS]
+    source: APR 51.2 tredje st.
+    previous_row: '21'
+  - attributes: [KRIS]
+    type: EXTEND
+    mode: ADD
+    duration: [6, weeks]
+    cap: true
+    trigger: COUNCIL
+    excludes: [OMFÖRD]
+    source: Kris 11.1
+    previous_row: K8
+  - attributes: [SÅRBAR]
+    type: PROCEDURE_CHANGE
+    mode: REPLACE
+    duration: [6, months]
+    trigger: AUTHORITY
+    requirement:
+      sv: Sökanden tillåts resa in och prövas i ordinarie förfarande. Gäller också grunderna i 53.2 a och e
+    target_template: F-APR-35-4
+    source: APR 53.2, Kris 11.7, 11.9
+- id: F-APR-67-7
+  name: {sv: Överklagandefrist}
+  act: APR
+  source: APR art. 67.7 b, UtlL 14:1 a
+  duration: [3, weeks]
+  start: [S-DELGIV]
+  rule: EU_PACT
+  consequence:
+    category: NONE_STATED
+    text: {sv: Ingen följd angiven}
+  stop: [E-ÖVERKLAGAT]
+  references: {domain_start: ASYLUM_PROCEDURE, domain_end: ASYLUM_PROCEDURE}
+  start_note:
+    sv: 'Svensk längd. APR: minst två veckor, högst en månad. UtlL 14:1 a räknar från att den som överklagar fick
+      del av beslutet'
+  actions:
+  - attributes: [NEKAPÅSK]
+    type: SHORTEN
+    mode: REPLACE
+    duration: [1, weeks]
+    trigger: DIRECT
+    requirement:
+      sv: 'Svensk längd (UtlL 14:1 a). APR: minst 5, högst 10 dagar'
+    source: APR 67.7 a, UtlL 14:1 a
+    previous_row: FK13
+- id: F-RCD-27
+  name:
+    sv: Företrädare för ensamkommande barn (mottagande)
+  act: Mottagandedirektivet
+  source: Mottagandedirektivet art. 27.1 b
+  duration: [15, working_days]
+  start: [S-GJORD]
+  rule: NATIONAL
+  consequence:
+    category: NONE_STATED
+    text: {sv: Ingen följd angiven}
+  stop: [E-FÖRETRÄDARE-UTSEDD]
+  references: {domain_start: REGISTRATION, domain_end: REGISTRATION}
+  actions:
+  - attributes: [MASSINFL]
+    type: EXTEND
+    mode: ADD
+    duration: [10, working_days]
+    trigger: AUTHORITY
+    requirement:
+      sv: Åtgärderna i beredskapsplanen (art. 32) räcker inte. Kommissionen och asylbyrån underrättas. Upp till
+        50 barn per företrädare
+    source: Mottagandedirektivet 27.1
+    previous_row: 8, 13
+  - attributes: [EXCEPT]
+    type: EXTEND
+    mode: ADD
+    duration: [10, working_days]
+    trigger: AUTHORITY
+    requirement: {sv: Kommissionen och asylbyrån underrättas}
+    source: Mottagandedirektivet 27.1
+    previous_row: 8, 13
+- id: F-RET-4-2
+  name: {sv: Gränsförfarandet för återvändande}
+  act: 2024/1349
+  source: 2024/1349 art. 4.2
+  duration: [12, weeks]
+  start: [S-EJSTANNA]
+  rule: EU_PACT
+  consequence:
+    category: TRANSITION
+    text:
+      sv: Återvändandet fortsätter enligt direktiv 2008/115/EG (4.4)
+  stop: [E-AVLÄGSNAD, E-AVREST]
+  references: {domain_start: BORDER_PROCEDURE, domain_end: RETURN_BORDER_PROCEDURE}
+  actions:
+  - attributes: [KRIS]
+    type: EXTEND
+    mode: ADD
+    duration: [6, weeks]
+    cap: true
+    trigger: COUNCIL
+    requirement: {sv: 'Gäller vid kris, inte vid force majeure'}
+    source: 2024/1349 art. 6.1
+    previous_row: K9

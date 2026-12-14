@@ -1,0 +1,48 @@
+id: TC-API-01
+name: "Tjänsten: behörighet, idempotens och kommandon som misslyckas"
+covers: [API-03, API-07, API-08, DB-01, DB-03]
+mode: service
+description: >
+  Klientsystemen får bara använda de mallar, händelser och attribut som clients.yaml tillåter.
+  Samma idempotensnyckel med samma begäran ger det sparade svaret. Samma nyckel med en annan
+  begäran avvisas. Ett kommando som misslyckas sparas inte i kommandologgen.
+case: T-API-1
+steps:
+  - time: 2027-03-01 09:00
+    note: "Tidssteget sparas som ett advance-kommando (nr 1)"
+    create: F-AMMR-46
+    start_code: S-GODT
+    client: mv-case-system
+    key: mv-1
+    expect_reply: {seq: 2}
+  - expect_case: {commands: 2}
+  - create: F-AMMR-46
+    start_code: S-GODT
+    client: mv-case-system
+    key: mv-1
+    expect_reply: {replayed: true, seq: 2}
+  - expect_case: {commands: 2}
+  - event: E-ÖVERFÖRD
+    client: mv-case-system
+    key: mv-1
+    expect_error: {type: Conflict, contains: "mv-1"}
+  - create: F-AMMR-46
+    client: police
+    expect_error: {type: NotAllowed, contains: "template F-AMMR-46"}
+  - attribute: AVVIK
+    deadline: F-AMMR-46
+    client: courts
+    expect_error: {type: NotAllowed, contains: "attribute AVVIK"}
+  - event: S-OMHÄND
+    client: unknown-system
+    expect_error: {type: NotAllowed, contains: "unknown client"}
+  - adhoc: {name: Polisens egen frist, duration: [1, days]}
+    client: police
+    expect_error: {type: NotAllowed, contains: "adhoc"}
+  - create: F-FINNS-INTE
+    client: mv-case-system
+    expect_error: {type: InvalidRequest, contains: "unknown template"}
+  - expect_case: {commands: 2}
+  - event: S-OMHÄND
+    client: police
+  - expect_case: {commands: 3}

@@ -1,0 +1,133 @@
+id: TC-STA-01
+name: "Statistik: direktdata, historik, nyckeltal, dygnsräkning och rättelse i efterhand"
+covers: [STA-01, STA-02, STA-03, STA-04, STA-05, STA-06, STA-07, STA-08]
+mode: service
+description: >
+  Fyra frister i ett ärende. Screeningen hålls. Beslutsfristen om överföring passeras och
+  uppfylls sent. Överföringsfristen förlängs. Eurodac-fristen registreras i efterhand som redan
+  passerad, och polisen visar senare att den hölls. Statistiksystemet frågar efter nyckeltal,
+  läget nu, historiken och dygnsräkningen. Nyckeltalen "som de såg ut" den 10 mars visar
+  Eurodac-fristen som försenad, och nyckeltalen i dag visar den som uppfylld.
+case: T-STA-1
+steps:
+  - time: 2027-03-01 10:00
+    create: F-SCR-8-4
+    start_code: S-OMHÄNDT
+    client: mv-case-system
+  - create: F-AMMR-42
+    wait: true
+    client: mv-case-system
+  - create: F-AMMR-46
+    start_code: S-GODT
+    client: mv-case-system
+  - time: 2027-03-02 09:00
+    event: S-GODT
+    client: mv-case-system
+    note: "Beslutsfristen startar: 2 veckor, slut 16 mars"
+  - attribute: FRIHETSB
+    deadline: F-AMMR-46
+    requested: [9, months]
+    client: mv-case-system
+  - time: 2027-03-03 15:00
+    event: E-SCREENING-KLAR
+    client: mv-case-system
+    note: "Screeningen (3 dagar från 1 mars, slut 4 mars) hålls"
+  - time: 2027-03-10 13:00
+    create: F-EUR-22
+    start_code: S-OMHÄND
+    occurred: 2027-03-06 09:00
+    client: mv-case-system
+    note: "72 timmar från nästa hela timme: slut 9 mars 10:00, redan passerad"
+  - time: 2027-03-10 23:00
+    rollup: true
+  - expect_stats:
+      query: kpis
+      args: {since: 2027-03-01, until: 2027-04-01, group_by: [template], as_of: "2027-03-10 23:00"}
+      row: {template: F-EUR-22}
+      values: {overdue: 1, met: 0, decided: 1, met_in_time_rate: 0.0}
+  - time: 2027-03-11 09:00
+    event: E-EURODAC-ÖVERFÖRT
+    occurred: 2027-03-07 15:00
+    client: police
+  - time: 2027-03-20 10:00
+    event: E-ÖVERFÖRINGSBESLUT
+    client: mv-case-system
+    note: "Klockan hoppar från 11 till 20 mars: fristen passeras 16 mars och uppfylls sent i samma kommando"
+  - time: 2027-03-20 23:00
+    rollup: true
+  - expect_stats:
+      query: kpis
+      args: {since: 2027-03-01, until: 2027-04-01, group_by: [template]}
+      row: {template: F-EUR-22}
+      values: {met: 1, overdue: 0, retracted: 1, decided: 1, met_in_time_rate: 1.0, lead_days_median: 1.25}
+  - expect_stats:
+      query: kpis
+      args: {since: 2027-03-01, until: 2027-04-01, group_by: [template]}
+      row: {template: F-AMMR-42}
+      values: {met_late: 1, decided: 1, met_in_time_rate: 0.0, lead_days_median: 18.04, warning: 1}
+  - expect_stats:
+      query: kpis
+      args: {since: 2027-03-01, until: 2027-04-01, group_by: [template]}
+      row: {template: F-SCR-8-4}
+      values: {met: 1, decided: 1, met_in_time_rate: 1.0, lead_days_median: 2.21}
+  - expect_stats:
+      query: kpis
+      args: {since: 2027-03-01, until: 2027-04-01, group_by: [template]}
+      row: {template: F-AMMR-46}
+      values: {extended: 1, action_applied: 1, decided: 0, met_in_time_rate: null}
+  - expect_stats:
+      query: kpis
+      args: {since: 2027-03-01, until: 2027-04-01, group_by: [client]}
+      row: {client: police}
+      values: {met: 1, retracted: 1, backdated_event: 1}
+  - expect_stats:
+      query: events
+      args: {events: [overdue]}
+      rows: 2
+  - expect_stats:
+      query: events
+      args: {events: [overdue], time: registered, since: 2027-03-11}
+      rows: 1
+      note: "Bara beslutsfristen: Eurodac-fristens försening registrerades 10 mars"
+  - expect_stats:
+      query: events
+      args: {events: [backdated_event]}
+      row: {client: police}
+      values: {occurred_at: "2027-03-07 15:00:00", registered_at: "2027-03-11 09:00:00", data.delay_days: 3.75}
+  - expect_stats:
+      query: current
+      args: {group_by: [status], at: "2027-03-20 23:00"}
+      rows: 3
+      row: {status: RUNNING}
+      values: {count: 1}
+  - expect_stats:
+      query: current
+      args: {group_by: [ref.domain_end], at: "2027-03-20 23:00"}
+      row: {ref.domain_end: RESPONSIBILITY}
+      values: {count: 2}
+  - expect_stats:
+      query: daily
+      args: {since: 2027-03-10, until: 2027-03-20, group_by: [status]}
+      rows: 6
+      row: {day: "2027-03-10", status: OVERDUE}
+      values: {count: 1}
+  - expect_stats:
+      query: daily
+      args: {since: 2027-03-10, until: 2027-03-20, group_by: [status]}
+      row: {day: "2027-03-20", status: MET_LATE}
+      values: {count: 1}
+  - expect_stats:
+      query: deadlines
+      args: {at: "2027-03-20 23:00"}
+      rows: 4
+      meta: {pseudonymized: true, definitions: stats-1}
+  - expect_stats:
+      query: deadlines
+      args: {at: "2027-03-20 23:00", filters: {template: F-AMMR-46}}
+      row: {template: F-AMMR-46}
+      values: {status: RUNNING, level: NORMAL, flags: [EXTENDED], end: "2027-12-01 23:59:59"}
+      note: "Startade 1 mars när den skapades. 9 månader ger 1 december"
+  - expect_stats:
+      query: kpis
+      client: mv-case-system
+      error: NotAllowed

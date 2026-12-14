@@ -1,0 +1,42 @@
+# Time limits service: top-level settings.
+# All paths are relative to this file.
+
+version: "2026.12.1"            # configuration version, stored with every case
+default_jurisdiction: SE
+default_language: sv
+languages: [sv, en]
+adhoc_rule: EU_PACT              # calculation rule for time limits created on demand without a rule
+
+jurisdictions:
+  - jurisdictions/se.yaml
+
+frameworks:                      # legal frameworks with time limit templates
+  - frameworks/eu-pact/time_limits.yaml
+
+processes:                       # event-driven processes
+  - processes/detention.yaml
+
+reference_types: reference_types.yaml
+catalogs: catalogs.yaml             # ids with display texts (process lists, activities, flows, roles)
+consequence_categories: consequence_categories.yaml
+clients: clients.yaml
+labels:
+  - labels/sv.yaml
+  - labels/en.yaml
+
+# Warning when a given time remains of a time limit.
+# Order: the time limit's own threshold, the template's, the unit's, the default.
+# Statistics (see time_limits/statistics.py).
+#   pseudonymize  replace case ids with a pseudonym in the statistics
+#   salt_env      environment variable with the secret salt for the pseudonym. Never put the salt here
+#   min_count     counts from 1 to min_count - 1 are hidden in aggregated statistics (0 = off)
+statistics:
+  pseudonymize: true
+  salt_env: TIME_LIMITS_STATS_SALT
+  min_count: 0
+warnings:
+  default: [7, days]
+  by_unit:
+    hours: [24, hours]
+    days: [2, working_days]
+    working_days: [2, working_days]

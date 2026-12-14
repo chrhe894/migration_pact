@@ -1,0 +1,28 @@
+id: TC-ÅT-02
+name: "Attribut utan påverkan, och följd som vilar till en händelse"
+covers: [ÅT-09, ÅT-10, FÖ-01]
+description: >
+  Ett driftsavbrott förlänger inte fristen för framställan (2025/2055 art. 6.3). Attributet
+  avvisas med en förklaring. För ett ensamkommande barn fortsätter förfarandet efter fristen
+  (AMMR 39.1 fjärde st.): när fristen passeras vilar följden till det första beslutet i sak.
+case: T-AT-2
+steps:
+  - time: 2027-01-11 10:00
+    create: F-AMMR-39
+    start_code: S-REG
+  - expect: {deadline: F-AMMR-39, end: 2027-03-11}
+  - attribute: DRIFT
+    deadline: F-AMMR-39
+    expect_rejection: true
+    expect_log: "ingen påverkan på fristen"
+  - attribute: UAM
+    deadline: F-AMMR-39
+    expect_rejection: false
+    expect_log: "följden inträder inte förrän H-FÖRSTBESL"
+  - time: 2027-03-12 10:00
+    expect: {deadline: F-AMMR-39, status: CONSEQUENCE_PENDING, level: EXPIRED}
+  - expect_outcome: {deadline: F-AMMR-39, status: CONSEQUENCE_PENDING, count: 1, date: 2027-03-11}
+  - time: 2027-04-01 10:00
+    event: H-FÖRSTBESL
+  - expect: {deadline: F-AMMR-39, status: EXPIRED}
+  - expect_outcome: {deadline: F-AMMR-39, status: EXPIRED, category: RESPONSIBILITY, count: 1, date: 2027-04-01}

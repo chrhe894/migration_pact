@@ -1,0 +1,41 @@
+@startuml status
+title Statusar för en frist
+skinparam defaultFontName Arial
+
+[*] --> PENDING : skapad utan\nstartpunkt
+[*] --> RUNNING : skapad med\nstartpunkt
+PENDING --> RUNNING : startpunkten\ninträffar
+PENDING --> CANCELLED : föregångaren\ngick ut först
+
+RUNNING --> MET : stopphändelse
+RUNNING --> EXPIRED : passeras\n(kategori utan keeps_open)
+RUNNING --> OVERDUE : passeras\n(kategori med keeps_open)
+RUNNING --> CONSEQUENCE_PENDING : passeras,\nföljden vilar
+RUNNING --> FROZEN : frysning
+RUNNING --> SHADOWED : förkortad frist\nstartar
+RUNNING --> SUPERSEDED : ny frist startar
+RUNNING --> PROCEDURE_CHANGED : förfarandebyte
+RUNNING --> STOPPED : process stoppar
+
+OVERDUE --> MET_LATE : stopphändelse
+OVERDUE --> MET : bakdaterad stopphändelse\nföre slutet (följden återkallas)
+EXPIRED --> MET : bakdaterad stopphändelse\nföre slutet (följden återkallas)
+CONSEQUENCE_PENDING --> EXPIRED : händelsen\ninträffar
+FROZEN --> SUPERSEDED : den nya fristen\nstartar
+SHADOWED --> RUNNING : återgång
+SHADOWED --> MET : stopphändelse
+
+MET --> [*]
+MET_LATE --> [*]
+EXPIRED --> [*]
+SUPERSEDED --> [*]
+CANCELLED --> [*]
+PROCEDURE_CHANGED --> [*]
+STOPPED --> [*]
+
+note right of OVERDUE
+  keeps_open i consequence_categories.yaml:
+  OBLIGATION_REMAINS, NONE_STATED,
+  EXPRESSLY_NONE
+end note
+@enduml

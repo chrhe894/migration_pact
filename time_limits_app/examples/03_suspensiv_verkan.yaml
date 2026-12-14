@@ -1,0 +1,31 @@
+id: EX-03
+covers: [ÅT-01, ÅT-05, ÅT-07]
+name: "AMMR 43.3 och 46.1: begärd och beviljad suspensiv verkan"
+description: >
+  Personen begär suspensiv verkan. Medan domstolen prövar begäran får överföringen inte
+  verkställas, men fristen löper (uppskjutande). Domstolen beviljar suspensiv verkan.
+  Fristen fryses: en ny full frist på sex månader räknas från det slutliga beslutet.
+case: A-3
+steps:
+  - time: 2027-03-01 09:00
+    create: F-AMMR-46
+    start_code: S-GODT
+  - time: 2027-03-20
+    attribute: SUSPBEG
+    deadline: F-AMMR-46
+  - expect: {deadline: F-AMMR-46, end: 2027-09-01, status: RUNNING}
+  - time: 2027-04-01 10:00
+    event: H-DOMSUSP
+  - time: 2027-04-01 10:05
+    attribute: SUSP
+    deadline: F-AMMR-46
+  - time: 2027-09-15
+    expect: {deadline: F-AMMR-46, kind: ORDINARY, status: FROZEN}
+  - time: 2027-11-10 14:00
+    event: S-SLUTBESL
+  - expect: {deadline: F-AMMR-46, end: 2028-05-10, status: RUNNING}
+  - expect: {deadline: F-AMMR-46, kind: ORDINARY, status: SUPERSEDED}
+  - time: 2028-04-20
+    event: E-ÖVERFÖRD
+  - expect: {deadline: F-AMMR-46, status: MET}
+  - report: true

@@ -1,0 +1,24 @@
+id: EX-01
+covers: [ÅT-04, FÖ-01, HP-01, SP-01]
+name: "AMMR 46.2: överföring när personen avviker"
+description: >
+  Framställan godtas 1 mars 2027. Personen avviker, och Sverige underrättar den ansvariga
+  staten 15 maj 2027. Förlängningen räknas från underrättelsen och är högst tre år.
+  Underrättelsen blir en ny startpunkt, så förlängningen blir en ny frist.
+case: A-1
+steps:
+  - time: 2027-03-01 09:00
+    create: F-AMMR-46
+    start_code: S-GODT
+  - expect: {deadline: F-AMMR-46, end: 2027-09-01, status: RUNNING}
+  - time: 2027-05-10
+    attribute: AVVIK
+    deadline: F-AMMR-46
+  - expect: {deadline: F-AMMR-46, kind: SUCCESSOR, status: PENDING}
+  - time: 2027-05-15 10:00
+    event: S-UNDERR
+  - expect: {deadline: F-AMMR-46, end: 2030-05-15, status: RUNNING, duration: 3 years}
+  - expect: {deadline: F-AMMR-46, kind: ORDINARY, status: SUPERSEDED}
+  - time: 2030-05-20
+    report: true
+  - expect_outcome: {category: RESPONSIBILITY, count: 1, date: 2030-05-15}

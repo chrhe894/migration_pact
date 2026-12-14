@@ -1,0 +1,21 @@
+@startsalt ui-fristlista
+title Skiss: fristlistan med sök och filter
+{+
+  {/ <b>Frister | Ärenden | Mallar | Kataloger | Bevakning }
+  ==
+  { "Sök: kortnamn, ärende, mall, beskrivning     " | [Sök] | . | [+ Ny frist] | [Exportera] }
+  {
+    Status | ^Löper, försenad^ | Nivå | ^Alla^ | Egenskap | ^Alla^ | Slut före | "2027-04-01"
+    Processlista | ^Alla^ | Aktivitet | ^Alla^ | Flöde | ^Alla^ | . | [Spara sökning]
+  }
+  ..
+  {#
+    <b>Ärende | <b>Kortnamn | <b>Processlista | <b>Status | <b>Nivå | <b>Egenskap | <b>Slut | <b>Återstår
+    A-1 | Överföring [AVVIK från S-UNDERR] | Ansvar → Ansvar | Löper | <color:green>Normal</color> | Förlängd | 2030-05-15 | 3 år
+    P-1 | Screening vid yttre gräns | Screening → Screening | Löper | <color:orange>Varning</color> | Normal | 2027-03-15 | 2 dagar
+    P-1 | Biometri, yttre gräns | Screening → Eurodac | Försenad | <color:red>Utgången</color> | Normal | 2027-03-09 10:00 | −1 dag
+    T-1 | Manuell kompletteringsfrist (v2) | Registrering → Asylförfarande | Löper | <color:green>Normal</color> | Förlängd | 2027-03-30 | 29 dagar
+  }
+  { Visar 4 av 4 | . | [< Föregående] | [Nästa >] }
+}
+@endsalt

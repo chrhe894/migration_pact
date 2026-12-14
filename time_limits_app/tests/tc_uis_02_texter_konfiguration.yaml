@@ -1,0 +1,24 @@
+id: TC-UIS-02
+name: "Texter för id:n i konfigurationens mallar, och id som saknas i katalogen"
+covers: [GEN-10, UIS-02]
+description: >
+  Varje id i en frist har en text i valt språk: processlistor, roll, startpunkt, stopphändelse
+  och attribut. Ett flöde som inte finns i katalogen godtas, eftersom katalogen över flöden inte
+  är strikt, men det har ingen text. Gränssnittet visar då id:t och markerar det som okänt.
+case: T-UIS-2
+steps:
+  - time: 2027-03-01 09:00
+    create: F-AMMR-46
+    start_code: S-GODT
+    references: {role: OUT, flow_start: FLODE-SOM-INTE-FINNS}
+  - attribute: AVVIK
+    deadline: F-AMMR-46
+  - expect_labels:
+      deadline: F-AMMR-46
+      references: {domain_start: Ansvar, domain_end: Ansvar, role: "UT (Sverige anmodar eller överför)",
+                   flow_start: null}
+      codes: {E-ÖVERFÖRD: Personen har överförts}
+      attributes: {AVVIK: Avvikit}
+  - create: F-AMMR-42
+    references: {domain_start: MÅNEN}
+    expect_error: {type: InvalidRequest, contains: "is not in the catalog domains"}

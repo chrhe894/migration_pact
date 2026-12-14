@@ -1,0 +1,46 @@
+id: EX-12
+covers: [FR-09, FR-10, ÅT-16, BER-06, BER-07, FÖ-02]
+name: "Polisens screening: bakdaterade startpunkter och ansökan hos polisen"
+description: >
+  Polisen omhändertar personen vid den yttre gränsen lördag 6 mars 2027 kl. 09:00, gör
+  screeningen och tar biometriska uppgifter. Personen ansöker om asyl hos polisen måndag
+  8 mars. Migrationsverket får ärendet onsdag 10 mars kl. 13:00. Fristerna har då redan
+  börjat löpa och registreras med bakdaterade startpunkter. Eurodac-fristen (72 timmar)
+  har gått ut när den registreras, men den bakdaterade överföringen visar att den hölls.
+  Polisen ska underrätta Migrationsverket inom tre arbetsdagar, och registreringsfristen
+  på fem dagar räknas från att Migrationsverket fick informationen (APR 27.3).
+case: P-1
+steps:
+  - time: 2027-03-10 13:00
+    create: F-SCR-8-3
+    wait: true
+  - create: F-EUR-22
+    wait: true
+  - create: F-APR-27
+    wait: true
+  - create: F-APR-27-3
+    wait: true
+  - event: S-OMHÄND
+    occurred: 2027-03-06 09:00
+  - expect: {deadline: F-SCR-8-3, end: 2027-03-15, status: RUNNING}     # 13 mars är en lördag
+  - expect: {deadline: F-EUR-22, end: "2027-03-09 10:00", status: OVERDUE}
+  - event: E-EURODAC-ÖVERFÖRT
+    occurred: 2027-03-07 15:00
+  - expect: {deadline: F-EUR-22, status: MET}
+  - expect_outcome: {deadline: F-EUR-22, count: 0}
+  - event: S-GJORD
+    occurred: 2027-03-08 10:00
+  - expect: {deadline: F-APR-27-3, end: 2027-03-11}                   # tre arbetsdagar
+  - expect: {deadline: F-APR-27, end: 2027-03-15}
+  - attribute: ANNMYND
+    deadline: F-APR-27
+    occurred: 2027-03-08 10:00
+  - time: 2027-03-11 09:00
+    event: S-INFOMOTT
+  - expect: {deadline: F-APR-27-3, status: MET}
+  - expect: {deadline: F-APR-27, end: 2027-03-16, status: RUNNING}
+  - expect: {deadline: F-APR-27, kind: ORDINARY, status: SUPERSEDED}
+  - time: 2027-03-12 14:00
+    event: S-REG
+  - expect: {deadline: F-APR-27, status: MET}
+  - report: true

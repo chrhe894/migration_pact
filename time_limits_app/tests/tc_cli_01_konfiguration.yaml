@@ -1,0 +1,33 @@
+id: TC-CLI-01
+name: "Konfiguration, ramverksfilen och kommandoraden"
+covers: [GEN-03, GEN-07, GEN-08, GEN-09, KAT-01, KAT-02, BER-09, BER-10, ÅT-15, DB-04, API-10, API-13]
+mode: direct
+description: >
+  Konfigurationen läses in och har en version. En konfiguration där mallarna använder okända
+  följdkategorier avvisas. Ramverksfilen är aktuell mot fristmodellen. Kommandoraden visar mallar
+  med krav och oklarheter, räknar fram slut med förklaring och listar helgdagar per slag.
+  Tjänstedemon kontrollerar konfigurationsversion, utskick och externa id.
+steps:
+  - run: [python, -m, time_limits, config]
+    expect_output: ["config 2026.12.1+", "44 templates", "languages sv, en"]
+  - run: [python, -m, time_limits, --config, tests/fixtures/broken/settings.yaml, config]
+    expect_exit: 2
+    expect_output: ["invalid configuration", "unknown consequence category RESPONSIBILITY"]
+  - run: [python, tools/import_fristmodell.py, --check]
+    expect_output: "up to date"
+  - run: [python, -m, time_limits, templates, --framework, eu-pact]
+    expect_output: ["F-AMMR-46", "F-AMMR-69-2", "F-AMMR-63-5"]
+  - run: [python, -m, time_limits, template, F-AMMR-46]
+    expect_output: ["requirement: Underrättelse till den ansvariga staten", "unclear: Texten säger inte"]
+  - run: [python, -m, time_limits, calc, "2027-06-01", "10 days", --rule, NATIONAL]
+    expect_output: ["SE_STATUTORY", "not verified", "2027-06-11 23:59:59"]
+  - run: [python, -m, time_limits, calc, "2026-10-02 10:00", "3 days", --rule, EU_1182]
+    expect_output: ["händelsedag 2026-10-02 räknas inte", "minst 2 arbetsdagar", "2026-10-06 23:59:59"]
+  - run: [python, -m, time_limits, holidays, "2027", --kinds, "public,eve"]
+    expect_output: ["2027-06-25", "Midsommarafton", "2027-03-26", "Långfredagen"]
+  - run: [python, -m, time_limits, holidays, "2027"]
+    expect_no_output: "Midsommarafton"
+  - run: [python, -m, time_limits, --lang, en, holidays, "2027"]
+    expect_output: ["Good Friday", "Friday"]
+  - run: [python, -m, time_limits, service-demo]
+    expect_output: ["config 2026.12.1+", "[warning]", "[outcome]", "external id MV-4711 -> A-1", "OK"]

@@ -1,0 +1,23 @@
+id: TC-BER-02
+name: "Beräkning: helgdagar, aftnar per beräkningsregel, regeln NATIONAL och extra helgdag"
+covers: [BER-03, BER-04, BER-09, GEN-03, GEN-04]
+description: >
+  Långfredagen och annandag påsk räknas fram för året. Julafton är en afton (slaget eve). Den
+  räknas inte som helgdag enligt EU-reglerna men är det i svensk lagstadgad tid, som regeln
+  NATIONAL pekar på i Sverige. En extra helgdag i kalendern flyttar slutet.
+case: T-BER-2
+calendar:
+  holidays: {2027-06-07: Extra helgdag (test)}
+steps:
+  - time: 2027-03-24 10:00
+    adhoc: {name: Två dagar före påsk, duration: [2, days], rule: EU_PACT, template_id: T-PASK}
+  - expect: {deadline: T-PASK, end: 2027-03-30, explain: ["2027-03-26 är Långfredagen", "nästa arbetsdag 2027-03-30"]}
+  - adhoc: {name: Tre dagar till julafton enligt EU, duration: [3, days], start: 2027-12-21 10:00, rule: EU_PACT,
+            template_id: T-JUL-EU}
+  - expect: {deadline: T-JUL-EU, end: 2027-12-24}
+  - adhoc: {name: Tre dagar till julafton enligt nationell regel, duration: [3, days], start: 2027-12-21 10:00,
+            rule: NATIONAL, template_id: T-JUL-SE}
+  - expect: {deadline: T-JUL-SE, end: 2027-12-27, explain: "2027-12-24 är Julafton"}
+  - adhoc: {name: En vecka till en extra helgdag, duration: [1, weeks], start: 2027-05-31 10:00, rule: EU_PACT,
+            template_id: T-EXTRA}
+  - expect: {deadline: T-EXTRA, end: 2027-06-08, explain: "Extra helgdag (test)"}

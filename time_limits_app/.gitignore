@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.egg-info/
+examples/*.json
+*.db
+*.db-wal
+*.db-shm

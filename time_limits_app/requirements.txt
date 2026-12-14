@@ -1,0 +1,4 @@
+PyYAML>=6.0
+# Optional: time zone data, so that time limits in hours are counted as elapsed time across
+# daylight saving time changes (needed on Windows, where Python has no time zone database)
+# tzdata

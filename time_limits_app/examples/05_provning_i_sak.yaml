@@ -1,0 +1,33 @@
+id: EX-05
+covers: [ÅT-02, ÅT-03, ÅT-07, FR-05, BER-03]
+name: "APR 35.4–35.7: förlängning, gemensamt tak och uppskjutande"
+description: >
+  Prövning i sak, sex månader från inlämnandet. Komplexitet ger sex månader till (max 12).
+  Högt tryck har samma tak och kan inte läggas ovanpå. Uppskjutet ärende (osäkert
+  ursprungsland) ger förlängning 0, max 21 månader och översyn var fjärde månad.
+case: A-5
+steps:
+  - time: 2027-02-01 10:00
+    event: S-INL
+  - create: F-APR-35-4
+    start_code: S-INL
+  - expect: {deadline: F-APR-35-4, end: 2027-08-02}     # 1 aug 2027 är en söndag
+  - time: 2027-07-15
+    attribute: KOMPLEX
+    deadline: F-APR-35-4
+  - expect: {deadline: F-APR-35-4, end: 2028-02-01, duration: 12 months}
+  - attribute: MASSINFL
+    deadline: F-APR-35-4
+    expect_rejection: true
+  - time: 2027-09-01
+    attribute: OSÄKURSPR
+    deadline: F-APR-35-4
+  - expect: {deadline: F-APR-35-4, end: 2028-11-01, duration: 21 months}
+  - expect: {deadline: "F-APR-35-4:REVIEW", end: 2028-01-03}   # 1 jan 2028 är nyårsdagen, en lördag
+  - time: 2027-12-20
+    event: E-ÖVERSYN
+  - expect: {deadline: "F-APR-35-4:REVIEW", end: 2028-04-20}
+  - time: 2028-03-15
+    event: E-BESLUT-SAK
+  - expect: {deadline: F-APR-35-4, status: MET}
+  - report: true

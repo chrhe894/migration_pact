@@ -1,0 +1,142 @@
+# Additions to the time limit model in the documentation
+# (docs/shared/time-limits/data/fristmodell.yaml).
+#
+# The model in the documentation describes time limits and actions. The service also needs:
+#   category    consequence category when the time limit passes (config/consequence_categories.yaml)
+#   stop        events that meet the time limit
+#   on_expiry   event the engine creates when the time limit passes (for example a deemed decision)
+#   warning     warning threshold for the template
+#   rule        calculation rule, if it differs from rule_by_act
+# The stop events (E-...) are the service's own codes. They are not in the legal acts.
+#
+# tools/import_fristmodell.py combines the model and this file into time_limits.yaml.
+
+framework: eu-pact
+name: {sv: EU:s migrationspakt, en: EU Pact on Migration and Asylum}
+
+calculation_rules:
+  EU_PACT:
+    name: {sv: Pakten, en: The Pact}
+    source: AMMR art. 75, APR art. 73, 2024/1349 art. 11
+    roll: forward
+    min_working_days: 0
+    hours_start: exact
+    holiday_kinds: [public]
+  EU_1182:
+    name: {sv: Förordning 1182/71, en: Regulation 1182/71}
+    source: Förordning (EEG, Euratom) nr 1182/71 art. 3
+    roll: forward
+    min_working_days: 2
+    hours_start: next_full_hour
+    holiday_kinds: [public]
+
+# NATIONAL means the calculation rule of the jurisdiction (national_rule in config/jurisdictions/*.yaml).
+rule_by_act:
+  AMMR: EU_PACT                  # AMMR art. 75
+  APR: EU_PACT                   # APR art. 73
+  2024/1349: EU_PACT             # 2024/1349 art. 11
+  Screening: EU_1182             # no own rule, 1182/71 fills the gap
+  Eurodac: EU_1182               # no own rule, 1182/71 fills the gap
+  Mottagandedirektivet: NATIONAL # transposed into national law
+
+# Process names in the model (Swedish) -> reference values (domain_start, domain_end)
+domains:
+  Screening: SCREENING
+  Registrering: REGISTRATION
+  Eurodac: EURODAC
+  Ansvar: RESPONSIBILITY
+  Solidaritet: SOLIDARITY
+  Asylförfarande: ASYLUM_PROCEDURE
+  Gränsförfarande: BORDER_PROCEDURE
+  Återvändande vid gräns: RETURN_BORDER_PROCEDURE
+
+templates:
+  F-AMMR-23:    {category: NONE_STATED, stop: [E-FÖRETRÄDARE-UTSEDD]}
+  F-AMMR-39:    {category: RESPONSIBILITY, stop: [E-FRAMSTÄLLAN-SKICKAD]}
+  F-AMMR-40:    {category: DEEMED_DECISION, stop: [E-SVAR-SKICKAT], on_expiry: S-GODT}
+  F-AMMR-41A:   {category: OBLIGATION_REMAINS, stop: [E-AVISERING-SKICKAD]}
+  F-AMMR-41B:   {category: DEEMED_DECISION, stop: [E-BEKRÄFTELSE-SKICKAD], on_expiry: S-BEKR}
+  F-AMMR-42:    {category: NONE_STATED, stop: [E-ÖVERFÖRINGSBESLUT]}
+  F-AMMR-46:    {category: RESPONSIBILITY, stop: [E-ÖVERFÖRD]}
+  F-AMMR-37:    {category: RESPONSIBILITY, stop: [E-ÅTERTAGANDE-KLART]}
+  F-AMMR-IR10:  {category: NONE_STATED, stop: [E-INFO-SVAR]}
+  F-AMMR-67-9:  {category: DEEMED_DECISION, stop: [S-OMFBEKR, E-OMF-NEJ], on_expiry: S-OMFBEKR}
+  F-AMMR-67-10: {category: NONE_STATED, stop: [E-ÖVERFÖRINGSBESLUT-OMF]}
+  F-AMMR-67-11: {category: NONE_STATED, stop: [E-ÖVERFÖRD-OMF]}
+  F-AMMR-69-2:  {category: NONE_STATED, stop: [E-KOMPSVAR]}
+  # "Så snart som möjligt": no length. The target of 30 days is the service's own choice (the same as 69.2),
+  # not a legal time limit. 63.8 c (the time limit in 39.1 must not have expired) is checked by the client.
+  F-AMMR-63-5:  {category: NONE_STATED, stop: [E-KOMPIDENT], target: [30, days]}
+  F-SCR-8-3:    {category: TRANSITION, stop: [E-SCREENING-KLAR]}
+  F-SCR-8-4:    {category: TRANSITION, stop: [E-SCREENING-KLAR]}
+  F-EUR-15:     {category: OBLIGATION_REMAINS, stop: [E-EURODAC-ÖVERFÖRT]}
+  F-EUR-22:     {category: OBLIGATION_REMAINS, stop: [E-EURODAC-ÖVERFÖRT]}
+  F-EUR-23:     {category: OBLIGATION_REMAINS, stop: [E-EURODAC-ÖVERFÖRT]}
+  F-EUR-24:     {category: OBLIGATION_REMAINS, stop: [E-EURODAC-ÖVERFÖRT]}
+  F-EUR-20:     {category: OBLIGATION_REMAINS, stop: [E-EURODAC-ÖVERFÖRT]}
+  F-EUR-26:     {category: OBLIGATION_REMAINS, stop: [E-EURODAC-ÖVERFÖRT]}
+  F-EUR-29-9:   {category: CEASES, stop: [E-RADERAD]}
+  F-APR-23:     {category: NONE_STATED, stop: [E-FÖRETRÄDARE-UTSEDD]}
+  F-APR-27:     {category: NONE_STATED, stop: [S-REG]}
+  F-APR-27-3:   {category: NONE_STATED, stop: [S-INFOMOTT]}
+  F-APR-28:     {category: LOSS_OF_RIGHT, stop: [S-INL]}
+  F-APR-29-9:   {category: CEASES, stop: [E-HANDLING-ÅTERLÄMNAD]}
+  F-APR-35-1:   {category: EXPRESSLY_NONE, stop: [E-BESLUT-UPPTAGANDE]}
+  F-APR-35-4:   {category: NONE_STATED, stop: [E-BESLUT-SAK], warning: [1, months]}
+  F-APR-35-3:   {category: NONE_STATED, stop: [E-BESLUT-SAK]}
+  F-APR-51-2:   {category: TRANSITION, stop: [S-EJSTANNA]}
+  F-APR-67-7:   {category: NONE_STATED, stop: [E-ÖVERKLAGAT]}
+  F-RCD-27:     {category: NONE_STATED, stop: [E-FÖRETRÄDARE-UTSEDD]}
+  F-RET-4-2:    {category: TRANSITION, stop: [E-AVLÄGSNAD, E-AVREST]}
+
+# Additions to single actions. Key: template:attribute (several joined with +).
+actions:
+  # Consequence category for actions that have their own consequence in the model
+  "F-AMMR-39:FÖRVAR": {consequence_category: CEASES}
+  "F-AMMR-39:FÖRVAR+FÖRVSEN": {consequence_category: CEASES}
+  "F-AMMR-39:KRIS": {consequence_category: RESPONSIBILITY}
+  "F-AMMR-40:FÖRVAR": {consequence_category: DEEMED_DECISION}
+  "F-AMMR-40:KRIS": {consequence_category: RESPONSIBILITY}
+  "F-AMMR-41A:FÖRVAR": {consequence_category: CEASES}
+  "F-AMMR-41A:FÖRVAR+FÖRVSEN": {consequence_category: CEASES}
+  "F-AMMR-46:FÖRVAR": {consequence_category: CEASES}
+  "F-AMMR-46:FÖRVAR+SUSP": {consequence_category: CEASES}
+  "F-AMMR-46:KRIS": {consequence_category: RESPONSIBILITY}
+  "F-AMMR-46:KRIS+SUSP": {consequence_category: RESPONSIBILITY}
+  "F-AMMR-46:KRISANSV": {consequence_category: RESPONSIBILITY}
+  "F-APR-28:GRÄNS": {consequence_category: EXPRESSLY_NONE}
+  # AMMR 51.5: extended by as long as the reply was delayed. The length is given when applied.
+  "F-AMMR-39:UNDANH": {mode: ADD, input_required: true}
+  # APR 35.7: review of the country of origin at least every fourth month
+  "F-APR-35-4:OSÄKURSPR": {review_every: [4, months], review_event: E-ÖVERSYN}
+  # Procedure change to the ordinary examination (APR 42.2, 21.2, 53.2)
+  "F-APR-35-3:KOMPLEX": {target_template: F-APR-35-4}
+  "F-APR-35-3:SÅRBAR": {target_template: F-APR-35-4}
+  "F-APR-51-2:SÅRBAR": {target_template: F-APR-35-4}
+
+# The service's own event codes (stop events and similar). Merged with the events in the model.
+events:
+  E-FÖRETRÄDARE-UTSEDD: {sv: Företrädare har utsetts, en: A representative has been appointed}
+  E-FRAMSTÄLLAN-SKICKAD: {sv: Framställan om övertagande har skickats, en: The take charge request has been sent}
+  E-SVAR-SKICKAT: {sv: Svar på framställan har skickats, en: The reply to the request has been sent}
+  E-AVISERING-SKICKAD: {sv: Avisering om återtagande har skickats, en: The take back notification has been sent}
+  E-BEKRÄFTELSE-SKICKAD: {sv: Bekräftelse av avisering har skickats, en: The confirmation of the notification has been sent}
+  E-ÖVERFÖRINGSBESLUT: {sv: Beslut om överföring har fattats, en: The transfer decision has been taken}
+  E-ÖVERFÖRD: {sv: Personen har överförts, en: The person has been transferred}
+  E-ÅTERTAGANDE-KLART: {sv: Återtagandeförfarandet är slutfört, en: The take back procedure is completed}
+  E-INFO-SVAR: {sv: Svar på begäran om information har kommit, en: The reply to the information request has arrived}
+  E-OMF-NEJ: {sv: Omfördelningsstaten avböjer (hot mot inre säkerhet, AMMR 67.9), en: The relocating state declines (threat to internal security, AMMR 67.9)}
+  E-ÖVERFÖRINGSBESLUT-OMF: {sv: Beslut om överföring vid omfördelning, en: Transfer decision in relocation}
+  E-ÖVERFÖRD-OMF: {sv: Personen har överförts vid omfördelning, en: The person has been transferred in relocation}
+  E-SCREENING-KLAR: {sv: Screeningen är slutförd, en: The screening is completed}
+  E-EURODAC-ÖVERFÖRT: {sv: Uppgifterna är överförda till Eurodac, en: The data has been transmitted to Eurodac}
+  E-RADERAD: {sv: Uppgifterna är raderade, en: The data has been erased}
+  E-HANDLING-ÅTERLÄMNAD: {sv: Sökandehandlingen gäller inte längre, en: The applicant document is no longer valid}
+  E-BESLUT-UPPTAGANDE: {sv: Beslut om upptagande till prövning, en: Admissibility decision}
+  E-BESLUT-SAK: {sv: Beslut i sak, en: Decision on the merits}
+  E-ÖVERKLAGAT: {sv: Beslutet har överklagats, en: The decision has been appealed}
+  E-AVLÄGSNAD: {sv: Personen har avlägsnats, en: The person has been removed}
+  E-AVREST: {sv: Personen har rest frivilligt, en: The person has left voluntarily}
+  E-KOMPSVAR: {sv: Svar på framställan om ansvarskompensation har skickats, en: The reply to the responsibility offset request has been sent}
+  E-KOMPIDENT: {sv: Ansökningarna är identifierade och ansvaret är angivet i Eurodac (63.6), en: The applications are identified and responsibility is indicated in Eurodac (63.6)}
+  E-ÖVERSYN: {sv: Översyn har gjorts (startar om översynsfristen), en: A review has been made (restarts the review time limit)}

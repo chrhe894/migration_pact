@@ -1,0 +1,78 @@
+@startuml api-sekvens
+title Sekvensdiagram: polisens screening registreras i efterhand, och en varning skickas
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign left
+autonumber
+
+participant "Migrationsverkets\närendesystem" as MV
+participant "Polisens\nsystem" as POL
+participant "REST-API\n(planerat)" as API
+participant "Service\n(service.py)" as SVC
+participant "Motor\n(engine, commands)" as ENG
+database "SQLite\n(store.py)" as DB
+participant "Schemaläggare\n(planerad)" as SCH
+participant "Prenumerant\n(MV:s uppgiftslista)" as SUB
+
+== Skapa frister för ärendet ==
+MV -> API : POST /cases/P-1/commands\n{type: create, template: F-SCR-8-3, wait: true}\nIdempotency-Key: mv-1
+API -> SVC : execute(mv-case-system, P-1, kommando, mv-1)
+SVC -> SVC : behörighet (clients.yaml)
+SVC -> DB : BEGIN IMMEDIATE\nidempotensnyckel använd?
+SVC -> DB : läs kommandologgen för P-1
+SVC -> ENG : spela upp loggen, tillämpa kommandot
+ENG --> SVC : frist PENDING på S-OMHÄND
+SVC -> DB : lägg till kommandot, spara ögonblicksbild\noch next_due, COMMIT
+SVC --> API : {deadline, seq, clock, config_version}
+API --> MV : 201 Created
+
+== Polisen rapporterar omhändertagandet i efterhand ==
+POL -> API : POST /cases/P-1/commands\n{type: event, code: S-OMHÄND,\noccurred: 2027-03-06T09:00+01:00}\nIdempotency-Key: pol-4711
+API -> SVC : execute(police, P-1, …)
+SVC -> SVC : får polisen registrera S-OMHÄND?
+SVC -> DB : BEGIN IMMEDIATE, läs loggen
+SVC -> ENG : spela upp, sedan record_event (bakdaterad)
+ENG -> ENG : starta väntande frister från 6 mars\nadvance(nu): passerade frister och varningar
+ENG --> SVC : ändrade frister, följder, varningar
+SVC -> DB : lägg till kommandot, ögonblicksbild,\nnya poster i outbox, COMMIT
+SVC --> API : {event, seq}
+API --> POL : 201 Created
+
+== Åtgärdsattribut ==
+MV -> API : POST /cases/P-1/commands\n{type: attribute, deadline: F-APR-27, codes: [ANNMYND],\noccurred: 2027-03-08T10:00+01:00}
+API -> SVC : execute(…)
+SVC -> ENG : spela upp, sedan apply_attribute
+alt åtgärden tillåten
+  ENG --> SVC : ny frist väntar på S-INFOMOTT
+  SVC -> DB : spara, COMMIT
+  API --> MV : 200 OK {results}
+else avvisad (otillåten kombination, tak, ingen påverkan)
+  ENG --> SVC : rejected: true, message {code, params}
+  SVC -> DB : spara (avvisningen loggas), COMMIT
+  API --> MV : 409 Conflict {orsak}
+end
+
+== Tiden går: varning ==
+loop varje minut
+  SCH -> SVC : tick(nu)
+  SVC -> DB : ärenden med next_due <= nu
+  SVC -> ENG : för varje ärende: spela upp, advance(nu)
+  ENG --> SVC : varning: 2 arbetsdagar återstår
+  SVC -> DB : lägg till advance-kommandot,\noutbox-post "warning", COMMIT
+end
+SCH -> SVC : dispatch(sender)
+SVC -> DB : outbox som inte är skickad
+SVC -> SUB : POST webhook {kind: warning, key, deadline, end, text}\nsignerad (HTTP-lagret)
+alt mottaget
+  SUB --> SVC : 200 OK
+  SVC -> DB : sent_at
+else fel eller timeout
+  SVC -> DB : attempts + 1, last_error\n(skickas igen nästa gång)
+end
+
+== Hämta läget ==
+MV -> API : GET /cases/P-1?lang=sv
+API -> SVC : get_case(P-1, mv-case-system, sv)
+SVC -> DB : läs loggen
+SVC -> ENG : spela upp, snapshot(sv)
+API --> MV : 200 OK {deadlines: status, level, flags, end, history …}
+@enduml

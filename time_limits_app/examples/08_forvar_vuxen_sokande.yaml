@@ -1,0 +1,29 @@
+id: EX-08
+covers: [HP-02, HP-03, HP-04, FR-03, FR-07, FÖ-02, BER-03]
+name: "Förvar: sökande, domstolsfrist och utebliven ny prövning"
+description: >
+  Förvarsprocessen lyssnar på beslutshändelser. En vuxen sökande tas i förvar på grund
+  FG-03. K1 (12 månader) och K2 (ny prövning inom 2 månader) startar. Överklagandet ger
+  domstolsfristerna 15 och 21 dagar. Domstolen avgör efter 18 dagar. Ingen ny prövning görs,
+  så förvarsbeslutet upphör (10:19) och processen frisläpper personen.
+case: F-1
+steps:
+  - time: 2027-03-01 08:00
+    event: BH-VERKST
+    data: {ground: FG-03, applicant: true, child: false, security: false}
+  - expect: {deadline: FV-K1-FG-03, end: 2028-03-01, status: RUNNING}
+  - expect: {deadline: FV-K2, end: 2027-05-03, status: RUNNING}   # 1 maj lördag och helgdag, 2 maj söndag
+  - time: 2027-03-10 09:00
+    event: BH-ÖVERKL
+    data: {applicant: true}
+  - expect: {deadline: FV-K3-15, end: 2027-03-25}
+  - expect: {deadline: FV-K3-21, end: 2027-03-31}
+  - time: 2027-03-28 11:00
+    event: BH-DOM
+  - expect: {deadline: FV-K3-15, status: MET_LATE}
+  - expect: {deadline: FV-K3-21, status: MET}
+  - time: 2027-05-04
+    report: true
+  - expect: {deadline: FV-K2, status: EXPIRED}
+  - expect: {deadline: FV-K1-FG-03, status: STOPPED}
+  - expect_outcome: {deadline: FV-K2, category: CEASES, count: 1, date: 2027-05-03}

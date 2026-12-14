@@ -1,0 +1,35 @@
+id: EX-10
+covers: [FR-01, FR-04, FR-06, BER-08]
+name: "Frister on demand: obestämd frist med mål, och bakåträknad varseltid"
+description: >
+  En frist utan siffra ("så snart som möjligt", APR 66.3) får ett internt mål på fem
+  arbetsdagar. Målet är ingen rättslig frist. Underrättelsen om överföringsbeslut vid
+  omfördelning ska ske senast två dagar före överföringen (AMMR 67.10). Den räknas bakåt
+  från den planerade överföringen och flyttas inte till en arbetsdag (1182/71 art. 3.4).
+case: X-1
+steps:
+  - time: 2027-06-01 10:00
+    adhoc:
+      name: Skriftligt beslut om återkallelse (så snart som möjligt)
+      duration: null
+      target: [5, working_days]
+      source: APR 66.3
+      stop: [E-BESLUT-ÅTERKALLELSE]
+      template_id: ADHOC-SNARAST
+  - expect: {deadline: ADHOC-SNARAST, end: null, status: RUNNING}
+  - adhoc:
+      name: Underrättelse senast två dagar före överföringen
+      duration: [2, days]
+      backward: true
+      start: 2027-06-14 09:00          # planerad överföring, en måndag
+      source: AMMR 67.10
+      template_id: ADHOC-VARSEL
+      stop: [E-UNDERRÄTTAD]
+  - expect: {deadline: ADHOC-VARSEL, end: 2027-06-12, status: RUNNING}   # lördag, flyttas inte
+  - time: 2027-06-04 15:00
+    event: E-BESLUT-ÅTERKALLELSE
+  - expect: {deadline: ADHOC-SNARAST, status: MET}
+  - time: 2027-06-10 11:00
+    event: E-UNDERRÄTTAD
+  - expect: {deadline: ADHOC-VARSEL, status: MET}
+  - report: true

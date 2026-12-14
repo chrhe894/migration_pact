@@ -1,0 +1,46 @@
+# Consequence categories: what happens when a time limit passes.
+#   keeps_open   true: the time limit becomes OVERDUE and stays monitored (the obligation remains)
+#                false: the time limit becomes EXPIRED
+#   hard_limit   true: the activity must not continue after the limit (marked in the outcome)
+
+categories:
+  RESPONSIBILITY:
+    keeps_open: false
+    hard_limit: false
+    label: {sv: Ansvar övergår, en: Responsibility shifts}
+  DEEMED_DECISION:
+    keeps_open: false
+    hard_limit: false
+    label: {sv: Tyst godkännande, en: Deemed decision}
+  CEASES:
+    keeps_open: false
+    hard_limit: false
+    label: {sv: Upphör eller frigivning, en: Ceases or release}
+  PROHIBITION:
+    keeps_open: false
+    hard_limit: true
+    label: {sv: Förbud utan angivet steg, en: Prohibition without stated step}
+  TRANSITION:
+    keeps_open: false
+    hard_limit: false
+    label: {sv: Övergång till annat steg, en: Transition to another step}
+  LOSS_OF_RIGHT:
+    keeps_open: false
+    hard_limit: false
+    label: {sv: Rättsförlust, en: Loss of right}
+  RIGHT_ARISES:
+    keeps_open: false
+    hard_limit: false
+    label: {sv: Rätt inträder, en: Right arises}
+  OBLIGATION_REMAINS:
+    keeps_open: true
+    hard_limit: false
+    label: {sv: Skyldigheten kvarstår, en: Obligation remains}
+  EXPRESSLY_NONE:
+    keeps_open: true
+    hard_limit: false
+    label: {sv: Uttryckligen ingen följd, en: Expressly no consequence}
+  NONE_STATED:
+    keeps_open: true
+    hard_limit: false
+    label: {sv: Ingen följd angiven, en: No consequence stated}

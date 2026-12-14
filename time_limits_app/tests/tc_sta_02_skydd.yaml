@@ -1,0 +1,51 @@
+id: TC-STA-02
+name: "Statistik: pseudonymer och dolda små antal"
+covers: [STA-09, STA-10]
+mode: service
+statistics: {min_count: 2}
+description: >
+  Ärende-id visas aldrig i statistiken, bara en pseudonym. Med min_count 2 döljs grupper med
+  ett enda fall i sammanställningarna, men inte i direktdata och historik, som är radvisa och
+  pseudonyma.
+case: T-STA-2
+steps:
+  - time: 2027-03-01 10:00
+    create: F-SCR-8-4
+    start_code: S-OMHÄNDT
+  - create: F-SCR-8-3
+    start_code: S-OMHÄND
+  - create: F-AMMR-46
+    start_code: S-GODT
+  - expect_stats:
+      query: current
+      args: {group_by: [domain], at: "2027-03-01 12:00"}
+      note: "domain finns inte som dimension: alla tre hamnar i samma grupp"
+      rows: 1
+      values: {count: 3}
+  - expect_stats:
+      query: current
+      args: {group_by: [ref.domain_start], at: "2027-03-01 12:00"}
+      row: {ref.domain_start: SCREENING}
+      values: {count: 2}
+  - expect_stats:
+      query: current
+      args: {group_by: [ref.domain_start], at: "2027-03-01 12:00"}
+      row: {ref.domain_start: RESPONSIBILITY}
+      values: {suppressed: true, count: null}
+  - expect_stats:
+      query: deadlines
+      args: {at: "2027-03-01 12:00"}
+      rows: 3
+  - expect_stats:
+      query: events
+      args: {events: [created]}
+      rows: 3
+  - expect_stats:
+      query: events
+      args: {}
+      absent: T-STA-2
+      note: "Ärende-id:t finns ingenstans i historiken"
+  - expect_stats:
+      query: deadlines
+      args: {at: "2027-03-01 12:00"}
+      absent: T-STA-2

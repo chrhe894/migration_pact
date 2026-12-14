@@ -1,0 +1,22 @@
+id: TC-BEV-01
+name: "Bevakning: egen varningsgräns och händelse vid varning"
+covers: [BEV-01, BEV-02, BEV-07]
+description: >
+  En frist på 10 dagar har en egen varningsgräns på 3 dagar och en händelse som skapas när
+  varningen ges, så att en process kan reagera. Varningen ges vid början av den dag då tre hela
+  dagar återstår.
+case: T-BEV-1
+steps:
+  - time: 2027-03-01 10:00
+    adhoc: {name: Frist med händelse vid varning, duration: [10, days], warning: [3, days], on_warning: W-PAMINNELSE,
+            stop: [E-KLART], template_id: T-VARNING}
+  - expect: {deadline: T-VARNING, end: 2027-03-11, level: NORMAL}
+  - time: 2027-03-08 23:00
+    expect: {deadline: T-VARNING, level: NORMAL}
+  - expect_warning: {deadline: T-VARNING, count: 0}
+  - time: 2027-03-09 08:00
+    expect: {deadline: T-VARNING, level: WARNING}
+  - expect_warning: {deadline: T-VARNING, count: 1, date: 2027-03-09}
+  - expect_log: ["3 dagar eller mindre återstår", "händelse W-PAMINNELSE"]
+  - event: E-KLART
+  - expect: {deadline: T-VARNING, status: MET}

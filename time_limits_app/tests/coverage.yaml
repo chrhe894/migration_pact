@@ -1,0 +1,75 @@
+# Coverage of requirements that the test case files do not list under covers.
+# Read by tools/gen_testfall.py, which writes docs/testfall.md.
+#
+#   every_run      checked in every run of every test case
+#   service_runs   checked at the end of every run in service mode
+#   manual         no automated test case. procedure: how to check by hand. status: why it is manual
+#                  (review = checked by reading, not_built = the function does not exist yet,
+#                  outside = outside the app)
+
+every_run:
+  BER-01: Every expected end assumes that the event day is not counted.
+  HP-01: Every event is recorded with code, time, case, data, actor and source.
+  FÖ-01: Every time limit that passes creates an outcome with time, category and text.
+  SP-01: Every change is logged with time, actor and source. The runner prints the log.
+
+service_runs:
+  DB-01: The case rebuilt from the command log must equal the same commands applied in memory.
+  SP-03: As DB-01. The state is recreated by replay, not by reading JSON.
+  API-08: As DB-01. Every command is stored in the log with client and times.
+  DB-05: The number of outbox messages must equal the warnings, outcomes and retractions.
+  DB-06: Every service run uses SqliteStore in memory.
+  STA-11: The statistics events rebuilt from the command log must equal the events written command by command.
+
+manual:
+  GEN-01:
+    status: review
+    procedure: >
+      Read time_limits/*.py. No country, legal act, code (for example S-GODT, AVVIK) or calculation
+      rule may appear in the logic. Command:
+      grep -n -E "AMMR|APR|EU_PACT|SE_|\"(S|E|H|BH|F)-[A-ZÅÄÖ]" time_limits/*.py. Hits are allowed only
+      in docstrings, comments and the walk-through in cli.py (_service_demo), which runs against the
+      shipped configuration.
+  GEN-02:
+    status: review
+    procedure: >
+      Read config/*.yaml and config/*/*.yaml (except labels). All keys are English. Unknown keys in
+      templates, actions, processes and adhoc commands give errors at load (TC-CLI-01 shows the
+      validation).
+  SP-02:
+    status: review
+    procedure: >
+      Add save: state.json to an example and run it. The file is JSON with deadlines, counters,
+      events, warnings, outcomes and log, and the texts are in the language of the scenario.
+  KAT-03:
+    status: outside
+    procedure: >
+      In the repository root: python -m mkdocs build, then find site -path '*time_limits_app*' | wc -l
+      gives 0.
+  API-01: {status: not_built, procedure: "Planned: call every resource in the OpenAPI description."}
+  API-02: {status: not_built, procedure: "Planned: a call without valid client credentials gives 401."}
+  API-04:
+    status: not_built
+    procedure: >
+      Planned: a time with a time zone (2027-03-06T09:00+01:00) and the same time in UTC give the
+      same end. Now the service layer takes local time.
+  API-06:
+    status: review
+    procedure: >
+      Two processes send commands to the same case at the same time against one SQLite file. Both
+      succeed, the commands get consecutive seq numbers and the case equals a replay of the log.
+      Not automated: needs parallel processes.
+  API-09: {status: not_built, procedure: "Planned: a backdated event before an expiry with on_expiry changes the chain (ÖF-13)."}
+  API-10:
+    status: not_built
+    procedure: >
+      Signed webhooks are not built. Delivery at least once and retries are shown by service-demo
+      (TC-CLI-01). Planned: a sender that fails once gives attempts 1 and last_error, and the
+      message is sent on the next dispatch.
+  API-11: {status: not_built, procedure: "Planned: change a template, replay a case created before the change (ÖF-16)."}
+  API-12: {status: not_built, procedure: "Planned: an attribute that is rejected gives HTTP 409 with message code and parameters."}
+  API-14: {status: outside, procedure: "Decision on retention is pending. Check that event data holds only what the processes need."}
+  BEV-08: {status: not_built, procedure: "Planned: a warning reaches a user's task list through a subscription."}
+  DB-07: {status: not_built, procedure: "Planned: run every test case in service mode against PostgreSQL."}
+  STA-12: {status: not_built, procedure: "Planned: export the events to a data warehouse, and run the statistics test cases against PostgreSQL."}
+  DB-08: {status: not_built, procedure: "Planned: replay from a snapshot gives the same state as replay from the start."}

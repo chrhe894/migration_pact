@@ -1,0 +1,23 @@
+id: TC-DB-02
+name: "Tjänsten: bakdaterad frist, följd och återkallad följd i outboxen"
+covers: [FR-09, FR-10, DB-05]
+mode: service
+description: >
+  Eurodac-fristen registreras i efterhand med en startpunkt fyra dagar bakåt. Den har redan
+  passerats, så varningen och följden skapas direkt med rätt tid. En bakdaterad överföring visar
+  att fristen hölls. Följden återkallas, och prenumeranterna får ett meddelande om det.
+case: T-DB-2
+steps:
+  - time: 2027-03-10 13:00
+    create: F-EUR-22
+    start_code: S-OMHÄND
+    occurred: 2027-03-06 09:00
+    expect_log: "fristen hade redan passerats"
+  - expect: {deadline: F-EUR-22, status: OVERDUE, end: "2027-03-09 10:00"}
+  - expect_outbox: {count: 2, kinds: [warning, outcome]}
+  - event: E-EURODAC-ÖVERFÖRT
+    occurred: 2027-03-07 15:00
+    expect_log: "följden återkallad"
+  - expect: {deadline: F-EUR-22, status: MET}
+  - expect_outcome: {deadline: F-EUR-22, count: 0}
+  - expect_outbox: {count: 3, kinds: [warning, outcome, retraction]}

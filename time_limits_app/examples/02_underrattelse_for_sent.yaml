@@ -1,0 +1,20 @@
+id: EX-02
+covers: [ÅT-04, FÖ-01]
+name: "AMMR 46.2: underrättelsen kommer för sent"
+description: >
+  Underrättelsen om avvikandet ska skickas inom sexmånadersperioden (2025/2055 art. 28.3).
+  Här kommer den aldrig. Sexmånadersfristen går ut, ansvaret övergår, och den väntande
+  treårsfristen avbryts.
+case: A-2
+steps:
+  - time: 2027-03-01 09:00
+    create: F-AMMR-46
+    start_code: S-GODT
+  - time: 2027-06-01
+    attribute: AVVIK
+    deadline: F-AMMR-46
+  - time: 2027-09-02
+    report: true
+  - expect: {deadline: F-AMMR-46, kind: ORDINARY, status: EXPIRED, end: 2027-09-01}
+  - expect: {deadline: F-AMMR-46, kind: SUCCESSOR, status: CANCELLED}
+  - expect_outcome: {category: RESPONSIBILITY, count: 1, date: 2027-09-01}

@@ -1,0 +1,30 @@
+id: TC-DB-01
+name: "Tjänsten: nästa tidpunkt, schemaläggning (tick) och outbox"
+covers: [API-05, DB-02, DB-05]
+mode: service
+description: >
+  Ärendet sparar när nästa sak händer. Schemaläggaren anropar tick, som bara flyttar klockan för
+  ärenden där något är på tur. Varningen och följden hamnar i outboxen, en gång var.
+case: T-DB-1
+steps:
+  - time: 2026-10-02 10:00
+    create: F-SCR-8-4
+    start_code: S-OMHÄNDT
+  - expect_case: {next_due: "2026-10-05 00:00", commands: 2}
+  - time: 2026-10-04 08:00
+    tick: true
+  - expect_case: {commands: 2, clock: "2026-10-02 10:00"}
+  - expect_outbox: {count: 0}
+  - time: 2026-10-05 08:00
+    tick: true
+  - expect_case: {commands: 3, clock: "2026-10-05 08:00", next_due: "2026-10-06 23:59"}
+  - expect_outbox: {count: 1, kinds: [warning]}
+  - time: 2026-10-07 08:00
+    tick: true
+  - expect_case: {commands: 4, next_due: null}
+  - expect_outbox: {count: 2, kinds: [warning, outcome]}
+  - expect: {deadline: F-SCR-8-4, status: EXPIRED}
+  - time: 2026-10-08 08:00
+    tick: true
+  - expect_case: {commands: 4}
+  - expect_outbox: {count: 2}

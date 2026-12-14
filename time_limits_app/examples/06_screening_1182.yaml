@@ -1,0 +1,28 @@
+id: EX-06
+covers: [BER-05, BER-03]
+name: "Screening: 1182/71 art. 3.5 och förkortning efter 72 timmar"
+description: >
+  Screening inom territoriet, tre dagar från en fredag. Enligt 1182/71 art. 3.5 ska fristen
+  omfatta minst två arbetsdagar, så den slutar tisdag i stället för måndag (exemplet på
+  sidan Tidsfrister). Screening vid yttre gräns förkortas till fyra dagar när personen varit
+  vid gränsen i mer än 72 timmar.
+case: S-1
+steps:
+  - time: 2026-10-02 10:00
+    create: F-SCR-8-4
+    start_code: S-OMHÄNDT
+  - expect: {deadline: F-SCR-8-4, end: 2026-10-06}
+  - time: 2026-10-07
+    report: true
+  - expect_outcome: {deadline: F-SCR-8-4, category: TRANSITION, count: 1, date: 2026-10-06}
+  - time: 2026-12-23 08:00
+    create: F-SCR-8-3
+    start_code: S-OMHÄND
+  - expect: {deadline: F-SCR-8-3, end: 2026-12-30}
+  - time: 2026-12-26 09:00
+    attribute: GRÄNS72
+    deadline: F-SCR-8-3
+  - expect: {deadline: F-SCR-8-3, end: 2026-12-28}     # 25–27 dec är helgdagar eller söndag
+  - time: 2026-12-28 16:00
+    event: E-SCREENING-KLAR
+  - expect: {deadline: F-SCR-8-3, status: MET}

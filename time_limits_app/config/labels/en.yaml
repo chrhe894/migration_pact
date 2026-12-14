@@ -1,0 +1,152 @@
+language: en
+
+units:
+  hours: [hour, hours]
+  days: [day, days]
+  working_days: [working day, working days]
+  weeks: [week, weeks]
+  months: [month, months]
+  years: [year, years]
+
+weekdays: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]
+
+status:
+  PENDING: PENDING
+  RUNNING: RUNNING
+  FROZEN: FROZEN
+  SHADOWED: SHADOWED
+  SUPERSEDED: SUPERSEDED
+  MET: MET
+  MET_LATE: MET_LATE
+  EXPIRED: EXPIRED
+  OVERDUE: OVERDUE
+  CONSEQUENCE_PENDING: CONSEQUENCE_PENDING
+  PROCEDURE_CHANGED: PROCEDURE_CHANGED
+  CANCELLED: CANCELLED
+  STOPPED: STOPPED
+
+level: {NORMAL: NORMAL, WARNING: WARNING, EXPIRED: EXPIRED}
+flag: {EXTENDED: EXTENDED, SHORTENED: SHORTENED, FROZEN: FROZEN, POSTPONED: POSTPONED, OPEN_ENDED: OPEN_ENDED, NORMAL: NORMAL}
+kind: {ORDINARY: ORDINARY, SUCCESSOR: SUCCESSOR, BRANCH: BRANCH, REVIEW: REVIEW}
+action_type:
+  EXTEND: extension
+  SHORTEN: shortening
+  FREEZE: freeze
+  POSTPONE: postponement
+  PROCEDURE_CHANGE: change of procedure
+  CONSEQUENCE_SUSPENDED: consequence suspended
+  NO_EFFECT: no effect
+mode: {REPLACE: replace, ADD: add, RESTART: same length again, UNTIL_EVENT: until event, BY_AGREEMENT: by agreement, NONE: none}
+trigger: {DIRECT: applies directly, AUTHORITY: authority decides, COURT: court, COUNCIL: Council decision, OTHER_STATE: other state, AGREEMENT: agreement}
+
+messages:
+  deadline.created: "created: {name}"
+  deadline.started: "started by {code}: {name}"
+  deadline.already_passed: "the time limit had already passed when its start was registered: {name} (end {end})"
+  deadline.met: "met by {code}: {name}"
+  deadline.restarted: "restarted by {code}: {name}"
+  deadline.passed: "time limit passed: {name} → {category}. {text}"
+  deadline.consequence_now: "consequence applies at {code}: {name} → {category}. {text}"
+  deadline.consequence_pending: "passed: {name}. The consequence is suspended until {code}"
+  deadline.reverted: "reverted: {name} applies again"
+  deadline.cancelled: "cancelled: {name} (the start came too late)"
+  deadline.retracted: "consequence retracted: {name} was met {at}, before the end"
+  deadline.retract_warning: "WARNING: the consequence already created the event {code}. Check its effects manually"
+  deadline.stopped: "{status}: {name} ({reason})"
+  deadline.warning: "warning: {name}. {threshold} or less remains. The time limit ends {end}"
+  event.recorded: "event {code}{data}"
+  event.recorded_backdated: "event {code}{data} (backdated, registered {registered})"
+  attribute.backdated: "backdated attribute {codes} from {at}"
+  attribute.deferred: "{codes}: the time limit has not started. The attribute is applied when it starts"
+  attribute.no_action: "rejected: {codes} has no action for {name}"
+  attribute.rejected: "rejected: {reason}"
+  attribute.no_effect: "{codes}: {text}"
+  action.no_effect: "no effect on the time limit"
+  text.joined: "{parts}"
+  attribute.applied: "{codes} on {name}: {text}"
+  action.consequence_suspended: "the consequence does not apply until {code}"
+  action.postponed: "the procedure or enforcement is postponed, the time limit runs"
+  action.postponed_cap: "Outer limit {duration}"
+  action.review: "Review every {duration}"
+  action.procedure_change: "change of procedure to {name}"
+  action.until_event: "the time limit applies until the event {code}"
+  action.new_deadline: "new time limit {name}"
+  action.new_deadline_waiting: "new time limit {name}, waiting for {code}"
+  action.changed: "{type}: new length {duration}"
+  action.requirement: "Requirement: {requirement}"
+  reject.cap_incomparable: "requested length {requested} cannot be compared with the cap {cap}"
+  reject.cap_exceeded: "requested length {requested} exceeds the cap {cap}"
+  reject.fixed: "the length is fixed ({fixed}), requested {requested}"
+  reject.input_required: "the length must be given (requested length)"
+  reject.used: "the extension under {source} is already used ({used} of {cap})"
+  reject.remaining: "requested length {requested} exceeds what remains ({remaining} of {cap})"
+  reject.excluded: "{codes} cannot be combined with {other}"
+  reject.not_allowed: "client {client} may not use {what} {code}"
+  counter.cap_reached: "cap reached: {name} ({cap})"
+  counter.opened: "{process}: counter {id} opened"
+  counter.closed: "{process}: counter {id} closed"
+  counter.reset: "{process}: counter {id} new period"
+  counter.cap_extended: "{process}: counter {id} cap {cap}"
+  counter.default_consequence: "The cap on accumulated time is reached"
+  process.no_template: "{process}: no template {template}"
+  process.already_running: "{process}: {template} is already running and is not restarted"
+  history.start: "start {code}"
+  history.start_backdated: "start {code} (backdated, registered {registered})"
+  history.superseded_by: "superseded by {id}"
+  history.shadowed_by: "shadowed by shortened time limit {id}"
+  history.created_by: "created by {codes} ({source})"
+  history.frozen: "frozen: a new time limit runs from {code}"
+  history.action: "{type} ({codes}, {source})"
+  history.cap: "{type} ({codes}, {source}): outer limit {duration}"
+  history.until: "{type} ({codes}, {source}): applies until {code}"
+  history.met: "met by {code}"
+  history.met_backdated: "met by {code} (backdated). The consequence is retracted"
+  history.restart: "restarted by {code}"
+  history.postpone_end: "postponement ends ({code})"
+  history.ends_at_event: "the time limit ends at {code}"
+  history.reverted: "reverted: applies again after {id}"
+  history.cancelled: "the start did not occur before the preceding time limit expired"
+  history.procedure_change: "change of procedure ({codes}, {source})"
+  history.procedure_new: "created at change of procedure from {id}. Start {code}. The text does not say from which day the new time limit runs"
+  history.stopped: "{reason}"
+  note.hard_limit: "hard limit: the activity must not continue"
+  note.postponed: "postponement was in force ({code})"
+  note.accumulated: "accumulated time"
+  outcome.pending: "the time limit has passed, but the consequence is suspended until {code}"
+  name.review: "Review: {name}"
+  name.review_consequence: "The review was not made in time"
+  name.procedure_after: "{name} after change ({codes})"
+  name.derived: "{name} [{suffix}]"
+  name.derived_from: "{codes} from {code}"
+  calc.start_day: "event day {date} is not counted"
+  calc.add: "{sign}{duration} → {date} ({weekday})"
+  calc.roll: "{date} is {reason} → next working day {next}"
+  calc.min_working: "too few working days up to {date} → {next} (at least {n} working days)"
+  calc.backward: "a time limit counted backwards is not moved"
+  calc.hours_next: "start at the next full hour {at}"
+  calc.hours: "{sign}{n} hours ({how}) → {at}"
+  calc.hours_no_roll: "time limits in hours are not moved to a working day"
+  calc.working: "{n} working days → {date}"
+  calc.elapsed: "elapsed time in {tz}"
+  calc.wallclock: "wall clock, no time zone data"
+  calc.extra_note: "the move to a working day above does not apply, because an addition follows"
+  calc.extra: "addition {duration} from {date}: {steps}"
+  report.deadline: Time limit
+  report.status: Status
+  report.level: Level
+  report.flags: Flags
+  report.start: Start
+  report.end: End
+  report.warn_from: Warning from
+  report.attributes: Attributes
+  report.waiting: "waiting"
+  report.end_of_day: "end of day"
+  report.counter: "Counter {name}: used {days} d {hours} h of {cap}"
+  report.counter_cap: ", cap reached {at}"
+  report.counter_idle: ", no period running"
+  report.warnings: "Warnings:"
+  report.outcomes: "Outcomes:"
+  report.retracted: "RETRACTED"
+  check.ok: "OK  "
+  check.fail: "FAIL"
+  check.summary: "--- {ok} of {n} checks pass ---"

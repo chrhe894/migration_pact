@@ -1,0 +1,30 @@
+id: EX-11
+covers: [ÅT-08, ÅT-11, BER-03]
+name: "APR 51.2: förlängningar som inte får kombineras, och förfarandebyte vid sårbarhet"
+description: >
+  Gränsförfarandet förlängs till 16 veckor efter omfördelning. Krisförlängningen till 18
+  veckor får inte läggas ovanpå (Kris 11.1). Sökanden har särskilda behov som inte kan
+  tillgodoses. Gränsförfarandet upphör, och ordinarie prövning i sak tar vid (APR 53.2).
+case: B-1
+steps:
+  - time: 2027-03-01 09:00
+    event: S-REG
+  - create: F-APR-51-2
+    start_code: S-REG
+  - expect: {deadline: F-APR-51-2, end: 2027-05-24}
+  - time: 2027-03-03 10:00
+    event: S-INL
+  - time: 2027-03-10
+    attribute: OMFÖRD
+    deadline: F-APR-51-2
+  - expect: {deadline: F-APR-51-2, end: 2027-06-21, duration: 16 weeks}
+  - attribute: KRIS
+    deadline: F-APR-51-2
+    expect_rejection: true
+  - expect: {deadline: F-APR-51-2, end: 2027-06-21}
+  - time: 2027-04-01
+    attribute: SÅRBAR
+    deadline: F-APR-51-2
+  - expect: {deadline: F-APR-51-2, status: PROCEDURE_CHANGED}
+  - expect: {deadline: F-APR-35-4, end: 2027-09-03, status: RUNNING}
+  - report: true

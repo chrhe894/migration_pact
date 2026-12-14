@@ -1,0 +1,57 @@
+@startuml moduler
+title Moduler och dataflöde
+skinparam defaultFontName Arial
+skinparam componentStyle rectangle
+left to right direction
+
+package "Konfiguration (config/)" {
+  file "settings.yaml" as SET
+  file "jurisdictions/*.yaml\nkalender, tidszon,\nnationell regel" as JUR
+  file "frameworks/*/time_limits.yaml\nregler, koder, mallar" as FW
+  file "processes/*.yaml\nmallar, räknare, handlers" as PY
+  file "reference_types.yaml\nconsequence_categories.yaml\nclients.yaml\nlabels/*.yaml" as OTH
+}
+file "fristmodell.yaml\n(docs/shared/time-limits/data)" as FM
+file "overrides.yaml" as OV
+[tools/import_fristmodell.py] as IMP
+
+package "time_limits" {
+  [config.py\nload_config, Config] as CFG
+  [templates.py] as TPL
+  [process.py\nProcess] as PROC
+  [engine.py\nEngine] as ENG
+  [rules.py\nCalcRule, compute_end] as RUL
+  [calendar.py\nCalendar] as CAL
+  [i18n.py\nLabels, Msg] as I18N
+  [accumulator.py\nCounter] as ACC
+  [model.py\nTemplate, Deadline, Event,\nOutcome, Notice, AuditEntry] as MOD
+  [commands.py\ncreate, adhoc, attribute,\nevent, advance] as CMD
+  [service.py\nService] as SVC
+  [store.py\nSqliteStore] as STO
+}
+database "SQLite" as DB
+actor "Klientsystem" as CL
+
+FM --> IMP
+OV --> IMP
+IMP --> FW : genererar
+SET --> CFG
+JUR --> CFG
+FW --> CFG
+PY --> CFG
+OTH --> CFG
+CFG --> TPL
+CFG --> PROC
+CFG --> ENG : mallar, kalendrar, regler,\nkategorier, texter, varningsgränser
+CL --> SVC : kommandon
+SVC --> CMD
+CMD --> ENG
+SVC --> STO
+STO --> DB
+ENG --> PROC : händelser\n(processen lyssnar)
+ENG --> RUL : beräkna slut
+RUL --> CAL
+ENG --> ACC : sammanräkning
+ENG --> I18N : meddelanden\n(kod + parametrar)
+ENG --> MOD : frister i kedjor,\nföljder, varningar, logg
+@enduml

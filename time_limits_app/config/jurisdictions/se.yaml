@@ -1,0 +1,44 @@
+# Jurisdiction: Sweden.
+# Public holidays follow the Public Holidays Act (lag 1989:253), which is not in the repository.
+# Eves (midsummer eve, Christmas eve, New Year's eve) are treated as holidays only by rules that
+# include the holiday kind "eve", for example Swedish statutory time (lag 1930:173).
+
+id: SE
+name: {sv: Sverige, en: Sweden}
+timezone: Europe/Stockholm
+weekend: [saturday, sunday]
+
+holidays:
+  - {id: new_years_day,   kind: public, rule: fixed, month: 1, day: 1,  label: {sv: Nyårsdagen, en: New Year's Day}}
+  - {id: epiphany,        kind: public, rule: fixed, month: 1, day: 6,  label: {sv: Trettondedag jul, en: Epiphany}}
+  - {id: good_friday,     kind: public, rule: easter, offset: -2,      label: {sv: Långfredagen, en: Good Friday}}
+  - {id: easter_sunday,   kind: public, rule: easter, offset: 0,       label: {sv: Påskdagen, en: Easter Sunday}}
+  - {id: easter_monday,   kind: public, rule: easter, offset: 1,       label: {sv: Annandag påsk, en: Easter Monday}}
+  - {id: may_day,         kind: public, rule: fixed, month: 5, day: 1,  label: {sv: Första maj, en: May Day}}
+  - {id: ascension_day,   kind: public, rule: easter, offset: 39,      label: {sv: Kristi himmelsfärdsdag, en: Ascension Day}}
+  - {id: whit_sunday,     kind: public, rule: easter, offset: 49,      label: {sv: Pingstdagen, en: Whit Sunday}}
+  - {id: national_day,    kind: public, rule: fixed, month: 6, day: 6,  label: {sv: Nationaldagen, en: National Day}}
+  - {id: midsummer_day,   kind: public, rule: weekday_in_range, from: [6, 20], to: [6, 26], weekday: saturday,
+     label: {sv: Midsommardagen, en: Midsummer Day}}
+  - {id: all_saints_day,  kind: public, rule: weekday_in_range, from: [10, 31], to: [11, 6], weekday: saturday,
+     label: {sv: Alla helgons dag, en: All Saints' Day}}
+  - {id: christmas_day,   kind: public, rule: fixed, month: 12, day: 25, label: {sv: Juldagen, en: Christmas Day}}
+  - {id: boxing_day,      kind: public, rule: fixed, month: 12, day: 26, label: {sv: Annandag jul, en: Boxing Day}}
+  - {id: midsummer_eve,   kind: eve, rule: weekday_in_range, from: [6, 19], to: [6, 25], weekday: friday,
+     label: {sv: Midsommarafton, en: Midsummer Eve}}
+  - {id: christmas_eve,   kind: eve, rule: fixed, month: 12, day: 24,    label: {sv: Julafton, en: Christmas Eve}}
+  - {id: new_years_eve,   kind: eve, rule: fixed, month: 12, day: 31,    label: {sv: Nyårsafton, en: New Year's Eve}}
+
+# Calculation rule for time limits that follow national law (rule NATIONAL in a framework)
+national_rule: SE_STATUTORY
+calculation_rules:
+  SE_STATUTORY:
+    name: {sv: Svensk lagstadgad tid, en: Swedish statutory time}
+    source: Lag (1930:173) om beräkning av lagstadgad tid
+    roll: forward
+    min_working_days: 0
+    hours_start: exact
+    holiday_kinds: [public, eve]
+    verified: false
+    note: {sv: "Lagen finns inte i repot. Regeln är inte kontrollerad mot källtext.",
+           en: "The act is not in the repository. The rule has not been checked against source text."}

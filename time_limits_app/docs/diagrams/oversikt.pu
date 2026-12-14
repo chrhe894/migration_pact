@@ -1,0 +1,28 @@
+@startuml oversikt
+title Tidsfristtjänsten i korthet
+skinparam defaultFontName Arial
+skinparam componentStyle rectangle
+skinparam shadowing false
+left to right direction
+
+actor "Klientsystem\n(ärendesystem, polis,\ndomstol, portal)" as CL
+
+rectangle "Tidsfristtjänsten" {
+  [HTTP-API\n(planerat)] as API
+  [Tjänstelager\nbehörighet, idempotens,\nlås, uppspelning] as SVC
+  [Motor\nräknar frister,\ntar emot händelser\noch attribut] as ENG
+  [Schemaläggare\n(planerad)\nanropar tick] as SCH
+}
+
+file "Konfiguration\n(YAML)\nland, regler, mallar,\nprocesser, klienter, texter" as CFG
+database "Databas\nkommandologg,\närenden, outbox" as DB
+actor "Prenumeranter\n(webhook)" as SUB
+
+CL --> API : kommandon\n(skapa, händelse,\nattribut)
+API --> SVC
+SCH --> SVC
+SVC --> ENG : spela upp +\ntillämpa
+CFG --> ENG
+SVC --> DB
+DB ..> SUB : varningar\noch följder
+@enduml

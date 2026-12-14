@@ -1,0 +1,3 @@
+# Test fixture: only one category, so templates with other categories are invalid.
+categories:
+  NONE_STATED: {keeps_open: true, hard_limit: false, label: {sv: Ingen följd angiven, en: No consequence stated}}

@@ -1,0 +1,42 @@
+# Identity catalogs: the ids a time limit can be linked to, with display texts.
+#
+# A reference type in reference_types.yaml points to a catalog. The user interface shows the label,
+# never only the id. Every entry may have:
+#   label        display name per language (required)
+#   description  longer text per language
+#   parent       id in another catalog, for example the process list an activity belongs to
+#   retired      true: kept for old time limits, not offered for new ones
+#
+# The catalogs for activities and flows are empty. They are filled in as the definitions of
+# activity and flow are settled. Until then the reference types accept ids that are not in the
+# catalog (strict: false), and the user interface marks them as unknown.
+catalogs:
+  domains:
+    label: {sv: Processlista, en: Process list}
+    entries:
+      SCREENING: {label: {sv: Screening, en: Screening}}
+      REGISTRATION: {label: {sv: Registrering, en: Registration}}
+      EURODAC: {label: {sv: Eurodac, en: Eurodac}}
+      RESPONSIBILITY: {label: {sv: Ansvar, en: Responsibility}}
+      SOLIDARITY: {label: {sv: Solidaritet, en: Solidarity}}
+      ASYLUM_PROCEDURE: {label: {sv: Asylförfarande, en: Asylum procedure}}
+      BORDER_PROCEDURE: {label: {sv: Gränsförfarande, en: Border procedure}}
+      RETURN_BORDER_PROCEDURE: {label: {sv: Återvändande vid gräns, en: Return border procedure}}
+      DETENTION: {label: {sv: Förvar, en: Detention}}
+      RECEPTION: {label: {sv: Mottagande, en: Reception}}
+      RETURN: {label: {sv: Återvändande, en: Return}}
+  activities:
+    label: {sv: Aktivitet, en: Activity}
+    entries: {}
+    # Example:
+    # REG-REGISTRERA:
+    #   label: {sv: Registrera ansökan, en: Register the application}
+    #   parent: REGISTRATION
+  flows:
+    label: {sv: Flöde, en: Flow}
+    entries: {}
+  roles:
+    label: {sv: Roll, en: Role}
+    entries:
+      OUT: {label: {sv: UT (Sverige anmodar eller överför), en: OUT (requesting or transferring state)}}
+      IN: {label: {sv: IN (Sverige är anmodad eller ansvarig), en: IN (requested or responsible state)}}

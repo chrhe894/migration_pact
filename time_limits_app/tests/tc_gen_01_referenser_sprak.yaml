@@ -1,0 +1,26 @@
+id: TC-GEN-01
+name: "Referenser och språk"
+covers: [GEN-05, GEN-06, FR-08]
+description: >
+  En frist får egna referenser utöver mallens. Ett värde som inte är tillåtet och en okänd
+  referenstyp avvisas. Sökning på referenser hittar fristen. Utskriften är på engelska, men
+  EU-paktens mallnamn är svenska eftersom fristmodellen bara har svenska texter.
+case: T-GEN-1
+language: en
+steps:
+  - time: 2027-03-01 09:00
+    create: F-AMMR-46
+    start_code: S-GODT
+    references: {flow_start: DUBLIN-17, role: OUT}
+    expect_log: "created: Överföring"
+  - create: F-AMMR-42
+    references: {role: SIDEWAYS}
+    expect_error: {type: InvalidRequest, contains: "role='SIDEWAYS' is not in the catalog roles"}
+  - create: F-AMMR-42
+    references: {colour: red}
+    expect_error: {type: InvalidRequest, contains: "unknown reference type 'colour'"}
+  - expect_find: {references: {flow_start: DUBLIN-17}, count: 1}
+  - expect_find: {references: {domain_end: RESPONSIBILITY, role: OUT}, count: 1}
+  - expect_find: {references: {flow_start: OTHER}, count: 0}
+  - time: 2027-08-26 10:00
+    expect_log: "7 days or less remains"

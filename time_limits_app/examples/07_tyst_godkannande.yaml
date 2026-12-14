@@ -1,0 +1,24 @@
+id: EX-07
+covers: [FR-02, FR-07, HP-03]
+name: "AMMR 40.8: tyst godkännande startar beslut och överföring"
+description: >
+  Sverige är anmodad stat och svarar inte inom en månad. Framställan anses godtagen
+  (FIKTION). Motorn skapar händelsen S-GODT, som startar fristerna för beslut om
+  överföring (två veckor) och överföring (sex månader).
+case: A-7
+steps:
+  - time: 2027-03-01 10:00
+    create: F-AMMR-40
+    start_code: S-MOTTFR
+  - create: F-AMMR-42
+    wait: true
+  - create: F-AMMR-46
+    wait: true
+  - expect: {deadline: F-AMMR-40, end: 2027-04-01}
+  - expect: {deadline: F-AMMR-46, status: PENDING}
+  - time: 2027-04-02
+    report: true
+  - expect: {deadline: F-AMMR-40, status: EXPIRED}
+  - expect_outcome: {category: DEEMED_DECISION, count: 1, date: 2027-04-01}
+  - expect: {deadline: F-AMMR-42, end: 2027-04-15, status: RUNNING}
+  - expect: {deadline: F-AMMR-46, end: 2027-10-01, status: RUNNING}

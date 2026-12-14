@@ -1,0 +1,48 @@
+@startuml tjanst-komponenter
+title Komponenter: fristtjänsten och dess klienter
+skinparam defaultFontName Arial
+skinparam componentStyle rectangle
+left to right direction
+
+package "Klienter" as KL {
+  [Migrationsverkets\närendesystem] as MV
+  [Polisens system] as POL
+  [Kriminalvården] as KV
+  [Domstolarnas system] as DOM
+  [Handläggarportal] as UI
+}
+
+node "API-gateway\nOAuth2 klientuppgifter, mTLS,\nbegränsning av anrop\n(planerad)" as GW
+
+package "Fristtjänst" {
+  [REST-API\nJSON, OpenAPI\n(planerad)] as API
+  package "service.py (byggd)" {
+    [Behörighet\nclients.yaml: mallar, händelser,\nattribut och ärenden] as AZ
+    [Kommandohantering\nlås, idempotens,\nuppspelning, outbox] as CMD
+    [tick\nnext_due per ärende] as TICK
+    [dispatch\nprenumerationer] as NOT
+  }
+  [Motor\nengine.py + commands.py] as ENG
+  [Konfiguration\nconfig/, versionerad] as CFG
+  [Schemaläggare\n(planerad)] as SCH
+}
+
+database "SQLite (nu) / PostgreSQL\ncommands (append-only)\ncases (ögonblicksbild, next_due)\noutbox\nsubscriptions\nexternal_ids" as DB
+
+MV --> GW
+POL --> GW
+KV --> GW
+DOM --> GW
+UI --> GW
+GW --> API
+API --> AZ
+API --> CMD
+SCH --> TICK
+TICK --> CMD
+CMD --> ENG
+ENG --> CFG
+CMD --> DB
+TICK --> DB
+NOT --> DB
+NOT ..> KL : webhook till prenumeranter\n(sender, planerad)
+@enduml

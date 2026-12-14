@@ -1,0 +1,25 @@
+id: TC-BER-03
+name: "Beräkning: timfrister, arbetsdagar och minst två arbetsdagar (1182/71)"
+covers: [BER-05, BER-06, BER-07]
+description: >
+  Enligt 1182/71 börjar en timfrist vid nästa hela timme och flyttas inte till en arbetsdag.
+  En frist i arbetsdagar hoppar över helgen och första maj. Screening inom territoriet på tre
+  dagar från en fredag måste omfatta två arbetsdagar och slutar därför tisdag.
+case: T-BER-3
+steps:
+  - time: 2027-03-01 09:30
+    create: F-EUR-22
+    start_code: S-OMHÄND
+  - expect: {deadline: F-EUR-22, end: "2027-03-04 10:00", explain: ["nästa hela timme 2027-03-01 10:00",
+             "ingen flytt till arbetsdag för timfrister"]}
+  - time: 2027-03-04 09:00
+    create: F-EUR-23
+    start_code: S-OLAGL
+  - expect: {deadline: F-EUR-23, end: "2027-03-07 10:00"}     # söndag, flyttas inte
+  - time: 2027-04-29 10:00
+    create: F-APR-27-3
+  - expect: {deadline: F-APR-27-3, end: 2027-05-04, explain: "3 arbetsdagar → 2027-05-04"}
+  - time: 2027-04-30 10:00
+    create: F-SCR-8-4
+    start_code: S-OMHÄNDT
+  - expect: {deadline: F-SCR-8-4, end: 2027-05-04, explain: "minst 2 arbetsdagar"}

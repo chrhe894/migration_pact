@@ -1,0 +1,17 @@
+id: TC-SR-01
+name: "Räknare: högre tak vid synnerliga skäl"
+covers: [SR-01, SR-02]
+description: >
+  Ett barn i ett säkerhetsärende får hållas i förvar högst tre månader sammanlagt. Vid synnerliga
+  skäl är taket sex månader (UtlL 10:13 andra st.). Räknaren visar när det nya taket nås.
+case: T-SR-1
+steps:
+  - time: 2027-03-01 08:00
+    event: BH-VERKST
+    data: {ground: FG-09b, applicant: false, child: true, security: true}
+  - expect_counter: {id: FV-BARNSÄK, cap_reached: 2027-06-01}
+  - time: 2027-03-10 08:00
+    event: BH-SYNN-BARNSÄK
+  - expect_counter: {id: FV-BARNSÄK, cap_reached: 2027-09-01}
+  - time: 2027-03-20 08:00
+    expect_outcome: {category: PROHIBITION, count: 0}

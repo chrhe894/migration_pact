@@ -1,0 +1,29 @@
+id: EX-09
+covers: [SR-01, FR-05, FÖ-03, HP-02]
+name: "Förvar: barn i säkerhetsärende, sammanlagd tid över två perioder"
+description: >
+  Ett barn i ett säkerhetsärende får hållas i förvar högst tre månader sammanlagt
+  (10:13 andra st.). Första perioden varar 40 dagar. Efter frigivning och nytt förvar
+  fortsätter räknaren där den slutade. Ny prövning ska ske varje månad (10:17).
+case: F-2
+steps:
+  - time: 2027-03-01 08:00
+    event: BH-VERKST
+    data: {ground: FG-09b, applicant: false, child: true, security: true}
+  - expect: {deadline: FV-K2-BARNSÄK, end: 2027-04-01}
+  - expect_counter: {id: FV-BARNSÄK, cap_reached: 2027-06-01}
+  - time: 2027-03-25 10:00
+    event: BH-NYPRÖV
+  - expect: {deadline: FV-K2-BARNSÄK, end: 2027-04-26}   # 25 april 2027 är en söndag
+  - time: 2027-04-10 08:00
+    event: BH-FRIGIVEN
+  - expect: {deadline: FV-K2-BARNSÄK, status: STOPPED}
+  - time: 2027-05-01 08:00
+    event: BH-VERKST
+    data: {ground: FG-09b, applicant: false, child: true, security: true}
+  - expect_counter: {id: FV-BARNSÄK, cap_reached: 2027-06-22}
+  - time: 2027-05-28 10:00
+    event: BH-NYPRÖV
+  - time: 2027-06-23
+    report: true
+  - expect_outcome: {category: PROHIBITION, count: 1, date: 2027-06-22}

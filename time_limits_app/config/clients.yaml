@@ -1,0 +1,50 @@
+# Client systems and what they may do. Patterns use shell wildcards (* and ?).
+#   templates    templates the client may create time limits from ("adhoc" = on demand)
+#   events       event codes the client may record
+#   attributes   action attributes the client may apply
+#   cases        case id patterns the client may read and change
+#   manage_templates  true: the client may create, publish and retire templates in the service
+#   statistics   true: the client may read the statistics (pseudonymised, all cases)
+
+clients:
+  mv-case-system:
+    name: {sv: Migrationsverkets ärendesystem, en: Swedish Migration Agency case system}
+    templates: ["*", adhoc]
+    events: ["*"]
+    attributes: ["*"]
+    cases: ["*"]
+  police:
+    name: {sv: Polismyndigheten, en: Swedish Police Authority}
+    templates: [F-SCR-*, F-EUR-*]
+    events: [S-OMHÄND, S-OMHÄNDT, S-OLAGL, S-LANDS, S-GJORD, S-INFOMOTT, E-SCREENING-KLAR, E-EURODAC-ÖVERFÖRT,
+             BH-VERKST, BH-FRIGIVEN]
+    attributes: [GRÄNS72, HÄLSA, TEKNIK, PLÖTSL]
+    cases: ["*"]
+  courts:
+    name: {sv: Domstolarna, en: Courts}
+    templates: []
+    events: [S-SLUTBESL, S-SUSPSLUT, H-DOMSUSP, BH-DOM, BH-UPPHÄVT]
+    attributes: [SUSP]
+    cases: ["*"]
+  statistics-system:
+    name: {sv: Uppföljning och EU-rapportering, en: Follow-up and EU reporting}
+    templates: []
+    events: []
+    attributes: []
+    cases: []
+    statistics: true
+  time-limits-ui:
+    name: {sv: Gränssnittet för tidsfrister, en: Time limits user interface}
+    templates: ["*", adhoc]
+    events: ["*"]
+    attributes: ["*"]
+    cases: ["*"]
+    manage_templates: true
+  scenario:
+    name: {sv: Scenariokörning, en: Scenario runner}
+    templates: ["*", adhoc]
+    events: ["*"]
+    attributes: ["*"]
+    cases: ["*"]
+    manage_templates: true
+    statistics: true

@@ -1,0 +1,35 @@
+id: TC-HP-01
+name: "Förvar: samma grund startar inte om grundtaket, ny grund ersätter det"
+covers: [HP-02, HP-04, HP-05]
+description: >
+  Ett nytt förvarsbeslut med samma grund startar om den nya prövningen (K2) men inte grundtaket
+  (K1). Ett beslut med en ny grund ersätter grundtaket. När förvaret upphävs friges personen och
+  processen stoppar klockorna.
+case: T-HP-1
+steps:
+  - time: 2027-03-01 08:00
+    event: BH-VERKST
+    data: {ground: FG-03, applicant: true, child: false, security: false}
+  - expect:
+      - {deadline: FV-K1-FG-03, status: RUNNING, end: 2028-03-01}
+      - {deadline: FV-K2, status: RUNNING, end: 2027-05-03}
+  - time: 2027-04-01 08:00
+    event: BH-VERKST
+    data: {ground: FG-03, applicant: true, child: false, security: false}
+    expect_log: "FV-K1-FG-03 löper redan"
+  - expect:
+      - {deadline: FV-K1-FG-03, status: RUNNING, end: 2028-03-01}
+      - {deadline: FV-K2, status: RUNNING, end: 2027-06-01}
+  - time: 2027-04-15 08:00
+    event: BH-VERKST
+    data: {ground: FG-09b, applicant: false, child: false, security: false}
+  - expect:
+      - {deadline: FV-K1-FG-03, status: SUPERSEDED}
+      - {deadline: FV-K1-FG-09b, status: RUNNING, end: 2027-10-15}
+      - {deadline: FV-K2, status: RUNNING, end: 2027-06-15}
+  - time: 2027-05-01 08:00
+    event: BH-UPPHÄVT
+  - expect:
+      - {deadline: FV-K1-FG-09b, status: STOPPED}
+      - {deadline: FV-K2, status: STOPPED}
+  - expect_counter: {id: FV-K5, cap_reached: null}

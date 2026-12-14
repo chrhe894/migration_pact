@@ -1,0 +1,102 @@
+id: TC-UIS-01
+name: "Mall från gränssnittet: utkast, publicering, versioner och texter"
+covers: [GEN-10, GEN-11, UIS-01, UIS-02, UIS-03, UIS-04, UIS-05]
+mode: service
+description: >
+  En verksamhetsadministratör lägger upp en egen frist i gränssnittet: kortnamn, beskrivande
+  text, processlista start och stopp, en aktivitet som ännu inte finns i katalogen, startpunkt,
+  stopphändelse och en åtgärdsmeny. Mallen sparas som utkast, kontrolleras och publiceras. En
+  frist skapas från version 1. Version 2 får en annan längd. Den första fristen räknas
+  fortfarande enligt version 1, också när ärendet spelas upp från kommandologgen.
+case: T-UIS-1
+steps:
+  - time: 2027-03-01 09:00
+    client: courts
+    define_template: {id: T-MANUELL, name: Försök}
+    expect_error: {type: NotAllowed, contains: "templates manage"}
+  - client: time-limits-ui
+    define_template: {id: F-AMMR-46, name: Krock med konfigurationen, duration: [1, days], start: [S-INL]}
+    expect_error: {type: InvalidRequest, contains: "taken by the configuration"}
+  - client: time-limits-ui
+    define_template: {id: T-MANUELL, name: Fel kategori, duration: [1, days], start: [S-INL],
+                      consequence: {category: NOTHING}}
+    expect_error: {type: InvalidRequest, contains: "unknown consequence category NOTHING"}
+  - client: time-limits-ui
+    define_template: {id: T-MANUELL, name: Okänd nyckel, duration: [1, days], start: [S-INL], colour: red}
+    expect_error: {type: InvalidRequest, contains: "unknown keys"}
+  - client: time-limits-ui
+    note: "Version 1"
+    define_template:
+      id: T-MANUELL
+      name: {sv: Manuell kompletteringsfrist, en: Manual completion time limit}
+      description: {sv: "Sökanden ska komplettera ansökan. Lagts upp manuellt för test", en: "Test"}
+      duration: [10, days]
+      start: [S-INL]
+      stop: [E-BESLUT-SAK]
+      rule: EU_PACT
+      consequence: {category: NONE_STATED}
+      references: {domain_start: REGISTRATION, domain_end: ASYLUM_PROCEDURE, activity_start: AKT-KOMPLETTERA}
+      actions:
+        - {attributes: [KOMPLEX], type: EXTEND, mode: ADD, duration: [5, days], cap: true, trigger: AUTHORITY,
+           requirement: {sv: Komplexa omständigheter}}
+        - {attributes: [SUSP], type: FREEZE, mode: RESTART, duration: [10, days], new_start: S-SLUTBESL, trigger: COURT}
+  - expect_catalog: {template: T-MANUELL, present: false}
+  - create: T-MANUELL
+    start_code: S-INL
+    expect_error: {type: InvalidRequest, contains: "no published version"}
+  - client: time-limits-ui
+    publish_template: T-MANUELL
+  - expect_catalog:
+      template: T-MANUELL
+      version: 1
+      status: published
+      origin: service
+      name: Manuell kompletteringsfrist
+      description: "Sökanden ska komplettera ansökan. Lagts upp manuellt för test"
+      action_labels: [Komplexitet]
+      reference_labels: {domain_start: Registrering, domain_end: Asylförfarande, activity_start: null}
+  - create: T-MANUELL
+    start_code: S-INL
+  - expect: {deadline: T-MANUELL, end: 2027-03-11, status: RUNNING}
+  - expect_labels:
+      deadline: T-MANUELL
+      template_version: 1
+      description: "Sökanden ska komplettera ansökan. Lagts upp manuellt för test"
+      references: {domain_start: Registrering, domain_end: Asylförfarande, activity_start: null}
+  - client: time-limits-ui
+    note: "Version 2: tre veckor"
+    define_template:
+      id: T-MANUELL
+      name: {sv: Manuell kompletteringsfrist, en: Manual completion time limit}
+      duration: [3, weeks]
+      start: [S-INL]
+      stop: [E-BESLUT-SAK]
+      rule: EU_PACT
+      consequence: {category: NONE_STATED}
+      references: {domain_start: REGISTRATION, domain_end: ASYLUM_PROCEDURE}
+      actions:
+        - {attributes: [KOMPLEX], type: EXTEND, mode: ADD, duration: [5, days], cap: true, trigger: AUTHORITY}
+  - client: time-limits-ui
+    publish_template: T-MANUELL
+  - expect_catalog: {template: T-MANUELL, version: 2, status: published}
+  - create: T-MANUELL
+    start_code: S-INL
+  - expect:
+      - {deadline: T-MANUELL, kind: ORDINARY, nr: 0, end: 2027-03-11}
+      - {deadline: T-MANUELL, kind: ORDINARY, nr: 1, end: 2027-03-22}
+  - attribute: KOMPLEX
+    deadline: T-MANUELL
+  - expect: {deadline: T-MANUELL, kind: ORDINARY, nr: 1, end: 2027-03-30, duration: 26 days, flags: EXTENDED}
+    note: "3 veckor + 5 dagar = 26 dagar, till lördag 27 mars. 28 mars är påskdagen och 29 mars annandag påsk"
+  - expect_find: {text: kompletteringsfrist, count: 2}
+  - expect_find: {text: kompletteringsfrist, due_before: "2027-03-15", count: 1}
+  - expect_find: {flags: EXTENDED, count: 1}
+  - expect_find: {references: {activity_start: AKT-KOMPLETTERA}, count: 1}
+  - time: 2027-03-10 08:00
+    expect_find: {level: WARNING, count: 1}
+  - client: time-limits-ui
+    retire_template: T-MANUELL
+  - expect_catalog: {template: T-MANUELL, status: retired}
+  - create: T-MANUELL
+    start_code: S-INL
+    expect_error: {type: InvalidRequest, contains: "no published version"}

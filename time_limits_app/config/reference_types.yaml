@@ -1,0 +1,44 @@
+# Reference types: identities a time limit can be linked to (process list, activity, flow, role …).
+# The engine does not interpret references. It validates them, stores them and lets clients
+# search and subscribe on them.
+#
+#   catalog    the catalog in catalogs.yaml that holds the allowed ids and their texts
+#   strict     true: the id must be in the catalog. false: other ids are accepted and marked as unknown
+#   values     instead of a catalog: a list of allowed ids, or "any"
+#   required   the reference must be set on every time limit
+#   label      display name of the reference type per language
+#
+# Events are not references. The start event of a time limit is its start code (start), and the
+# stop event is its stop code (stop). Their texts are in codes in the framework and process files.
+reference_types:
+  domain_start:
+    catalog: domains
+    strict: true
+    label: {sv: Processlista start, en: Process list start}
+  domain_end:
+    catalog: domains
+    strict: true
+    label: {sv: Processlista stopp, en: Process list end}
+  process:
+    values: any
+    label: {sv: Process, en: Process}
+  activity_start:
+    catalog: activities
+    strict: false
+    label: {sv: Aktivitet start, en: Activity start}
+  activity_end:
+    catalog: activities
+    strict: false
+    label: {sv: Aktivitet stopp, en: Activity end}
+  flow_start:
+    catalog: flows
+    strict: false
+    label: {sv: Flöde start, en: Flow start}
+  flow_end:
+    catalog: flows
+    strict: false
+    label: {sv: Flöde stopp, en: Flow end}
+  role:
+    catalog: roles
+    strict: true
+    label: {sv: Roll, en: Role}

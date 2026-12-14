@@ -1,0 +1,32 @@
+id: TC-ÅT-01
+name: "Attribut på en frist som inte har startat, begärd längd och tak"
+covers: [ÅT-02, ÅT-13]
+description: >
+  Överföringsfristen väntar på godtagandet. Ett attribut (frihetsberövad, högst ett år) med
+  begärd längd 9 månader sparas och tillämpas när fristen startar. En begärd längd över taket
+  avvisas, och en längd i veckor kan inte jämföras med taket i år.
+case: T-AT-1
+steps:
+  - time: 2027-03-01 09:00
+    create: F-AMMR-46
+    wait: true
+  - attribute: FRIHETSB
+    deadline: F-AMMR-46
+    requested: [9, months]
+    expect_log: "fristen har inte startat"
+  - expect: {deadline: F-AMMR-46, status: PENDING}
+  - time: 2027-03-02 10:00
+    event: S-GODT
+  - expect: {deadline: F-AMMR-46, status: RUNNING, end: 2027-12-02, duration: 9 months, flags: EXTENDED}
+  - time: 2027-03-10 10:00
+    attribute: FRIHETSB
+    deadline: F-AMMR-46
+    requested: [2, years]
+    expect_rejection: true
+    expect_log: "överstiger taket"
+  - attribute: FRIHETSB
+    deadline: F-AMMR-46
+    requested: [3, weeks]
+    expect_rejection: true
+    expect_log: "kan inte jämföras"
+  - expect: {deadline: F-AMMR-46, end: 2027-12-02}

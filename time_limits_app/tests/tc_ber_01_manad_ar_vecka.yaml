@@ -1,0 +1,19 @@
+id: TC-BER-01
+name: "Beräkning: månadens sista dag, år, veckor och flytt till arbetsdag"
+covers: [BER-01, BER-02, BER-03, BER-10]
+description: >
+  En månad från 31 januari slutar 28 februari, som 2027 är en söndag, och flyttas till måndag
+  1 mars. Ett år från skottdagen slutar 28 februari året efter. Två veckor slutar samma veckodag.
+  Beräkningen förklaras i steg.
+case: T-BER-1
+steps:
+  - time: 2027-01-31 10:00
+    adhoc: {name: En månad från 31 januari, duration: [1, months], rule: EU_PACT, template_id: T-MANAD}
+  - expect:
+      deadline: T-MANAD
+      end: 2027-03-01
+      explain: ["händelsedag 2027-01-31 räknas inte", "+1 månad → 2027-02-28", "2027-02-28 är söndag"]
+  - adhoc: {name: Ett år från skottdagen, duration: [1, years], start: 2028-02-29 10:00, template_id: T-AR}
+  - expect: {deadline: T-AR, end: 2029-02-28}
+  - adhoc: {name: Två veckor från en måndag, duration: [2, weeks], start: 2027-03-01 10:00, template_id: T-VECKOR}
+  - expect: {deadline: T-VECKOR, end: 2027-03-15, explain: "(måndag)"}

@@ -1,0 +1,152 @@
+language: sv
+
+units:
+  hours: [timme, timmar]
+  days: [dag, dagar]
+  working_days: [arbetsdag, arbetsdagar]
+  weeks: [vecka, veckor]
+  months: [månad, månader]
+  years: [år, år]
+
+weekdays: [måndag, tisdag, onsdag, torsdag, fredag, lördag, söndag]
+
+status:
+  PENDING: VÄNTAR
+  RUNNING: LÖPER
+  FROZEN: FRYST
+  SHADOWED: SKUGGAD
+  SUPERSEDED: ERSATT
+  MET: UPPFYLLD
+  MET_LATE: UPPFYLLD_SENT
+  EXPIRED: UTGÅNGEN
+  OVERDUE: FÖRSENAD
+  CONSEQUENCE_PENDING: FÖLJD_VILAR
+  PROCEDURE_CHANGED: BYTT_FÖRFARANDE
+  CANCELLED: AVBRUTEN
+  STOPPED: STOPPAD
+
+level: {NORMAL: NORMAL, WARNING: VARNING, EXPIRED: UTGÅNGEN}
+flag: {EXTENDED: FÖRLÄNGD, SHORTENED: FÖRKORTAD, FROZEN: FRYST, POSTPONED: UPPSKJUTEN, OPEN_ENDED: ÖPPEN, NORMAL: NORMAL}
+kind: {ORDINARY: ORDINARIE, SUCCESSOR: NY_FRIST, BRANCH: FÖRKORTAD, REVIEW: ÖVERSYN}
+action_type:
+  EXTEND: förlängning
+  SHORTEN: förkortning
+  FREEZE: frysning
+  POSTPONE: uppskjutande
+  PROCEDURE_CHANGE: förfarandebyte
+  CONSEQUENCE_SUSPENDED: följd uteblir
+  NO_EFFECT: ingen påverkan
+mode: {REPLACE: ersätt, ADD: tillägg, RESTART: samma längd igen, UNTIL_EVENT: till händelse, BY_AGREEMENT: enligt avtal, NONE: ingen}
+trigger: {DIRECT: gäller direkt, AUTHORITY: myndigheten beslutar, COURT: domstol, COUNCIL: rådsbeslut, OTHER_STATE: annan stat, AGREEMENT: avtal}
+
+messages:
+  deadline.created: "skapad: {name}"
+  deadline.started: "startad av {code}: {name}"
+  deadline.already_passed: "fristen hade redan passerats när startpunkten registrerades: {name} (slut {end})"
+  deadline.met: "uppfylld av {code}: {name}"
+  deadline.restarted: "omstart av {code}: {name}"
+  deadline.passed: "fristen har passerats: {name} → {category}. {text}"
+  deadline.consequence_now: "följden inträder vid {code}: {name} → {category}. {text}"
+  deadline.consequence_pending: "passerad: {name}. Följden inträder inte förrän {code}"
+  deadline.reverted: "återgång: {name} gäller igen"
+  deadline.cancelled: "avbruten: {name} (startpunkten kom för sent)"
+  deadline.retracted: "följden återkallad: {name} uppfylldes {at}, före slutet"
+  deadline.retract_warning: "VARNING: följden skapade redan händelsen {code}. Kontrollera dess verkningar manuellt"
+  deadline.stopped: "{status}: {name} ({reason})"
+  deadline.warning: "varning: {name}. {threshold} eller mindre återstår. Fristen löper ut {end}"
+  event.recorded: "händelse {code}{data}"
+  event.recorded_backdated: "händelse {code}{data} (bakdaterad, registrerad {registered})"
+  attribute.backdated: "bakdaterat attribut {codes} från {at}"
+  attribute.deferred: "{codes}: fristen har inte startat. Attributet tillämpas när den startar"
+  attribute.no_action: "avvisat: {codes} har ingen åtgärd för {name}"
+  attribute.rejected: "avvisat: {reason}"
+  attribute.no_effect: "{codes}: {text}"
+  action.no_effect: "ingen påverkan på fristen"
+  text.joined: "{parts}"
+  attribute.applied: "{codes} på {name}: {text}"
+  action.consequence_suspended: "följden inträder inte förrän {code}"
+  action.postponed: "förfarandet eller verkställigheten skjuts upp, fristen löper"
+  action.postponed_cap: "Yttersta gräns {duration}"
+  action.review: "Översyn var {duration}"
+  action.procedure_change: "byte av förfarande till {name}"
+  action.until_event: "fristen gäller till händelsen {code}"
+  action.new_deadline: "ny frist {name}"
+  action.new_deadline_waiting: "ny frist {name}, väntar på {code}"
+  action.changed: "{type}: ny längd {duration}"
+  action.requirement: "Krav: {requirement}"
+  reject.cap_incomparable: "begärd längd {requested} kan inte jämföras med taket {cap}"
+  reject.cap_exceeded: "begärd längd {requested} överstiger taket {cap}"
+  reject.fixed: "längden är fast ({fixed}), begärt {requested}"
+  reject.input_required: "längden måste anges (begärd längd)"
+  reject.used: "förlängningen enligt {source} är redan använd ({used} av {cap})"
+  reject.remaining: "begärd längd {requested} överstiger det som återstår ({remaining} av {cap})"
+  reject.excluded: "{codes} får inte kombineras med {other}"
+  reject.not_allowed: "klienten {client} får inte använda {what} {code}"
+  counter.cap_reached: "taket nått: {name} ({cap})"
+  counter.opened: "{process}: räknare {id} öppnad"
+  counter.closed: "{process}: räknare {id} stängd"
+  counter.reset: "{process}: räknare {id} ny period"
+  counter.cap_extended: "{process}: räknare {id} tak {cap}"
+  counter.default_consequence: "Taket för sammanlagd tid är nått"
+  process.no_template: "{process}: ingen mall {template}"
+  process.already_running: "{process}: {template} löper redan och startas inte om"
+  history.start: "start {code}"
+  history.start_backdated: "start {code} (bakdaterad, registrerad {registered})"
+  history.superseded_by: "ersatt av {id}"
+  history.shadowed_by: "skuggad av förkortad frist {id}"
+  history.created_by: "skapad av {codes} ({source})"
+  history.frozen: "fryst: ny frist räknas från {code}"
+  history.action: "{type} ({codes}, {source})"
+  history.cap: "{type} ({codes}, {source}): yttersta gräns {duration}"
+  history.until: "{type} ({codes}, {source}): gäller till {code}"
+  history.met: "uppfylld av {code}"
+  history.met_backdated: "uppfylld av {code} (bakdaterad). Följden återkallas"
+  history.restart: "omstart av {code}"
+  history.postpone_end: "uppskjutandet upphör ({code})"
+  history.ends_at_event: "fristen slutar vid {code}"
+  history.reverted: "återgång: gäller igen efter {id}"
+  history.cancelled: "startpunkten inträffade inte innan föregående frist gick ut"
+  history.procedure_change: "byte av förfarande ({codes}, {source})"
+  history.procedure_new: "skapad vid förfarandebyte från {id}. Startpunkt {code}. Texten säger inte från vilken dag den nya fristen räknas"
+  history.stopped: "{reason}"
+  note.hard_limit: "hård gräns: åtgärden får inte fortsätta"
+  note.postponed: "uppskjutande pågick ({code})"
+  note.accumulated: "sammanräknad tid"
+  outcome.pending: "fristen har passerats, men följden inträder inte förrän {code}"
+  name.review: "Översyn: {name}"
+  name.review_consequence: "Översynen har inte gjorts i tid"
+  name.procedure_after: "{name} efter byte ({codes})"
+  name.derived: "{name} [{suffix}]"
+  name.derived_from: "{codes} från {code}"
+  calc.start_day: "händelsedag {date} räknas inte"
+  calc.add: "{sign}{duration} → {date} ({weekday})"
+  calc.roll: "{date} är {reason} → nästa arbetsdag {next}"
+  calc.min_working: "för få arbetsdagar t.o.m. {date} → {next} (minst {n} arbetsdagar)"
+  calc.backward: "bakåträknad frist flyttas inte"
+  calc.hours_next: "start vid nästa hela timme {at}"
+  calc.hours: "{sign}{n} timmar ({how}) → {at}"
+  calc.hours_no_roll: "ingen flytt till arbetsdag för timfrister"
+  calc.working: "{n} arbetsdagar → {date}"
+  calc.elapsed: "förfluten tid i {tz}"
+  calc.wallclock: "väggklocka, ingen tidszonsdata"
+  calc.extra_note: "flytt till arbetsdag ovan gäller inte, eftersom tillägg följer"
+  calc.extra: "tillägg {duration} från {date}: {steps}"
+  report.deadline: Frist
+  report.status: Status
+  report.level: Nivå
+  report.flags: Egenskap
+  report.start: Start
+  report.end: Slut
+  report.warn_from: Varning från
+  report.attributes: Attribut
+  report.waiting: "väntar"
+  report.end_of_day: "dagens slut"
+  report.counter: "Räknare {name}: förbrukat {days} d {hours} h av {cap}"
+  report.counter_cap: ", taket nås {at}"
+  report.counter_idle: ", ingen pågående period"
+  report.warnings: "Varningar:"
+  report.outcomes: "Följder:"
+  report.retracted: "ÅTERKALLAD"
+  check.ok: "OK  "
+  check.fail: "FEL "
+  check.summary: "--- {ok} av {n} kontroller stämmer ---"

@@ -1,0 +1,40 @@
+@startsalt ui-mallredigerare
+title Skiss: mallredigeraren
+{+
+  {/ <b>Frister | Ärenden | <b>Mallar | Kataloger | Bevakning }
+  ==
+  { <b>Ny mall (utkast) | . | . | [Provräkna] | [Spara utkast] | [Publicera] }
+  ..
+  {
+    Id                   | "T-MANUELL            "
+    Kortnamn (sv)        | "Manuell kompletteringsfrist      "
+    Kortnamn (en)        | "Manual completion time limit     "
+    Beskrivande text     | "Sökanden ska komplettera ansökan …          "
+  }
+  ..
+  { <b>Koppling | . | . | . }
+  {
+    Processlista start | ^Registrering            ^ | Processlista stopp | ^Asylförfarande           ^
+    Aktivitet start    | ^AKT-KOMPLETTERA (okänt id)^ | Aktivitet stopp  | ^ — välj —                ^
+    Flöde start        | ^ — välj —                ^ | Flöde stopp        | ^ — välj —                ^
+    Händelse start     | ^Ansökan lämnas in (S-INL)^ | Händelse stopp     | ^Beslut i sak (E-BESLUT-SAK)^
+  }
+  ..
+  { <b>Längd och beräkning | . | . | . }
+  {
+    Längd | { "10 " | ^dagar^ } | Beräkningsregel | ^Pakten (EU_PACT)^
+    Följd | ^Ingen följd angiven^ | Varning före slut | { "2 " | ^arbetsdagar^ }
+  }
+  ..
+  { <b>Åtgärdsmeny (villkor och åtgärdsattribut) | . | [+ Lägg till åtgärd] }
+  {#
+    <b>Namn (attribut) | <b>Effekt | <b>Tid | <b>Enhet | <b>Start | <b>Stopp | <b>Maxtak | .
+    Komplexitet (KOMPLEX) | ^Förlängning^ | "+5  " | ^dagar^ | oförändrad | — | [X] | [Ta bort]
+    Suspensiv verkan (SUSP) | ^Frysning^ | "ny 10" | ^dagar^ | ^Slutligt beslut (S-SLUTBESL)^ | — | [ ] | [Ta bort]
+  }
+  { [Avancerat: återgång, utesluter, krav, egen följd, översyn …] }
+  ..
+  { <b>Provräkning: | start 2027-03-01 09:00 → slut 2027-03-11 (torsdag). Händelsedagen räknas inte. }
+  { <b>Kontroll: | <color:orange>AKT-KOMPLETTERA finns inte i katalogen Aktivitet</color> }
+}
+@endsalt

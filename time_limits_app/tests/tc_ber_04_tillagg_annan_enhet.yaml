@@ -1,0 +1,36 @@
+id: TC-BER-04
+name: "Tillägg i annan enhet, längd som måste anges och längd enligt avtal"
+covers: [BER-11, ÅT-14]
+description: >
+  Fristen för framställan (2 månader) slutar nominellt lördag 13 mars och flyttas till måndag.
+  Undanhållna uppgifter (AMMR 51.5) förlänger fristen lika länge som svaret försenats. Längden
+  måste anges. Tillägget på 10 dagar räknas från det nominella slutet, inte från måndagen.
+  En bilateral överenskommelse (AMMR 53.1 b) ger den längd som står i avtalet.
+case: T-BER-4
+steps:
+  - time: 2027-01-13 10:00
+    create: F-AMMR-39
+    start_code: S-REG
+  - expect: {deadline: F-AMMR-39, end: 2027-03-15}
+  - attribute: UNDANH
+    deadline: F-AMMR-39
+    expect_rejection: true
+    expect_log: "längden måste anges"
+  - attribute: UNDANH
+    deadline: F-AMMR-39
+    requested: [10, days]
+    expect_rejection: false
+  - expect: {deadline: F-AMMR-39, end: 2027-03-23, duration: 2 months, flags: EXTENDED,
+             explain: "tillägg 10 dagar från 2027-03-13"}
+  - time: 2027-01-14 10:00
+    create: F-AMMR-40
+    start_code: S-MOTTFR
+  - expect: {deadline: F-AMMR-40, end: 2027-02-15}
+  - attribute: BILAT
+    deadline: F-AMMR-40
+    expect_rejection: true
+  - attribute: BILAT
+    deadline: F-AMMR-40
+    requested: [2, weeks]
+    expect_rejection: false
+  - expect: {deadline: F-AMMR-40, end: 2027-01-28, duration: 2 weeks, flags: SHORTENED}

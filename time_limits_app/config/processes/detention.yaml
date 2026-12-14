@@ -1,0 +1,165 @@
+# Detention (förvar) as an event-driven process, Swedish national law.
+# Basis: docs/shared/detention/decision-catalogue.md (detention grounds FG, clocks K1–K7,
+# decision events BH) and the Aliens Act (utlänningslagen) chapters 10 and 16 § 4 as in force.
+#
+# Simplifications:
+# - Only some detention grounds are included (FG-01, FG-03, FG-04, FG-09b, FG-11).
+# - K1 is counted per ground. Whether time on different grounds is added up is an open question
+#   (docs/shared/detention/open_questions/aggregation-of-detention-time.md). Here a new ground
+#   starts a new K1, and the total time is counted by the counter FV-K5.
+# - Event data: ground (FG code), applicant, child and security (true/false).
+#
+# Operations per event under handlers (in order):
+#   stop: PATTERN [except: PATTERN] [status: STATUS]   stop open time limits whose template id matches
+#   start: TEMPLATE [if_missing: true]                 create and start a time limit
+#   restart: PATTERN                                   restart open time limits
+#   start_or_restart: TEMPLATE                         restart, or create if none is open
+#   attribute: CODES, target: PATTERN [requested: DURATION]   apply action attributes
+#   open / close / reset: COUNTER                      counters (accumulated time)
+#   extend_cap: COUNTER, cap: DURATION
+#   emit: EVENT                                        record a new event with the same data
+#   when: {field: value or [values]}                   condition on the event data
+# {field} in a pattern is taken from the event data.
+
+process: DETENTION
+name: {sv: Förvar, en: Detention}
+jurisdiction: SE
+rule: SE_STATUTORY
+references: {domain_start: DETENTION, domain_end: DETENTION}
+
+codes:
+  events:
+    BH-VERKST: {sv: Förvarsbeslut verkställt eller nytt förvarsbeslut med ny grund, en: Detention order enforced, or a new order on a new ground}
+    BH-NYPRÖV: {sv: Ny prövning av förvaret, en: Detention reviewed}
+    BH-ÖVERKL: {sv: Förvarsbeslutet överklagat, en: Detention order appealed}
+    BH-DOM: {sv: Domstolen har avgjort överklagandet, en: The court has decided the appeal}
+    BH-SYNN-BARNSÄK: {sv: Synnerliga skäl för längre förvar av barn i säkerhetsärende, en: Exceptional grounds for longer detention of a child in a security case}
+    BH-FÖRFALLER: {sv: Förvarsbeslutet har upphört att gälla, en: The detention order has lapsed}
+    BH-UPPHÄVT: {sv: Förvaret har upphävts, en: Detention has been revoked}
+    BH-FRIGIVEN: {sv: Personen har friges, en: The person has been released}
+  attributes:
+    VERKFÖRS: {name: {sv: Verkställigheten dröjer, en: Enforcement delayed}, kind: CASE}
+    SYNN: {name: {sv: Synnerliga skäl, en: Exceptional grounds}, kind: CASE}
+
+templates:
+  - id: FV-K1-FG-01
+    name: {sv: "K1 grundtak, FG-01 identitet (sökande)", en: "K1 basic cap, FG-01 identity (applicant)"}
+    source: UtlL 10 kap. 11 § 1
+    duration: [4, weeks]
+    consequence: {category: PROHIBITION, text: {sv: "Förvaret får inte pågå längre (10:11)", en: "Detention must not continue (10:11)"}}
+  - id: FV-K1-FG-03
+    name: {sv: "K1 grundtak, FG-03 boendebeslut ej följt (sökande)", en: "K1 basic cap, FG-03 residence order not followed (applicant)"}
+    source: UtlL 10 kap. 11 § 3
+    duration: [12, months]
+    consequence: {category: PROHIBITION, text: {sv: "Förvaret får inte pågå längre (10:11)", en: "Detention must not continue (10:11)"}}
+  - id: FV-K1-FG-04
+    name: {sv: "K1 grundtak, FG-04 gränsförfarandet (sökande)", en: "K1 basic cap, FG-04 border procedure (applicant)"}
+    source: UtlL 10 kap. 11 § 2
+    duration: [12, weeks]
+    consequence: {category: PROHIBITION, text: {sv: "Förvaret får inte pågå längre (10:11)", en: "Detention must not continue (10:11)"}}
+  - id: FV-K1-FG-09b
+    name: {sv: "K1 grundtak, FG-09b verkställighet", en: "K1 basic cap, FG-09b enforcement"}
+    source: UtlL 10 kap. 12 § första st.
+    duration: [6, months]
+    consequence: {category: PROHIBITION, text: {sv: "Förvaret får inte pågå längre (10:12)", en: "Detention must not continue (10:12)"}}
+    actions:
+      - attributes: [VERKFÖRS]
+        type: EXTEND
+        mode: ADD
+        duration: [12, months]
+        cap: true
+        trigger: AUTHORITY
+        requirement: {sv: "Verkställigheten dröjer på grund av bristande samarbete eller tid för att få fram handlingar",
+                      en: "Enforcement is delayed by lack of cooperation or the time needed to obtain documents"}
+        source: UtlL 10 kap. 12 § första st.
+  - id: FV-K1-FG-11
+    name: {sv: "K1 grundtak, FG-11 barn", en: "K1 basic cap, FG-11 child"}
+    source: UtlL 10 kap. 13 § första st.
+    duration: [72, hours]
+    consequence: {category: PROHIBITION, text: {sv: "Barnet får inte hållas i förvar längre (10:13)", en: "The child must not be detained longer (10:13)"}}
+    actions:
+      - attributes: [SYNN]
+        type: EXTEND
+        mode: ADD
+        duration: [72, hours]
+        trigger: AUTHORITY
+        requirement: {sv: Synnerliga skäl, en: Exceptional grounds}
+        source: UtlL 10 kap. 13 § första st.
+
+  - id: FV-K2
+    name: {sv: K2 ny prövning av förvaret, en: K2 new review of detention}
+    source: UtlL 10 kap. 16 §
+    duration: [2, months]
+    restart: [BH-NYPRÖV]
+    consequence: {category: CEASES, text: {sv: "Förvarsbeslutet upphör att gälla (10:19)", en: "The detention order lapses (10:19)"}}
+    on_expiry: BH-FÖRFALLER
+  - id: FV-K2-BARNSÄK
+    name: {sv: "K2 ny prövning, barn i säkerhetsärende", en: "K2 new review, child in a security case"}
+    source: UtlL 10 kap. 17 §
+    duration: [1, months]
+    restart: [BH-NYPRÖV]
+    consequence: {category: CEASES, text: {sv: "Förvarsbeslutet upphör att gälla (10:19)", en: "The detention order lapses (10:19)"}}
+    on_expiry: BH-FÖRFALLER
+
+  - id: FV-K3-15
+    name: {sv: "K3 domstolens avgörande, huvudregel", en: "K3 court decision, main rule"}
+    source: UtlL 16 kap. 4 § andra st.
+    duration: [15, days]
+    stop: [BH-DOM]
+    consequence: {category: NONE_STATED, text: {sv: "Beslutet upphör först efter 21 dagar (K3-21)", en: "The order lapses only after 21 days (K3-21)"}}
+  - id: FV-K3-21
+    name: {sv: "K3 domstolens avgörande, särskilda skäl", en: "K3 court decision, special grounds"}
+    source: UtlL 16 kap. 4 § andra st.
+    duration: [21, days]
+    stop: [BH-DOM]
+    consequence: {category: CEASES, text: {sv: "Det överklagade förvarsbeslutet upphör att gälla (16:4)", en: "The appealed detention order lapses (16:4)"}}
+    on_expiry: BH-FÖRFALLER
+
+counters:
+  - id: FV-K5
+    name: {sv: K5 total tid i förvar, en: K5 total time in detention}
+    cap: [24, months]
+    source: "Basis. 24 months is the cap in regulation 2026/2280 art. 30.3 (from 17 Oct 2027)"
+    category: PROHIBITION
+    consequence: {sv: "Förvaret får inte överstiga 24 månader i en medlemsstat (2026/2280 art. 30.3)",
+                  en: "Detention must not exceed 24 months in a member state (2026/2280 art. 30.3)"}
+  - id: FV-BARNSÄK
+    name: {sv: "Barn i säkerhetsärende, sammanlagd tid", en: "Child in a security case, accumulated time"}
+    cap: [3, months]
+    source: UtlL 10 kap. 13 § andra st.
+    category: PROHIBITION
+    consequence: {sv: "Barnet får inte hållas i förvar längre sammanlagd tid (10:13). Synnerliga skäl: 6 månader",
+                  en: "The child must not be detained for longer in total (10:13). Exceptional grounds: 6 months"}
+
+handlers:                # event code -> operations (not "on": YAML reads on as true)
+  BH-VERKST:     # detention order enforced, or a new order on a new ground
+    - stop: "FV-K1-*"
+      except: "FV-K1-{ground}"
+      status: SUPERSEDED
+    - start: "FV-K1-{ground}"
+      if_missing: true
+      when: {security: false}      # child in a security case: accumulated time instead (10:13 second para.)
+    - start_or_restart: FV-K2
+      when: {ground: [FG-03, FG-04, FG-09b], security: false}
+    - start_or_restart: FV-K2-BARNSÄK
+      when: {child: true, security: true}
+    - open: FV-K5
+    - open: FV-BARNSÄK
+      when: {child: true, security: true}
+  BH-NYPRÖV: []          # new review: K2 restarts through the template's restart events
+  BH-ÖVERKL:
+    - start: FV-K3-15
+      when: {applicant: true}
+    - start: FV-K3-21
+      when: {applicant: true}
+  BH-SYNN-BARNSÄK:
+    - extend_cap: FV-BARNSÄK
+      cap: [6, months]
+  BH-FÖRFALLER:
+    - emit: BH-FRIGIVEN
+  BH-UPPHÄVT:            # detention revoked (10:14) or revoked by a court
+    - emit: BH-FRIGIVEN
+  BH-FRIGIVEN:
+    - stop: "FV-*"
+    - close: FV-K5
+    - close: FV-BARNSÄK

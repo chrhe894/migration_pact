@@ -1,0 +1,16 @@
+# Test fixture (TC-CLI-01): a configuration that must be rejected.
+# The consequence categories file lacks every category the templates use.
+version: "test-broken"
+default_jurisdiction: SE
+default_language: sv
+languages: [sv, en]
+jurisdictions: [../../../config/jurisdictions/se.yaml]
+frameworks: [../../../config/frameworks/eu-pact/time_limits.yaml]
+processes: [../../../config/processes/detention.yaml]
+reference_types: ../../../config/reference_types.yaml
+catalogs: ../../../config/catalogs.yaml
+consequence_categories: consequence_categories.yaml
+clients: ../../../config/clients.yaml
+labels: [../../../config/labels/sv.yaml, ../../../config/labels/en.yaml]
+warnings:
+  default: [7, days]
