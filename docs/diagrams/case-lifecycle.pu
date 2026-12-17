@@ -5,6 +5,10 @@
 '        söker skydd till slutligt utfall. Fungerar som navigationsdiagram
 '        med klickbara länkar till respektive domän.
 '
+'        Mottagandet visas som ett parallellt spår. Det följer mottagande-
+'        direktivet (EU) 2024/1346 och den svenska mottagandelagen (2026:999)
+'        och är alltså delvis nationellt, till skillnad från övriga steg.
+'
 ' Status: Complete
 ' ============================================================================
 
@@ -44,6 +48,57 @@ partition "[[../domains/screening/README.md SCREENING]]  (7 dagar)" {
   end note
 }
 
+split
+  partition "[[../domains/reception/README.md MOTTAGANDE]]  (reformerat)" {
+    :Ansökan har gjorts\n→ mottagandet börjar;
+    note right
+      [[../references/legislation/reception-directive.md Mottagandedirektivet (EU) 2024/1346]]
+      Nationellt: [[../shared/time-limits/national/mottagandelag-2026-999.md Mottagandelag (2026:999)]]
+      Ersätter LMA från 1 okt 2026
+    end note
+    :Information om\nmottagningsvillkor;
+    note right
+      **3 dagar** från ansökan, eller
+      inom registreringsfristen
+      (direktivet art. 5.1)
+    end note
+    :Särskilda mottagandebehov\nbedöms;
+    note right
+      **30 dagar** från ansökan
+      (direktivet art. 25.1)
+    end note
+    :Boende, dagersättning och\nområdesbegränsning;
+    note right
+      Mottagandelagen 3, 4 och 6 kap.
+      Dagersättning kräver att
+      sökanden bor på tilldelat boende
+      ---
+      Efter underrättat överförings-
+      beslut: dagersättning bara om
+      plats med fri kost inte erbjuds
+      (6:1 a)
+    end note
+    :Skolgång för barn;
+    note right
+      **2 månader** från inlämnande
+      (direktivet art. 16.2)
+    end note
+    :Tillträde till\narbetsmarknaden;
+    note right
+      **6 månader** från registrering
+      (direktivet art. 17.1, lagen 5:5)
+      Inte vid påskyndat förfarande
+    end note
+    :Mottagandet fortsätter eller\nupphör efter utfallet;
+    note right
+      Villkoren ändras med skedet.
+      Se Mottagande-noterna till höger
+      (lagen 1:3, 1:10, 1:11)
+    end note
+    stop
+  }
+split again
+
 partition "[[../domains/registration/README.md REGISTRERING]]  (5 dagar)" {
   :Ansökan registreras formellt;
   :Registreringshandling utfärdas;
@@ -71,6 +126,16 @@ partition "[[../domains/responsibility/README.md ANSVARSBEDÖMNING]]" {
   end note
   if (Ansvarig stat = denna stat?) then (Nej)
     :Överföring till annan stat;
+    note right
+      **Mottagande:** överföringsbeslut
+      räknas som avlägsnandebeslut när
+      det är slutligt eller verkställbart
+      (lagen 1:11–12)
+      Efter underrättat beslut: ingen
+      arbetsmarknadstillgång (5:5) och
+      dagersättning bara om plats med
+      fri kost inte erbjuds (6:1 a)
+    end note
   else (Ja)
   endif
 }
@@ -82,6 +147,11 @@ if (Gränsförfarande?) then (Ja)
     note right
       [[../domains/border-procedure/README.md Gränsförfarande]]
       APR art. 43–54
+    end note
+    note right
+      **Mottagande:** vid gränsen kan
+      Migrationsverket besluta om bestämd
+      plats nära yttre gränsen (lagen 3:3)
     end note
     if (Beviljat?) then (Ja)
       :Inresa tillåts;
@@ -104,13 +174,33 @@ else (Nej)
     end note
     if (Beviljat?) then (Ja)
       :Internationellt skydd\n(flyktingstatus / subsidiärt skydd);
+      note right
+        **Mottagande:** gäller till
+        uppehållstillstånd och folkbokföring,
+        eller tills personen tagits emot i
+        en kommun eller avstått (lagen 1:3)
+        Boende kräver folkbokföringsanmälan
+        (3:1). Dagersättning: 6:5 och 6:6
+        Samhällsintroduktion från 16 år (5:1)
+      end note
       stop
     else (Nej)
       :Återvändande;
+      note right
+        **Mottagande:** personen räknas som
+        avlägsnandebeslut (lagen 1:11)
+        Tilldelad plats (3:2), områdes-
+        begränsning (4:1), anmälan 3 dagar
+        i veckan från 16 år (4:6).
+        Dagersättning kräver boende (6:3)
+        och medverkan vid verkställighet (6:4)
+      end note
       stop
     endif
   }
 
 endif
+
+end split
 
 @enduml

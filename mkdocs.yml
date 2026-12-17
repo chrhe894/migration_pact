@@ -516,6 +516,21 @@ nav:
         - CAP-SOL-003 Responsibility Offset: domains/solidarity/capabilities/cap-sol-003.md
       - Krav:
         - Översikt: domains/solidarity/requirements/README.md
+    - Mottagande:
+      - domains/reception/README.md
+      - Regler:
+        - RULE-RCD-005-001: domains/reception/rules/rule-rcd-005-001.md
+        - RULE-RCD-016-001: domains/reception/rules/rule-rcd-016-001.md
+        - RULE-RCD-017-001: domains/reception/rules/rule-rcd-017-001.md
+        - RULE-RCD-025-001: domains/reception/rules/rule-rcd-025-001.md
+        - RULE-MOT-001: domains/reception/rules/rule-mot-001.md
+        - RULE-MOT-002: domains/reception/rules/rule-mot-002.md
+        - RULE-MOT-003: domains/reception/rules/rule-mot-003.md
+        - RULE-MOT-004: domains/reception/rules/rule-mot-004.md
+        - RULE-MOT-005: domains/reception/rules/rule-mot-005.md
+      - Begrepp:
+        - Mottagande: domains/reception/concepts/reception.md
+        - Mottagandekategori: domains/reception/concepts/reception-category.md
     - Kris:
       - domains/crisis/README.md
       - Artiklar:

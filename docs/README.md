@@ -113,6 +113,7 @@ Se även:
 | [Eurodac](domains/eurodac/README.md)                                 | Eurodacförordningen        | Klar   |
 | [Ansvar](domains/responsibility/README.md)                           | AMMR                       | Klar   |
 | [Solidaritet](domains/solidarity/README.md)                          | AMMR                       | Klar   |
+| [Mottagande](domains/reception/README.md)                          | Mottagandedirektivet, mottagandelagen | Ny |
 | [Kris](domains/crisis/README.md)                                     | Krishanteringsförordningen | Klar   |
 | [Återvändande vid gräns](domains/return-border-procedure/README.md)  | Förordning (EU) 2024/1349  | Klar   |
 | [Återvändande](domains/return/README.md)                             | Förordning (EU) 2026/2280  | Ny (2026-11). Tillämpas i huvudsak från 17 okt 2027 |

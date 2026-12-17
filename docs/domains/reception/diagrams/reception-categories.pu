@@ -1,0 +1,40 @@
+' ============================================================================
+' Diagram: Mottagandekategorier
+'
+' Syfte: Visar hur en person byter kategori i mottagandelagen och när
+'        mottagandet upphör.
+'
+' Källa: Mottagandelag (2026:999) 1 kap. 3–5, 9–12 §§
+'
+' Relaterade regler: RULE-MOT-001, RULE-MOT-002
+'
+' Status: Draft
+' ============================================================================
+@startuml reception-categories
+title Mottagandekategorier
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam state {
+  BackgroundColor #F8F8F8
+  BorderColor #333333
+}
+skinparam note {
+  BackgroundColor #FFF7D6
+  BorderColor #7A6A2A
+}
+[*] --> Sökande : Ansökan gjord\n(1:9)
+Sökande --> Uppehållstillstånd : Tillstånd\nbeviljas (1:10)
+Sökande --> Avlägsnandebeslut : Beslutet får\nverkställas (1:11–12)
+Uppehållstillstånd --> Avlägsnandebeslut : Avvisning eller utvisning\nfår verkställas (1:4)
+Uppehållstillstånd --> Omfattas_inte : Folkbokförd (1:3)
+Sökande --> Omfattas_inte : Lämnat Sverige\nutan tillstånd (1:3)
+Avlägsnandebeslut --> Omfattas_inte : Lämnat Sverige\nutan tillstånd (1:3)
+Omfattas_inte --> Sökande : Återvänder med\nöppen ansökan (1:5)
+Omfattas_inte --> Avlägsnandebeslut : Återvänder med lagakraftvunnet\nbeslut (1:5)
+state "Omfattas inte" as Omfattas_inte
+note right of Uppehållstillstånd
+  Gäller till folkbokföring, eller
+  till mottagen i kommun eller
+  avböjd anvisning (1:3 andra st.)
+end note
+@enduml

@@ -1,0 +1,52 @@
+
+@startuml
+
+skinparam shadowing false
+
+| Screening |
+start
+:Ta ställning
+om screening;
+:Screening om
+tillstånd inkommit;
+:Om Screening BUV;
+:Screeningprocessen;
+:Fördelning av Ärende;
+:Boende under screening;
+detach
+:Ej screening;
+| Initialprocess |
+:Registrera ans INS;
+| INS Grundprocess |
+if (Efterföljande ansökan) then (Yes)
+  :Hantera Efterföljande;
+else (No)
+  :Hantera ansökan om
+  internationellt skydd;
+endif
+  if (Överklagande) then (Yes)
+    :Hantera Överklagande;
+  else (No)
+    if (AMMR) then (Yes)
+      :Hantera ÖVERT-UT/IN;
+      :Hantera ÅTERT-UT/IN;
+    else (No)
+      |Reformerat Mottagningssystem|
+      if (Sårbarhet) then (Yes)
+        :Hantera Sårbarhet;
+      else (No) 
+        if (BUV) then (Yes)
+          :BUV Mottagning;
+        else (No)
+          if (Förvar) then (Yes)
+            :Hantera Förvar;
+          else (No)
+            if (Uppsikt) then (Yes)
+              :Hantera Uppsikt;
+            else
+endif
+
+:Next activity;
+stop
+
+@enduml

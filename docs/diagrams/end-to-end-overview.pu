@@ -13,7 +13,9 @@
 '   RULE-APR-027-004, RULE-APR-028-002, RULE-APR-029-001,
 '   RULE-APR-029-002, RULE-AMMR-024-001, RULE-AMMR-038-001,
 '   RULE-AMMR-046-001, RULE-APR-043-001, RULE-APR-051-001,
-'   RULE-APR-038-001, RULE-APR-034-001
+'   RULE-APR-038-001, RULE-APR-034-001,
+'   RULE-RCD-005-001, RULE-RCD-016-001, RULE-RCD-017-001,
+'   RULE-RCD-025-001, RULE-MOT-001 till RULE-MOT-005
 '
 ' Status: Draft
 ' ============================================================================
@@ -67,7 +69,38 @@ if (Asylansökan gjord?) then (Nej)
   stop
 else (Ja)
 endif
-
+split
+  partition "**[[../domains/reception/README.md MOTTAGANDE]]** (parallellt)" {
+    :Ansökan har gjorts\n→ mottagandet börjar;
+    :[[../domains/reception/rules/rule-rcd-005-001.md Information om\nmottagningsvillkor]];
+    note right
+      [[../domains/reception/rules/rule-rcd-005-001.md RULE-RCD-005-001]]
+      **3 dagar** från ansökan gjord
+    end note
+    :[[../domains/reception/rules/rule-rcd-025-001.md Särskilda\nmottagandebehov bedöms]];
+    note right
+      [[../domains/reception/rules/rule-rcd-025-001.md RULE-RCD-025-001]]
+      **30 dagar** från ansökan gjord
+    end note
+    :[[../domains/reception/rules/rule-mot-005.md Boende, dagersättning\noch områdesbegränsning]];
+    note right
+      [[../domains/reception/rules/rule-mot-005.md RULE-MOT-005]]
+      Villkoren beror på kategori
+    end note
+    :[[../domains/reception/rules/rule-rcd-016-001.md Skolgång för barn]];
+    note right
+      [[../domains/reception/rules/rule-rcd-016-001.md RULE-RCD-016-001]]
+      **2 månader** från inlämnande
+    end note
+    :[[../domains/reception/rules/rule-rcd-017-001.md Tillträde till\narbetsmarknaden]];
+    note right
+      [[../domains/reception/rules/rule-rcd-017-001.md RULE-RCD-017-001]]
+      **6 månader** från registrering
+    end note
+    :[[../domains/reception/rules/rule-mot-002.md Mottagandet fortsätter eller\nupphör efter utfallet]];
+    stop
+  }
+split again
 partition "**REGISTRATION** (5 dagar)" {
   :[[../domains/registration/rules/rule-apr-027-001.md Registrera ansökan]];
   note right
@@ -120,6 +153,10 @@ partition "**ANSVARSBEDÖMNING**" {
     end note
     :Överföring (6 mån);
     note right
+      Mottagande:
+      [[../domains/reception/rules/rule-mot-004.md RULE-MOT-004]]
+    end note
+    note right
       Om ej i tid →
       ansvaret övergår till
       överförande stat
@@ -133,6 +170,10 @@ if (Gränsförfarande? (art. 43/45)) then (Ja)
 
   partition "**GRÄNSFÖRFARANDE** (12 veckor)" {
     :[[../domains/border-procedure/rules/rule-apr-043-001.md Prövning vid gränsen]];
+    note right
+      Mottagande:
+      [[../domains/reception/rules/rule-mot-003.md RULE-MOT-003]]
+    end note
     note right
       [[../domains/border-procedure/rules/rule-apr-043-001.md RULE-APR-043-001]]
       **12 veckor**
@@ -176,13 +217,21 @@ else (Nej)
     end note
     if (Beviljat?) then (Ja)
       :Internationellt skydd;
+      note right
+        Mottagande:
+        [[../domains/reception/rules/rule-mot-002.md RULE-MOT-002]]
+      end note
       stop
     else (Nej)
       :Återvändandedirektivet;
+      note right
+        Mottagande:
+        [[../domains/reception/rules/rule-mot-001.md RULE-MOT-001]]
+      end note
       stop
     endif
   }
 
 endif
-
+end split
 @enduml
