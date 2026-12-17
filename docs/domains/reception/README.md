@@ -20,7 +20,7 @@ Mottagandet fortsätter efter utfallet. Villkoren ändras när personen byter ka
 ## Kategorier
 <object type="image/svg+xml" data="diagrams/reception-categories.svg" width="100%"></object>
 
-Källa: [`reception-categories.pu`](diagrams/reception-categories.pu)
+[Öppna diagrammet i egen flik](diagrams/reception-categories.svg){target=_blank} (zooma för att se hela) · Källa: [`reception-categories.pu`](diagrams/reception-categories.pu)
 
 | Kategori | Paragraf | Anmärkning |
 |----------|----------|------------|

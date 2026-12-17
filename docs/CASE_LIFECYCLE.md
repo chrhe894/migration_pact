@@ -12,7 +12,7 @@ Det fungerar som primär navigationshjälp för nya läsare.
 
 <object type="image/svg+xml" data="diagrams/case-lifecycle.svg" width="100%"></object>
 
-Källa: [`case-lifecycle.pu`](diagrams/case-lifecycle.pu)
+[Öppna diagrammet i egen flik](diagrams/case-lifecycle.svg){target=_blank} (zooma för att se hela) · Källa: [`case-lifecycle.pu`](diagrams/case-lifecycle.pu)
 
 > Förenklad vy — klicka på en domän för att navigera dit.
 >
@@ -90,6 +90,6 @@ Ensamkommande barn och tillfälligt skydd är egna kategorier (1:7, 1:8) och fö
 
 <object type="image/svg+xml" data="diagrams/end-to-end-overview.svg" width="100%"></object>
 
-Källa: [`end-to-end-overview.pu`](diagrams/end-to-end-overview.pu)
+[Öppna diagrammet i egen flik](diagrams/end-to-end-overview.svg){target=_blank} (zooma för att se hela) · Källa: [`end-to-end-overview.pu`](diagrams/end-to-end-overview.pu)
 
 > Visar exakta regler, tidsfrister och undantag per steg. Klicka på en regel för att gå till regelkortet.
