@@ -45,14 +45,14 @@ Källa: [`relocation.pu`](../diagrams/relocation.pu)
 
 Fristerna ligger hos olika stater. Kolumnen *Vem* visar vilket flöde som äger fristen.
 
-| Steg | Vem | Frist | Startar | Fristtyp | Källa |
-|------|-----|-------|---------|----------|-------|
-| Översända uppgifter | UT | Så snart som möjligt | — | — | [art. 67.7](../articles/ammr-067.md) |
-| **Besked** (bekräftelse eller hot) | IN | **1 vecka** (undantagsvis högst 2, uppskjutande meddelas inom 1 v). Tystnad = bekräftelse | Mottagandet av informationen | Svarsfrist | [art. 67.9](../articles/ammr-067.md) |
-| **Överföringsbeslut** | UT | **1 vecka** | Bekräftelsen | Motsvarar [ATB](../../../shared/time-limits/concepts/fristtyp-accept-till-beslut.md) | [art. 67.10](../articles/ammr-067.md) |
-| Underrättelse till personen | UT | Senast **2 dagar** (sökande) / **1 vecka** (skyddade) före överföring | Räknas baklänges | — | [art. 67.10](../articles/ammr-067.md) |
-| **Överföring verkställd** | UT | **4 veckor**. Kan frysas vid suspensiv verkan (art. 43.3) | Bekräftelsen (eller slutligt beslut) | [ATÖ](../../../shared/time-limits/concepts/fristtyp-accept-till-overforing.md) | [art. 67.11](../articles/ammr-067.md) |
-| Underrätta om ankomst / utebliven ankomst | IN | Ingen frist angiven | — | — | [art. 68.1](../articles/ammr-068.md) |
+| Steg | Vem | Frist | Startar | Källa |
+|------|-----|-------|---------|-------|
+| Översända uppgifter | UT | Så snart som möjligt | — | [art. 67.7](../articles/ammr-067.md) |
+| **Besked** (bekräftelse eller hot) | IN | **1 vecka** (undantagsvis högst 2, uppskjutande meddelas inom 1 v). Tystnad = bekräftelse | Mottagandet av informationen | [art. 67.9](../articles/ammr-067.md) |
+| **Överföringsbeslut** | UT | **1 vecka** | Bekräftelsen | [art. 67.10](../articles/ammr-067.md) |
+| Underrättelse till personen | UT | Senast **2 dagar** (sökande) / **1 vecka** (skyddade) före överföring | Räknas baklänges | [art. 67.10](../articles/ammr-067.md) |
+| **Överföring verkställd** | UT | **4 veckor**. Kan frysas vid suspensiv verkan (art. 43.3) | Bekräftelsen (eller slutligt beslut) | [art. 67.11](../articles/ammr-067.md) |
+| Underrätta om ankomst / utebliven ankomst | IN | Ingen frist angiven | — | [art. 68.1](../articles/ammr-068.md) |
 
 ---
 
@@ -75,7 +75,7 @@ Vid omfördelning ska medlemsstaterna i första hand överväga omfördelning av
 
 ## Separat spår — ansvarskompensation
 
-Ansvarskompensation ([art. 63](../articles/ammr-063.md)) är ett **eget alternativ** till omfördelning, inte en följd av en säkerhetsvägran. Den bidragande staten tar ansvar för att pröva ansökningar som den gynnade staten är ansvarig för. Ingen person flyttas, så fristerna för överföringsbeslut och överföring (art. 67.10–67.11, [ATB](../../../shared/time-limits/concepts/fristtyp-accept-till-beslut.md), [ATÖ](../../../shared/time-limits/concepts/fristtyp-accept-till-overforing.md)) gäller inte.
+Ansvarskompensation ([art. 63](../articles/ammr-063.md)) är ett **eget alternativ** till omfördelning, inte en följd av en säkerhetsvägran. Den bidragande staten tar ansvar för att pröva ansökningar som den gynnade staten är ansvarig för. Ingen person flyttas, så fristerna för överföringsbeslut och överföring (art. 67.10–67.11) gäller inte.
 
 Det finns två spår, och de har olika utlösare och frister.
 

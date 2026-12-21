@@ -61,7 +61,7 @@ När 2-veckorsfristen löper ut avslutas omprövningen. Uteblivet svar = **inte*
 
 Missad överföringsfrist = **ansvaret övergår** till Sverige (den överförande staten).
 
-> Steg 2 och 3 är instanser av fristtypen [Accept till beslut (ATB)](../../../shared/time-limits/concepts/fristtyp-accept-till-beslut.md): båda startar vid accept (bekräftelse) — 2 v till beslut, 6 mån till verkställighet.
+> Steg 2 och 3 startar båda vid accept (bekräftelse): 2 v till beslut, 6 mån till verkställighet.
 
 ---
 

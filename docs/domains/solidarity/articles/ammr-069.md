@@ -9,9 +9,11 @@ tags:
 AMMR artikel 69
 ## Rubrik
 Förfarande för ansvarskompensationer enligt artikel 63.1 och 63.2
+
 ---
 ## Sammanfattning
 Förfarandet för det **frivilliga** spåret av ansvarskompensation: framställan, svar inom 30 dagar och identifiering av ansökningarna. Det obligatoriska spåret i [art. 63.3–63.5](ammr-063.md) följer inte den här artikeln.
+
 ---
 ## Innehåll
 
@@ -28,6 +30,7 @@ Förfarandet används också vid kris ([krisförordningen art. 9.3](../../crisis
 ---
 ## Härledda regler
 - [RULE-AMMR-063-002](../rules/rule-ammr-063-002.md) — Frivillig ansvarskompensation
+
 ---
 ## Relaterade artiklar
 - [AMMR artikel 63](ammr-063.md) — Ansvarskompensationer

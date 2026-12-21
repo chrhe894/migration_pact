@@ -4,7 +4,6 @@ tags:
   - regel
   - genomförandeförordning
   - överföring
-  - TGÖ
   - flagga
 ---
 
@@ -52,7 +51,7 @@ Den sista inställelse-/ankomstdagen har passerat utan att den mottagande staten
 
 ## Kommentar
 
-Detta är en del av fristtypen [TGÖ](../../../shared/time-limits/concepts/fristtyp-transfer-genomforande-overforing.md) och fungerar som en **statusflagga** i flaggmönstret: ett villkor (tystnad i 7 dagar) sätter en status (genomförd) med rättsföljd. Se [shared/flags](../../../shared/flags/README.md).
+Regeln fungerar som en **statusflagga** i flaggmönstret: ett villkor (tystnad i 7 dagar) sätter en status (genomförd) med rättsföljd. Se [shared/flags](../../../shared/flags/README.md).
 
 Presumtionen involverar den mottagande staten (vars uteblivna återkoppling utlöser den) men slutsatsen dras av den överförande staten.
 
@@ -61,7 +60,7 @@ Presumtionen involverar den mottagande staten (vars uteblivna återkoppling utl�
 ## Relaterade regler
 
 - [RULE-AMMR-IMPL-022-001](rule-ammr-impl-022-001.md) — Förhandsavisering och koordinering av överföring
-- [RULE-AMMR-046-001](rule-ammr-046-001.md) — Yttre överföringsfrist (ATÖ)
+- [RULE-AMMR-046-001](rule-ammr-046-001.md) — Yttre överföringsfrist
 
 ---
 

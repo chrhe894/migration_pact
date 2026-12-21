@@ -62,6 +62,5 @@ Rollerna beskrivs som två flöden: [Omfördelning UT](../processes/relocation-o
 
 ---
 
-## Fristtyp
-
-Överföringsfristen i punkt 11 (fyra veckor från bekräftelsen) är en instans av fristtypen [Accept till överföring (ATÖ)](../../../shared/time-limits/concepts/fristtyp-accept-till-overforing.md).
+## Överföringsfrist
+Överföringsfristen i punkt 11 är fyra veckor från bekräftelsen.

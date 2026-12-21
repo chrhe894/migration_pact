@@ -55,7 +55,7 @@ Sökanden är inte ett ensamkommande barn. Den gynnade staten är ansvarig enlig
 ## Rättsverkan
 
 - Den bidragande staten blir ansvarig för de identifierade ansökningarna och anger det i Eurodac (art. 16.3 i förordning 2024/1358).
-- Ingen fysisk överföring sker. Fristerna för överföringsbeslut och överföring ([ATB](../../../shared/time-limits/concepts/fristtyp-accept-till-beslut.md), [ATÖ](../../../shared/time-limits/concepts/fristtyp-accept-till-overforing.md)) gäller inte.
+- Ingen fysisk överföring sker. Fristerna för överföringsbeslut och överföring (art. 67.10–67.11) gäller inte.
 - Skyldigheten uppstår inte av sig själv. Enligt 63.5 krävs en begäran från den gynnade staten. För 63.3–63.4 anger artikeln inget förfarande.
 
 ---

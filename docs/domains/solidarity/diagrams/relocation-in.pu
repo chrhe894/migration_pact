@@ -108,9 +108,6 @@ partition "Överföring (den gynnade staten, se UT-flödet)" {
   :Den gynnade staten beslutar (1 v)\noch verkställer överföringen (4 v);
   note right
     Se [[../processes/relocation-out.md Omfördelning UT]]
-    Fristtyper:
-    [[../../../shared/time-limits/concepts/fristtyp-accept-till-beslut.md ATB]],
-    [[../../../shared/time-limits/concepts/fristtyp-accept-till-overforing.md ATÖ]]
   end note
 }
 

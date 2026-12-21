@@ -81,13 +81,13 @@ Omfördelning kräver personens skriftliga samtycke. Vid verkställd överförin
 
 ## Tidsfrister
 
-| Steg | Frist | Startar | Fristtyp | Källa |
-|------|-------|---------|----------|-------|
-| Översända uppgifter | Så snart som möjligt | — | — | [art. 67.7](../articles/ammr-067.md) |
-| **Beslut om överföring** | **1 vecka** | Omfördelningsmedlemsstatens bekräftelse | Motsvarar [ATB](../../../shared/time-limits/concepts/fristtyp-accept-till-beslut.md) | [art. 67.10](../articles/ammr-067.md) |
-| **Underrättelse till personen** | Utan dröjsmål, senast **2 dagar** före överföring (sökande) / **1 vecka** före (skyddade) | Räknas **baklänges** från överföringen | — | [art. 67.10](../articles/ammr-067.md) |
-| **Verkställd överföring** | **4 veckor** | Bekräftelsen, eller det slutliga beslutet vid överklagande med suspensiv verkan | [ATÖ](../../../shared/time-limits/concepts/fristtyp-accept-till-overforing.md) | [art. 67.11](../articles/ammr-067.md) |
-| Koordinering av genomförandet | Se TGÖ | Efter överföringsbeslutet | [TGÖ](../../../shared/time-limits/concepts/fristtyp-transfer-genomforande-overforing.md) | Genomförandeförordning 2025/2055 |
+| Steg | Frist | Startar | Källa |
+|------|-------|---------|-------|
+| Översända uppgifter | Så snart som möjligt | — | [art. 67.7](../articles/ammr-067.md) |
+| **Beslut om överföring** | **1 vecka** | Omfördelningsmedlemsstatens bekräftelse | [art. 67.10](../articles/ammr-067.md) |
+| **Underrättelse till personen** | Utan dröjsmål, senast **2 dagar** före överföring (sökande) / **1 vecka** före (skyddade) | Räknas **baklänges** från överföringen | [art. 67.10](../articles/ammr-067.md) |
+| **Verkställd överföring** | **4 veckor** | Bekräftelsen, eller det slutliga beslutet vid överklagande med suspensiv verkan | [art. 67.11](../articles/ammr-067.md) |
+| Koordinering av genomförandet | Se [RULE-AMMR-IMPL-022-001](../../responsibility/rules/rule-ammr-impl-022-001.md) | Efter överföringsbeslutet | Genomförandeförordning 2025/2055 |
 
 Underrättelsen om överföringen är en varseltid, inte en frist att utföra något *inom*, och ingår därför inte i den allmänna regeln om minst två arbetsdagar (se [Tidsfrister](../../../shared/time-limits/README.md)).
 
@@ -134,4 +134,3 @@ Art. 67 och 68 anger inte uttryckligen vad som händer om fyraveckorsfristen öv
 
 - [Omfördelning IN](relocation-in.md)
 - [Omfördelning (översikt)](relocation.md)
-- [Fristtyp ATÖ](../../../shared/time-limits/concepts/fristtyp-accept-till-overforing.md)

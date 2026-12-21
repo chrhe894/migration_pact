@@ -9,9 +9,11 @@ tags:
 Krishanteringsförordningen artikel 9
 ## Rubrik
 Ansvarskompensationer
+
 ---
 ## Sammanfattning
 Vid kris blir ansvarskompensation obligatorisk när omfördelningarna inte räcker, upp till 100 % av behoven och vid behov utöver den rättvisa andelen. Det frivilliga spåret enligt AMMR art. 69 finns kvar. En stat som tagit mer än sin andel får sätta ned framtida bidrag.
+
 ---
 ## Innehåll
 
@@ -58,6 +60,7 @@ Staten underrättar kommissionen om antalet och den nedsättning den avser att g
 ---
 ## Härledda regler
 - [RULE-CRI-009-001](../rules/rule-cri-009-001.md) — Obligatorisk ansvarskompensation vid kris
+
 ---
 ## Relaterade artiklar
 - [AMMR artikel 63](../../solidarity/articles/ammr-063.md) — Ansvarskompensationer

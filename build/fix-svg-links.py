@@ -11,8 +11,10 @@ for root, dirs, files in os.walk(site_dir):
             path = os.path.join(root, f)
             with open(path, 'r', encoding='utf-8') as fh:
                 content = fh.read()
+            # README.md is built as index.html (README.html does not exist)
+            new_content = re.sub(r'(href="[^"#]*?)README\.md(#[^"]*)?"', r'\1index.html\2"', content)
             # Replace .md" with .html" in href attributes
-            new_content = re.sub(r'(href="[^"]*?)\.md"', r'\1.html"', content)
+            new_content = re.sub(r'(href="[^"]*?)\.md(#[^"]*)?"', r'\1.html\2"', new_content)
             if new_content != content:
                 with open(path, 'w', encoding='utf-8') as fh:
                     fh.write(new_content)

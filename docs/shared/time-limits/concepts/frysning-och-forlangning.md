@@ -84,16 +84,16 @@ Accept → (frist börjar) → Överklagande + suspensiv verkan → … → Slut
 
 ### Frister som fryses
 
-| Domän | Frist | Ny startpunkt | Fristtyp | Rättslig grund | Regel / process |
-|-------|-------|---------------|----------|----------------|-----------------|
-| Ansvar | Överföring **6 månader** | Det slutliga beslutet om överklagandet | [ATÖ](fristtyp-accept-till-overforing.md) | [AMMR art. 46.1](../../../domains/responsibility/articles/ammr-046.md) | [RULE-AMMR-046-001](../../../domains/responsibility/rules/rule-ammr-046-001.md), [PROC-RES-001](../../../domains/responsibility/processes/determine-responsible-member-state.md) |
-| Ansvar | Överföring vid förvar **5 veckor** | Den dag överklagandet inte längre har suspensiv verkan | ATÖ (förvar) | [AMMR art. 45.3 b](../../../domains/responsibility/articles/ammr-045.md) | [RULE-AMMR-045-002](../../../domains/responsibility/rules/rule-ammr-045-002.md) |
-| Solidaritet | Överföring vid omfördelning **4 veckor** | Det slutliga beslutet om överklagandet | ATÖ (omfördelning) | [AMMR art. 67.11](../../../domains/solidarity/articles/ammr-067.md) | [RULE-AMMR-067-001](../../../domains/solidarity/rules/rule-ammr-067-001.md), [PROC-SOL-002](../../../domains/solidarity/processes/relocation-out.md) |
-| Kris | Överföring vid kris **1 år** | Det slutliga beslutet om överklagandet | ATÖ (kris) | [Kris art. 12.2 d](../../../domains/crisis/articles/crisis-012.md) | [RULE-CRI-012-001](../../../domains/crisis/rules/rule-cri-012-001.md) |
+| Domän | Frist | Ny startpunkt | Rättslig grund | Regel / process |
+|-------|-------|---------------|----------------|-----------------|
+| Ansvar | Överföring **6 månader** | Det slutliga beslutet om överklagandet | [AMMR art. 46.1](../../../domains/responsibility/articles/ammr-046.md) | [RULE-AMMR-046-001](../../../domains/responsibility/rules/rule-ammr-046-001.md), [PROC-RES-001](../../../domains/responsibility/processes/determine-responsible-member-state.md) |
+| Ansvar | Överföring vid förvar **5 veckor** | Den dag överklagandet inte längre har suspensiv verkan | [AMMR art. 45.3 b](../../../domains/responsibility/articles/ammr-045.md) | [RULE-AMMR-045-002](../../../domains/responsibility/rules/rule-ammr-045-002.md) |
+| Solidaritet | Överföring vid omfördelning **4 veckor** | Det slutliga beslutet om överklagandet | [AMMR art. 67.11](../../../domains/solidarity/articles/ammr-067.md) | [RULE-AMMR-067-001](../../../domains/solidarity/rules/rule-ammr-067-001.md), [PROC-SOL-002](../../../domains/solidarity/processes/relocation-out.md) |
+| Kris | Överföring vid kris **1 år** | Det slutliga beslutet om överklagandet | [Kris art. 12.2 d](../../../domains/crisis/articles/crisis-012.md) | [RULE-CRI-012-001](../../../domains/crisis/rules/rule-cri-012-001.md) |
 
 > **Gränsförfarandet för återvändande fryses inte.** Tolvveckorsperioden börjar först den dag personen inte längre har rätt att stanna kvar ([Return art. 4.2](../../../domains/return-border-procedure/articles/return-004.md)). Ett överklagande med rätt att stanna kvar ([APR art. 68](../../../domains/asylum-procedure/articles/apr-068.md)) skjuter alltså upp starten. Det pausar inte en löpande frist.
 
-> **Beslutsfristen fryses inte.** Fristen för överföringsbeslut ([ATB](fristtyp-accept-till-beslut.md), AMMR art. 42.1) löper innan något överklagande kan göras. Det är verkställigheten (ATÖ) som får ny startpunkt.
+> **Beslutsfristen fryses inte.** Fristen för överföringsbeslut (AMMR art. 42.1) löper innan något överklagande kan göras. Det är verkställigheten som får ny startpunkt.
 
 > **Asylbeslut:** att ett **beslut om återvändande** automatiskt upphävs medan sökanden har rätt att stanna kvar ([APR art. 68.1](../../../domains/asylum-procedure/articles/apr-068.md)) är en frysning av beslutets verkan, inte av en tidsfrist.
 
@@ -285,8 +285,6 @@ Tidsfristerna kan **aldrig** förlängas obegränsat. Varje förlängningsgrund 
 ## Se även
 
 - [Tidsfrister — översikt](../README.md)
-- [Fristtyp ATÖ](fristtyp-accept-till-overforing.md) — Överföringsfristen och dess förlängningar
-- [Fristtyp ATB](fristtyp-accept-till-beslut.md) — Beslutsfristen, som inte fryses
 - [Uppsikt](uppsikt.md) — Tidsfrister kopplade till uppsikt
 - [Konsekvens vid överskriden frist](konsekvens-vid-overskriden-frist.md) — Vad som händer när en frist passeras
 - [Obestämda tidsangivelser](obestamda-tidsangivelser.md) — "Så snart som möjligt", "utan dröjsmål" och liknande

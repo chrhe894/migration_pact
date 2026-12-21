@@ -46,6 +46,6 @@ Artikeln ålägger den överförande staten att före överföringen skicka de u
 
 ---
 
-## Används i fristtyp
+## Används i
 
-Punkt 2 a (omedelbara åtgärder för särskilda behov) är grunden för den förstärkta framförhållningen på **minst 21 dagar** i fristtypen [TGÖ](../../../shared/time-limits/concepts/fristtyp-transfer-genomforande-overforing.md), se [RULE-AMMR-IMPL-022-001](../rules/rule-ammr-impl-022-001.md).
+Punkt 2 a (omedelbara åtgärder för särskilda behov) är grunden för den förstärkta framförhållningen på **minst 21 dagar** vid förhandsavisering av överföring, se [RULE-AMMR-IMPL-022-001](../rules/rule-ammr-impl-022-001.md).

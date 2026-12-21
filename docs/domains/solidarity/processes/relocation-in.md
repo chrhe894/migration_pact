@@ -86,7 +86,7 @@ En omfördelad sökande kan hänvisas till gränsförfarande i omfördelningsmed
 | Underlåtenhet att agera | Räknas som **bekräftelse** | Fristens utgång | [art. 67.9](../articles/ammr-067.md) |
 | Underrättelse om ankomst eller utebliven ankomst | Ingen frist angiven. Avser "den fastställda tidsfristen" | — | [art. 68.1](../articles/ammr-068.md) |
 
-Besked-fristen startar vid **mottagandet av begäran**, inte vid en accept, och är därför inte en instans av ATB, ATÖ, TNO eller TGÖ. De efterföljande stegen (beslut 1 vecka, överföring 4 veckor) ligger hos den gynnade staten, se [Omfördelning UT](relocation-out.md) och [fristtyperna](../../../shared/time-limits/README.md).
+Besked-fristen startar vid **mottagandet av begäran**, inte vid en accept, och är därför inte kopplad till en accept. De efterföljande stegen (beslut 1 vecka, överföring 4 veckor) ligger hos den gynnade staten, se [Omfördelning UT](relocation-out.md) och [Tidsfrister](../../../shared/time-limits/README.md).
 
 ### Koppling till statistik
 

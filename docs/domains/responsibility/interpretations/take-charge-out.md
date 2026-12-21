@@ -65,7 +65,7 @@ Beslutet ska fattas och meddelas personen senast **2 veckor** efter godtagande/b
 
 Missad överföringsfrist = **ansvaret övergår** till Sverige (den överförande staten).
 
-> Steg 3 och 4 är instanser av fristtypen [Accept till beslut (ATB)](../../../shared/time-limits/concepts/fristtyp-accept-till-beslut.md): båda startar vid accept (godtagande/bekräftelse) — 2 v till beslut, 6 mån till verkställighet.
+> Steg 3 och 4 startar båda vid accept (godtagande/bekräftelse): 2 v till beslut, 6 mån till verkställighet.
 
 ---
 
