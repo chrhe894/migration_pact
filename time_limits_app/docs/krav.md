@@ -187,6 +187,8 @@ Uppföljning och rapportering till EU sköts av en annan programvara. Den fråga
 | STA-12 | Export till ett datalager, och index i PostgreSQL för stora mängder. | Bör | — |
 
 ## 9. Tjänst och API
+> Arkitekturen är ändrad till händelser via Eventströmmar. Se [avsnitt 9b](#9b-integration-med-eventstrommar-ny-arkitektur). Kraven nedan gäller tills de nya är prövade.
+
 
 Motorn körs som en tjänst som flera system anropar. Tjänstelagret (`service.py`) är byggt. HTTP-API:et är nästa steg. Design: [design.md, avsnitt 10](design.md).
 
@@ -206,6 +208,46 @@ Motorn körs som en tjänst som flera system anropar. Tjänstelagret (`service.p
 | API-12 | Avvisade åtgärder ger felkod 409 med orsaken från motorn. | Ska | Inte byggt (motorn ger orsaken) |
 | API-13 | Ett ärende kan ha externa id från flera system. | Bör | Byggt i tjänstelagret |
 | API-14 | Tjänsten sparar inga personuppgifter utöver det processerna kräver. Gallring av loggen beslutas. | Ska | Gallring inte beslutad |
+
+## 9b. Integration med Eventströmmar (ny arkitektur)
+Arkitekturen är ändrad: handläggningsstöd skickar händelser till Eventströmmar, och Tidsfrist-service prenumererar på dem. Skiss: [arkitektur.pu](diagrams/arkitektur.pu). Avsnitt 9 beskriver det tidigare upplägget med REST-anrop från varje klient. Kraven i avsnitt 9 ligger kvar tills de nya är prövade. Tabellen längst ned visar vilket krav som ersätts av vilket.
+Detaljerna i händelseformatet är inte beslutade. Krav som hänger på dem har status *Öppen*.
+| ID | Krav | Nivå | Status |
+|----|------|------|--------|
+| INT-01 | Tidsfrist-service tar emot händelser genom en prenumeration på Eventströmmar. Ett handläggningsstöd som skapar en händelse behöver inte känna till tidsfristtjänsten. | Ska | Inte byggt |
+| INT-02 | Händelsen har ett eget format som specas separat. Det innehåller minst: ett unikt händelse-id, händelsetyp, avsändande system, tid då det inträffade, `dossId` och/eller `ärendeId` samt egenskaper för tidsfristen. | Ska | Öppen: formatet är inte specat |
+| INT-03 | Handläggningsstödet anger vad som har hänt. Tidsfrist-service tolkar händelsen till det motorn ska göra (skapa frist, registrera händelse, lägga på åtgärdsattribut, skapa tillfällig frist). Tolkningen konfigureras per händelsetyp. | Ska | Förslag, inte beslutat |
+| INT-04 | Samma händelse kan levereras mer än en gång utan att något sker två gånger. Händelse-id är idempotensnyckel. Samma id med ett annat innehåll avvisas och registreras som fel. | Ska | Inte byggt (motsvarande finns för kommandon) |
+| INT-05 | Händelser för samma dossier eller ärende behandlas ett i taget. Ordningen vid leverans antas inte vara den ordning sakerna inträffade. Beräkningen följer tiden då det inträffade, och ärendet räknas om när en äldre händelse kommer. | Ska | Inte byggt. Skärper API-09 från Bör till Ska |
+| INT-06 | En frist kan höra till ett `dossId` (en person), ett `ärendeId` eller båda. Frister kan sökas på vardera. | Ska | Inte byggt. Ersätter delvis API-13 |
+| INT-07 | En händelse som inte kan behandlas (okänd typ, saknade fält, okänt ärende, avvisad åtgärd, annat innehåll med samma id) stoppar inte övriga händelser. Den sparas med orsak och visas som upptäckt fel. | Ska | Inte byggt. Ersätter API-12 |
+| INT-08 | Varningar, följder och återkallade följder skickas till de handläggningsstöd som berörs. Utskick sker minst en gång, med id, och försöker igen vid fel. Vilka system som får vilka meddelanden ställs in i konfigurationen. | Ska | Delvis: outbox och prenumerationer finns. Ersätter API-10 |
+| INT-09 | Behörigheten styr vilka avsändande system som får skicka vilka händelsetyper, och vilka som får ta emot vilka meddelanden. | Ska | Delvis: `clients.yaml` finns. Behåller API-03 |
+| INT-10 | System som skriver direkt i databasen (SYG, Screening yttre gräns) skriver i samma transaktionsregler som en händelse. Skrivningen ger samma loggpost och samma kontroll. Startdatum för viljeyttring krävs. | Ska | Öppen: vem som äger kontrollen är inte avgjort |
+| INT-11 | Handläggare kan se frister per ärende, per dossier och inne i en handläggningsprocess. Det kräver synkrona läsfrågor i tillägg till strömmarna. | Ska | Inte byggt. Ersätter API-01 för läsning |
+| INT-12 | Gammalt och nytt ärendehanteringssystem arbetar parallellt under en övergångsperiod. Båda skickar händelser i samma format, med avsändande system angivet. Ett ärende kan få händelser från båda och visas på ett sätt. | Ska | Öppen: id-koppling mellan systemen är inte beslutad |
+| INT-13 | Tidsfrist-applikationen visar när krisberedskap är initierad och när trycket är högt. | Bör | Öppen: definition och utlösare saknas |
+| INT-14 | Tidsfrist-applikationen har en översikt och hälsostatus (läget nu, fel, eftersläpning). Statistikkraven i avsnitt 8d gäller. | Ska | Delvis: statistik finns |
+| INT-15 | Tidsfrist-service kan anropa en processmotor (Camunda). | Kan | Öppen: ej beslutat |
+| INT-16 | Tjänsten äger klockan (API-05). En schemaläggare ger varningar och skapar följder utan att någon skickar en händelse. | Ska | Behåller API-05 |
+
+### Vilka krav i avsnitt 9 som påverkas
+| Krav i avsnitt 9 | Läge | Nytt krav |
+|------------------|------|-----------|
+| API-01 REST-API | Gäller bara läsning | INT-01, INT-11 |
+| API-02 Autentisering | Flyttas till strömnivån | INT-09 |
+| API-03 Behörighet | Oförändrat | INT-09 |
+| API-04 Tidszon | Oförändrat | — |
+| API-05 Klockan | Oförändrat | INT-16 |
+| API-06 Ett i taget | Omformulerat | INT-05 |
+| API-07 Idempotens | Omformulerat | INT-04 |
+| API-08 Oföränderlig logg | Oförändrat | — |
+| API-09 Bakdaterade händelser | Skärps | INT-05 |
+| API-10 Prenumerationer | Omformulerat | INT-08 |
+| API-11 Konfigurationsändringar | Oförändrat | — |
+| API-12 Avvisade åtgärder | Omformulerat | INT-07 |
+| API-13 Externa id | Omformulerat | INT-06, INT-12 |
+| API-14 Personuppgifter | Oförändrat | — |
 
 ## 10. Avgränsning
 

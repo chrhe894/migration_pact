@@ -19,7 +19,7 @@ Ett testfall körs i ett eller två **lägen**:
 
 Tider utan klockslag betyder kl. 12:00. Ett tidssteg flyttar klockan och behandlar varningar och utgångar fram till tiden. I tjänsteläget sparas det som ett `advance`-kommando. Ett tidssteg med `tick` anropar i stället schemaläggarens `tick`, som bara flyttar klockan om något är på tur.
 
-Antal: 33 testfall och exempel, 106 Ska-krav, 6 Bör-krav.
+Antal: 33 testfall och exempel, 120 Ska-krav, 7 Bör-krav.
 
 ---
 
@@ -139,6 +139,21 @@ Antal: 33 testfall och exempel, 106 Ska-krav, 6 Bör-krav.
 | API-12 | Ska | Avvisade åtgärder ger felkod 409 med orsaken från motorn. | — | inte byggt |
 | API-13 | Bör | Ett ärende kan ha externa id från flera system. | [TC-CLI-01](#tc-cli-01-konfiguration-ramverksfilen-och-kommandoraden) |  |
 | API-14 | Ska | Tjänsten sparar inga personuppgifter utöver det processerna kräver. Gallring av loggen be… | — | utanför appen |
+| INT-01 | Ska | Tidsfrist-service tar emot händelser genom en prenumeration på Eventströmmar. Ett handläg… | — | inte byggt |
+| INT-02 | Ska | Händelsen har ett eget format som specas separat. Det innehåller minst: ett unikt händels… | — | inte byggt |
+| INT-03 | Ska | Handläggningsstödet anger vad som har hänt. Tidsfrist-service tolkar händelsen till det m… | — | inte byggt |
+| INT-04 | Ska | Samma händelse kan levereras mer än en gång utan att något sker två gånger. Händelse-id ä… | — | inte byggt |
+| INT-05 | Ska | Händelser för samma dossier eller ärende behandlas ett i taget. Ordningen vid leverans an… | — | inte byggt |
+| INT-06 | Ska | En frist kan höra till ett dossId (en person), ett ärendeId eller båda. Frister kan sökas… | — | inte byggt |
+| INT-07 | Ska | En händelse som inte kan behandlas (okänd typ, saknade fält, okänt ärende, avvisad åtgärd… | — | inte byggt |
+| INT-08 | Ska | Varningar, följder och återkallade följder skickas till de handläggningsstöd som berörs.… | — | inte byggt |
+| INT-09 | Ska | Behörigheten styr vilka avsändande system som får skicka vilka händelsetyper, och vilka s… | — | inte byggt |
+| INT-10 | Ska | System som skriver direkt i databasen (SYG, Screening yttre gräns) skriver i samma transa… | — | inte byggt |
+| INT-11 | Ska | Handläggare kan se frister per ärende, per dossier och inne i en handläggningsprocess. De… | — | inte byggt |
+| INT-12 | Ska | Gammalt och nytt ärendehanteringssystem arbetar parallellt under en övergångsperiod. Båda… | — | inte byggt |
+| INT-13 | Bör | Tidsfrist-applikationen visar när krisberedskap är initierad och när trycket är högt. | — | inte byggt |
+| INT-14 | Ska | Tidsfrist-applikationen har en översikt och hälsostatus (läget nu, fel, eftersläpning). S… | — | inte byggt |
+| INT-16 | Ska | Tjänsten äger klockan (API-05). En schemaläggare ger varningar och skapar följder utan at… | — | granskning |
 
 **Varje körning:** BER-01: Every expected end assumes that the event day is not counted. HP-01: Every event is recorded with code, time, case, data, actor and source. FÖ-01: Every time limit that passes creates an outcome with time, category and text. SP-01: Every change is logged with time, actor and source. The runner prints the log.
 
@@ -163,6 +178,21 @@ Antal: 33 testfall och exempel, 106 Ska-krav, 6 Bör-krav.
 | API-11 | Ska | Inte byggt | Planned: change a template, replay a case created before the change (ÖF-16). |
 | API-12 | Ska | Inte byggt | Planned: an attribute that is rejected gives HTTP 409 with message code and parameters. |
 | API-14 | Ska | Utanför appen | Decision on retention is pending. Check that event data holds only what the processes need. |
+| INT-01 | Ska | Inte byggt | Planned: publish an event on the stream. The service receives it and creates the deadline. |
+| INT-02 | Ska | Inte byggt | Planned: the event format is not specified. Check every event against the format when it is. |
+| INT-03 | Ska | Inte byggt | Planned: each event type in the mapping table gives the expected engine command. A change in the table changes the result without a change in the sender. |
+| INT-04 | Ska | Inte byggt | Planned: deliver the same event twice. The second gives the stored result. The same id with other content is recorded as an error. |
+| INT-05 | Ska | Inte byggt | Planned: deliver two events for one case in the wrong order. The result equals delivery in the order they occurred (ÖF-13). |
+| INT-06 | Ska | Inte byggt | Planned: find deadlines by dossId, by ärendeId and by both. |
+| INT-07 | Ska | Inte byggt | Planned: an event with an unknown type, a missing field or an unknown case is recorded as an error. The next event is still processed. |
+| INT-08 | Ska | Inte byggt | Planned: a warning, an outcome and a retraction reach the configured systems at least once, and are retried after a failure. |
+| INT-09 | Ska | Inte byggt | Planned: a sender that is not allowed to send an event type is rejected and the attempt is recorded. |
+| INT-10 | Ska | Inte byggt | Planned: a direct write from SYG gives the same log entry and the same checks as an event. A write without start date is rejected. |
+| INT-11 | Ska | Inte byggt | Planned: read deadlines per case, per dossier and per process. |
+| INT-12 | Ska | Inte byggt | Planned: events from the old and the new case system for one case give one set of deadlines. |
+| INT-13 | Bör | Inte byggt | Planned: define when crisis readiness is initiated and when pressure is high, then check the overview. |
+| INT-14 | Ska | Inte byggt | Planned: the overview shows the present state, errors and backlog. |
+| INT-16 | Ska | Granskning | As API-05. Check that the scheduler produces warnings and outcomes without an incoming event. |
 | BEV-08 | Bör | Inte byggt | Planned: a warning reaches a user's task list through a subscription. |
 | DB-07 | Bör | Inte byggt | Planned: run every test case in service mode against PostgreSQL. |
 | STA-12 | Bör | Inte byggt | Planned: export the events to a data warehouse, and run the statistics test cases against PostgreSQL. |

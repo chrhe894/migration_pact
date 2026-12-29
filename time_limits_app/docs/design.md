@@ -357,6 +357,8 @@ Testfallen är scenarier i YAML med ett id och de krav de kontrollerar (`covers`
 ---
 
 ## 10. Tjänst
+> Arkitekturen är ändrad: händelser kommer via Eventströmmar. Se [10.8](#108-integration-med-eventstrommar-ny-arkitektur). Avsnitt 10.1 till 10.7 beskriver det tidigare upplägget.
+
 
 Motorn körs som en tjänst som flera system anropar: Migrationsverkets ärendesystem, Polismyndighetens system, Kriminalvården, domstolarna och handläggarportaler. Motorn (`engine.py`) har ingen lagring. Tjänstelagret (`service.py`) lägger till behörighet, idempotens, lås, lagring, schemaläggning och utskick. HTTP-API:et är inte byggt.
 
@@ -497,3 +499,44 @@ Dimensioner: `template`, `template_version`, `kind`, `status`, `level`, `categor
 **Ombyggnad.** `rebuild_statistics` skapar om alla händelser från kommandologgarna. Varje testkörning i tjänsteläget kontrollerar att ombyggnaden ger exakt samma händelser. Om den förra loggen inte är början av den nya (till exempel efter en ändring av konfigurationen) markeras att statistiken behöver byggas om, och svaren har `rebuild_needed: true`.
 
 **Skala.** Frågorna läser tabellerna och räknar i Python. Det räcker för SQLite och måttliga mängder. I PostgreSQL bör nyckeltalen räknas i databasen med index på tid och mall, eller exporteras till statistiksystemets datalager (STA-12).
+
+### 10.8 Integration med Eventströmmar (ny arkitektur)
+Skiss: [`arkitektur.pu`](diagrams/arkitektur.pu). Kraven finns i [krav.md, avsnitt 9b](krav.md). Avsnitt 10.1 till 10.7 beskriver det tidigare upplägget med REST-anrop. Motorn, kommandologgen, outboxen och statistiken är desamma. Det som ändras är hur tjänsten tar emot och skickar.
+
+**Komponenter.** Handläggningsstöd (Handläggare, Ärendesystem) skickar händelser till Eventströmmar. Tidsfrist-service prenumererar och läser och skriver databasen. Tidsfrist-applikationen innehåller tidsfristinstanserna, krisberedskap, upptäckta fel och översikten. Tidsfrist-service skickar vidare till andra handläggningsstöd (Mottagning, Förvar, Överklagande och Domstol, Statistik) och kan använda Camunda. SYG skriver direkt i databasen.
+
+**Händelse, inte kommando.** Ett handläggningsstöd rapporterar vad som har hänt. Tidsfrist-service avgör vad motorn ska göra. Tolkningen är en tabell i konfigurationen: händelsetyp till kommando (`create`, `event`, `attribute`, `adhoc`). Då behöver inget handläggningsstöd känna till motorns kommandon, och tabellen kan ändras utan att avsändarna ändras. Den ursprungliga händelsen sparas ihop med kommandot i kommandologgen, så loggen fortsätter vara sanningen.
+
+| Idag | Ny arkitektur |
+|------|---------------|
+| `client` i kommandot | Avsändande system i händelsen |
+| `idempotency_key` | Händelse-id |
+| `occurred` | Tid då det inträffade, i händelsen |
+| `external_ids` | `dossId` och `ärendeId` i händelsen |
+| `subscriptions` med webhook | Utskick till handläggningsstöd, i ström eller direkt |
+| `NotAllowed` (403) | Händelsen avvisas och sparas som fel |
+| Avvisad åtgärd (409) | Händelsen sparas som fel med orsaken från motorn |
+
+**Idempotens och ordning.** Strömmen antas leverera minst en gång och inte i någon garanterad ordning. Därför gäller händelse-id som nyckel (INT-04). Händelser för samma ärende eller dossier behandlas ett i taget, och bakdaterade händelser spelas upp i den ordning sakerna inträffade (INT-05). Den uppspelningen finns inte ännu. Idag spelas kommandon upp i registreringsordning.
+
+**Dossier och ärende.** En frist har ett `case_id` i motorn. Referenserna `dossId` och `ärendeId` sparas som referenser på fristen (se *Referenser* i 10.6) och `find` söker på båda. En frist som hör till en person har bara `dossId`. En frist som hör till ett ärende har `ärendeId` och oftast också `dossId`.
+
+**Fel.** En händelse som inte kan behandlas sparas med orsak och visas som upptäckt fel. Andra händelser fortsätter. Samma händelse-id med annat innehåll sparas som fel (INT-07).
+
+**Utskick.** Outboxen är densamma. Utskicket skriver till strömmen eller direkt till det mottagande handläggningsstödet, enligt konfigurationen.
+
+**Läsning.** Handläggare behöver se frister per ärende, per dossier och inne i en handläggningsprocess, och det kräver synkrona frågor. En smal läsdel behålls av 10.5: `GET /cases/{case}`, `GET /deadlines` med filter på `dossId`, `ärendeId` och process, samt översikten. Skrivande resurser utgår.
+
+**SYG.** SYG skriver direkt i databasen. Skrivningen ska ge samma loggpost i kommandologgen och samma kontroll som en händelse (INT-10). Hur det löses är inte avgjort. Alternativen är en delad skrivfunktion i databasen eller att SYG går via Tidsfrist-service.
+
+**Parallell drift.** Gammalt och nytt ärendehanteringssystem skickar i samma format och anger avsändande system (INT-12). Kopplingen mellan deras ärende-id är inte beslutad.
+
+**Plattform.** Tjänsten byggs i Node. Python-versionen är referens och facit: YAML-konfigurationen och testfallen i [testfall.md](testfall.md) kan användas för att kontrollera Node-versionen.
+
+**Öppna frågor.**
+- Händelseformatet (INT-02).
+- Garantier från Eventströmmar för leverans och ordning.
+- Hur SYG:s direktskrivning kontrolleras (INT-10).
+- Id-koppling mellan gammalt och nytt ärendesystem (INT-12).
+- Definition av krisberedskap och högt tryck (INT-13).
+- Om Camunda ska användas, och till vad (INT-15).

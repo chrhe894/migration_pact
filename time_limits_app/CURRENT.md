@@ -24,6 +24,10 @@ Konfiguration: version `2026.12.1`, 1 jurisdiktion (SE), 3 beräkningsregler, 44
 
 ---
 
+## Ny arkitektur (Node, händelser via Eventströmmar)
+
+Beslutat: bygga om i Node. Skiss: `docs/diagrams/arkitektur.pu`. Handläggningsstöd skickar händelser till Eventströmmar, Tidsfrist-service prenumererar. Nya krav INT-01 till INT-16 i `docs/krav.md` avsnitt 9b, design i `docs/design.md` avsnitt 10.8. Avsnitt 9 och 10.1–10.7 beskriver det gamla REST-upplägget och ligger kvar tills de nya kraven är prövade. Öppet: händelseformatet, leveransgarantier, SYG:s kontroll, id-koppling gammalt/nytt ärendesystem, krisberedskap, Camunda.
+
 ## Senast gjort: prototyp
 
 Användaren ville kunna skapa frister, se dem i en lista, och ha 20 individer i olika faser som matas av låtsade processer. Syftet är att visa hur en riktig realisering kan se ut, och att förenkla krav- och designarbete. Bilderna kan användas som inspiration.

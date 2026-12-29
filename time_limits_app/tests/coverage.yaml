@@ -69,6 +69,21 @@ manual:
   API-11: {status: not_built, procedure: "Planned: change a template, replay a case created before the change (ÖF-16)."}
   API-12: {status: not_built, procedure: "Planned: an attribute that is rejected gives HTTP 409 with message code and parameters."}
   API-14: {status: outside, procedure: "Decision on retention is pending. Check that event data holds only what the processes need."}
+  INT-01: {status: not_built, procedure: "Planned: publish an event on the stream. The service receives it and creates the deadline."}
+  INT-02: {status: not_built, procedure: "Planned: the event format is not specified. Check every event against the format when it is."}
+  INT-03: {status: not_built, procedure: "Planned: each event type in the mapping table gives the expected engine command. A change in the table changes the result without a change in the sender."}
+  INT-04: {status: not_built, procedure: "Planned: deliver the same event twice. The second gives the stored result. The same id with other content is recorded as an error."}
+  INT-05: {status: not_built, procedure: "Planned: deliver two events for one case in the wrong order. The result equals delivery in the order they occurred (ÖF-13)."}
+  INT-06: {status: not_built, procedure: "Planned: find deadlines by dossId, by ärendeId and by both."}
+  INT-07: {status: not_built, procedure: "Planned: an event with an unknown type, a missing field or an unknown case is recorded as an error. The next event is still processed."}
+  INT-08: {status: not_built, procedure: "Planned: a warning, an outcome and a retraction reach the configured systems at least once, and are retried after a failure."}
+  INT-09: {status: not_built, procedure: "Planned: a sender that is not allowed to send an event type is rejected and the attempt is recorded."}
+  INT-10: {status: not_built, procedure: "Planned: a direct write from SYG gives the same log entry and the same checks as an event. A write without start date is rejected."}
+  INT-11: {status: not_built, procedure: "Planned: read deadlines per case, per dossier and per process."}
+  INT-12: {status: not_built, procedure: "Planned: events from the old and the new case system for one case give one set of deadlines."}
+  INT-13: {status: not_built, procedure: "Planned: define when crisis readiness is initiated and when pressure is high, then check the overview."}
+  INT-14: {status: not_built, procedure: "Planned: the overview shows the present state, errors and backlog."}
+  INT-16: {status: review, procedure: "As API-05. Check that the scheduler produces warnings and outcomes without an incoming event."}
   BEV-08: {status: not_built, procedure: "Planned: a warning reaches a user's task list through a subscription."}
   DB-07: {status: not_built, procedure: "Planned: run every test case in service mode against PostgreSQL."}
   STA-12: {status: not_built, procedure: "Planned: export the events to a data warehouse, and run the statistics test cases against PostgreSQL."}

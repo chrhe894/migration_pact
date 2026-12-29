@@ -1,0 +1,75 @@
+' ============================================================================
+' Diagram: Tidsfristapplikationen, arkitektur (skal)
+'
+' Syfte: Konkretare skiss av hur applikationen byggs. Bara interna system
+'        ingår. Skalet ska fyllas på.
+'
+' Plattform: Node.js (beslutat)
+'
+' Status: Draft
+' ============================================================================
+@startuml arkitektur
+title Tidsfristapplikationen, arkitektur
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam componentStyle rectangle
+skinparam note {
+  BackgroundColor #FFF7D6
+  BorderColor #7A6A2A
+}
+left to right direction
+
+package "Handläggningsstöd" as HS {
+  [Handläggare] as HAN
+  [Ärendesystem] as AS
+}
+
+[Eventströmmar] as ES
+
+[Tidsfrist-service] as TS
+
+package "Tidsfrist-applikation" as TA {
+  [Tidsfristinstanser] as TI
+  [Krisberedskap initierad] as KB
+  [Upptäckta fel] as UF
+  [Översikt / hälsostatus] as OH
+  [Högt tryck] as HT
+}
+
+package "Andra handläggningsstöd" as AH {
+  [Mottagning] as MOT
+  [Förvar] as FOR
+  [Överklagande / Domstol] as OVK
+  [Statistik] as STA
+}
+
+database "Databas" as DB
+[Camunda] as CAM
+
+[SYG] as SYG
+
+HS --> ES : Events
+ES --> TS : Events\n(eget format)
+TS <--> TA
+TS --> AH
+TS --> DB
+TS ..> CAM : ev.
+SYG --> DB : direkt skrivning\n(intern transaktion)
+note on link
+  Behöver ett startdatum för
+  viljeyttring?
+end note
+
+note right of TA
+  Skapar:
+  Tidsfristdefinition
+  Alarmdefinition
+  Alarminstans
+end note
+
+note bottom of ES
+  Format specas senare:
+  dossId, ärendeId,
+  egenskaper för tidsfrist
+end note
+@enduml
