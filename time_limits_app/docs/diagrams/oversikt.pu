@@ -9,7 +9,7 @@ package "Handläggningsstöd" as HS {
   [Handläggare] as HAN
   [Ärendesystem] as AS
 }
-[Eventströmmar\n(Kafka)] as ES
+[Kafka\nEventströmmar] as ES
 
 rectangle "Tidsfristtjänsten" as TJ {
   [REST/Event-API] as API

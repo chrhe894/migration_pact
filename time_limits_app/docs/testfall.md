@@ -138,12 +138,12 @@ Antal: 33 testfall och exempel, 125 Ska-krav, 7 Bör-krav.
 | API-12 | Ska | Avvisade åtgärder ger felkod 409 med orsaken från motorn. | — | inte byggt |
 | API-13 | Bör | Ett ärende kan ha externa id från flera system. | [TC-CLI-01](#tc-cli-01-konfiguration-ramverksfilen-och-kommandoraden) |  |
 | API-14 | Ska | Tjänsten sparar inga personuppgifter utöver det processerna kräver. Gallring av loggen be… | — | utanför appen |
-| INT-01 | Ska | Tidsfrist-service tar emot händelser genom en prenumeration på Eventströmmar (Kafka). Ett… | — | inte byggt |
+| INT-01 | Ska | Tidsfrist-service tar emot händelser genom en prenumeration på Kafka Eventströmmar. Ett h… | — | inte byggt |
 | INT-02 | Ska | Händelsen har ett eget format som specas separat. Det innehåller minst: ett unikt händels… | — | inte byggt |
 | INT-03 | Ska | Handläggningsstödet anger vad som har hänt. Tidsfrist-service tolkar händelsen till det m… | — | inte byggt |
 | INT-04 | Ska | Samma händelse kan levereras mer än en gång utan att något sker två gånger. Händelse-id ä… | — | inte byggt |
 | INT-05 | Ska | Händelser för samma dossier eller ärende behandlas ett i taget. Ordningen vid leverans an… | — | inte byggt |
-| INT-06 | Ska | En frist kan höra till ett dossId (en person), ett ärendeId eller båda. Frister kan sökas… | — | inte byggt |
+| INT-06 | Ska | dossId är en person (individId). Ett ärende kan omfatta flera dossId, till exempel en fam… | — | inte byggt |
 | INT-07 | Ska | En händelse som inte kan behandlas (okänd typ, saknade fält, okänt ärende, avvisad åtgärd… | — | inte byggt |
 | INT-08 | Ska | Varningar, följder och återkallade följder skickas till de handläggningsstöd som berörs.… | — | inte byggt |
 | INT-09 | Ska | Behörigheten styr vilka avsändande system som får skicka vilka händelsetyper, och vilka s… | — | inte byggt |
@@ -188,7 +188,7 @@ Antal: 33 testfall och exempel, 125 Ska-krav, 7 Bör-krav.
 | INT-03 | Ska | Inte byggt | Planned: each event type in the mapping table gives the expected engine command. A change in the table changes the result without a change in the sender. |
 | INT-04 | Ska | Inte byggt | Planned: deliver the same event twice. The second gives the stored result. The same id with other content is recorded as an error. |
 | INT-05 | Ska | Inte byggt | Planned: deliver two events for one case in the wrong order. The result equals delivery in the order they occurred (ÖF-13). |
-| INT-06 | Ska | Inte byggt | Planned: find deadlines by dossId, by ärendeId and by both. |
+| INT-06 | Ska | Inte byggt | Planned: a family case with three dossId, and a person with two cases. A search on one dossId gives its deadlines in both cases. A search on the case gives the deadlines for all three persons. |
 | INT-07 | Ska | Inte byggt | Planned: an event with an unknown type, a missing field or an unknown case is recorded as an error. The next event is still processed. |
 | INT-08 | Ska | Inte byggt | Planned: a warning, an outcome and a retraction reach the configured systems at least once, and are retried after a failure. |
 | INT-09 | Ska | Inte byggt | Planned: a sender that is not allowed to send an event type is rejected and the attempt is recorded. |

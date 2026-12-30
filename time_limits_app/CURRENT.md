@@ -30,7 +30,7 @@ Python-koden (`time_limits/`, `tools/`, `prototype/`, `pyproject.toml`, `require
 
 ## Ny arkitektur (Node, händelser via Eventströmmar)
 
-Beslutat: bygga om i Node. Skiss: `docs/diagrams/arkitektur.pu`. Handläggningsstöd skickar händelser till Eventströmmar (Kafka), Tidsfrist-service prenumererar. Nya krav INT-01 till INT-23 i `docs/krav.md` avsnitt 9b, design i `docs/design.md` avsnitt 10.8. Avsnitt 9 och 10.1–10.7 beskriver det gamla REST-upplägget och ligger kvar tills de nya kraven är prövade. Öppet: händelseformatet, SYG:s kontroll, id-koppling gammalt/nytt ärendesystem, krisberedskap, Camunda.
+Beslutat: bygga om i Node. Skiss: `docs/diagrams/arkitektur.pu`. Handläggningsstöd skickar händelser till Kafka Eventströmmar, Tidsfrist-service prenumererar. Nya krav INT-01 till INT-23 i `docs/krav.md` avsnitt 9b, design i `docs/design.md` avsnitt 10.8. Avsnitt 9 och 10.1–10.7 beskriver det gamla REST-upplägget och ligger kvar tills de nya kraven är prövade. Öppet: händelseformatet, SYG:s kontroll, id-koppling gammalt/nytt ärendesystem, krisberedskap, Camunda.
 
 ## Senast gjort: prototyp
 

@@ -68,7 +68,7 @@ En frist har tre egenskaper som hålls isär:
 Handläggningsstöd (Handläggare och Ärendesystem) skickar händelser till Eventströmmar. Tidsfrist-service prenumererar på dem, tolkar dem och talar med Tidsfrist-applikationen, databasen och andra handläggningsstöd. SYG skriver direkt i databasen. Skiss: [`arkitektur.pu`](diagrams/arkitektur.pu). Kraven finns i [krav.md, avsnitt 9b](krav.md) och designen i [design.md, avsnitt 10.8](design.md).
 | Del | Ansvar |
 |-----|--------|
-| **Eventströmmar (Kafka)** | Sprider händelser mellan system. Formatet specas separat (`dossId`, `ärendeId`, egenskaper för tidsfrist) |
+| **Kafka Eventströmmar** | Sprider händelser mellan system. Formatet specas separat (`dossId`, `ärendeId`, egenskaper för tidsfrist) |
 | **Tidsfrist-service** | Tar emot händelser, tolkar dem till åtgärder, skickar varningar, följder och ändringar till de som har fristen, och läser och skriver databasen |
 | **Tidsfrist-applikation** | Tidsfristinstanser, krisberedskap, upptäckta fel, översikt och hälsostatus, högt tryck |
 | **Databas** | Frister, åtgärder och larm, och kommandologgen |

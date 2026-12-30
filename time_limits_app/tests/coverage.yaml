@@ -74,7 +74,7 @@ manual:
   INT-03: {status: not_built, procedure: "Planned: each event type in the mapping table gives the expected engine command. A change in the table changes the result without a change in the sender."}
   INT-04: {status: not_built, procedure: "Planned: deliver the same event twice. The second gives the stored result. The same id with other content is recorded as an error."}
   INT-05: {status: not_built, procedure: "Planned: deliver two events for one case in the wrong order. The result equals delivery in the order they occurred (ÖF-13)."}
-  INT-06: {status: not_built, procedure: "Planned: find deadlines by dossId, by ärendeId and by both."}
+  INT-06: {status: not_built, procedure: "Planned: a family case with three dossId, and a person with two cases. A search on one dossId gives its deadlines in both cases. A search on the case gives the deadlines for all three persons."}
   INT-07: {status: not_built, procedure: "Planned: an event with an unknown type, a missing field or an unknown case is recorded as an error. The next event is still processed."}
   INT-08: {status: not_built, procedure: "Planned: a warning, an outcome and a retraction reach the configured systems at least once, and are retried after a failure."}
   INT-09: {status: not_built, procedure: "Planned: a sender that is not allowed to send an event type is rejected and the attempt is recorded."}
