@@ -39,7 +39,7 @@ ES --> TJ : Events
 HS --> TJ : REST
 CFG --> TJ
 TJ --> DB
-SYG --> DB : direkt skrivning
-TJ --> AH : varningar, följder,\nändringar
+SYG --> DB : direkt skrivning?
+TJ <--> AH : varningar, följder,\nändringar
 TJ ..> CAM : ev.
 @enduml
