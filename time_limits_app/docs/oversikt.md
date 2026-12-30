@@ -1,9 +1,8 @@
 # Tidsfristtjänsten: översikt
 
-Det här dokumentet är en introduktion för utvecklare och arkitekter. Det beskriver vad som är byggt, hur delarna hänger ihop och varför. Detaljerna finns i [krav.md](krav.md), [design.md](design.md) och [testfall.md](testfall.md).
+Detaljer finns i [krav.md](krav.md), [design.md](design.md) och [testfall.md](testfall.md).
 
 ---
-
 ## 1. Vad är det?
 
 En tjänst som håller reda på **tidsfrister i ärenden**. Ett handläggningsstöd berättar, via Eventströmmar, vad som har hänt i ett ärende. Tjänsten räknar ut när fristerna går ut, varnar innan, och säger vad som händer när en frist passeras.
@@ -65,7 +64,7 @@ En frist har tre egenskaper som hålls isär:
 ---
 
 ## 4. Arkitektur
-Handläggningsstöd (Handläggare och Ärendesystem) skickar händelser till Eventströmmar. Tidsfrist-service prenumererar på dem, tolkar dem och talar med Tidsfrist-applikationen, databasen och andra handläggningsstöd. SYG skriver direkt i databasen. Skiss: [`arkitektur.pu`](diagrams/arkitektur.pu). Kraven finns i [krav.md, avsnitt 9b](krav.md) och designen i [design.md, avsnitt 10.8](design.md).
+Handläggningsstöd (Handläggare och Ärendesystem) skickar händelser till Kafka Eventströmmar. Tidsfrist-service prenumererar på dem, tolkar dem och talar med Tidsfrist-applikationen, databasen och andra handläggningsstöd. SYG (Screening Yttre Gräns) skriver direkt i databasen eller via en tjänst. Skiss: [`arkitektur.pu`](diagrams/arkitektur.pu). Kraven finns i [krav.md, avsnitt 9b](krav.md) och designen i [design.md, avsnitt 10.8](design.md).
 | Del | Ansvar |
 |-----|--------|
 | **Kafka Eventströmmar** | Sprider händelser mellan system. Formatet specas separat (`dossId`, `ärendeId`, egenskaper för tidsfrist) |
@@ -73,7 +72,9 @@ Handläggningsstöd (Handläggare och Ärendesystem) skickar händelser till Eve
 | **Tidsfrist-applikation** | Tidsfristinstanser, krisberedskap, upptäckta fel, översikt och hälsostatus, högt tryck |
 | **Databas** | Frister, åtgärder och larm, och kommandologgen |
 | **Andra handläggningsstöd** | Mottagning, Förvar, Överklagande och Domstol, Statistik: får meddelanden om fristerna de har |
-Kärnan, som räknar frister, har fyra lager. De beskriver Python-versionen, som finns kvar som referens medan tjänsten byggs om i Node:
+
+Kärnan, som räknar frister, har fyra lager.
+
 | Lager | Ansvar | Vet om lagring? |
 |-------|--------|:---:|
 | **Konfiguration** | Läser och kontrollerar YAML-filerna. Ger mallar, kalender, regler och texter | Nej |
@@ -87,7 +88,7 @@ Handläggningsstöd ──► Eventströmmar ──► Tidsfrist-service
              1. Tolka händelsen till en åtgärd (INT-03)
              2. Får avsändaren göra den? Ägare och behörighet (INT-09, INT-21)
              3. Har händelse-id använts? Ja: ge det sparade resultatet (INT-04)
-             4. Spela upp ärendets logg i en ny motor, i den ordning sakerna inträffade (INT-05)
+             4. Återskapa ärendet från loggen i en ny motor, i den ordning sakerna inträffade (INT-05)
              5. Tillämpa åtgärden
              6. Spara i en transaktion: loggen, ögonblicksbilden, nästa tidpunkt, nya meddelanden i outboxen
              7. Skicka ändringen till alla som har fristen (INT-22)
@@ -95,7 +96,7 @@ Handläggningsstöd ──► Eventströmmar ──► Tidsfrist-service
 Misslyckas ett steg sparas ingenting. Python-versionen gör steg 2 till 6 för kommandon från klientsystem. Tolkningen av händelser och spridningen är inte byggda.
 ### Tre designval som är bra att känna till
 
-1. **Kommandologgen är sanningen.** Ärendets tillstånd byggs alltid om från loggen. Ögonblicksbilden i databasen används bara för sökning och schemaläggning. Det gör tillståndet reproducerbart, och en bugg kan rättas genom att spela upp loggen igen.
+1. **Kommandologgen är sanningen.** Ärendets tillstånd byggs alltid om från loggen. Ögonblicksbilden i databasen används bara för sökning och schemaläggning. Det gör tillståndet reproducerbart, och en bugg kan rättas genom att återskapa ärendet från loggen igen.
 2. **Klockan går bara framåt.** Varje ärende har en klocka. Händelser i efterhand flyttar inte tillbaka den, utan räknas från när de inträffade. Schemaläggaren flyttar klockan för ärenden där något är på tur.
 3. **En frist pausas aldrig.** Frysning betyder att en ny frist räknas från en ny startpunkt. Så säger rättsakterna, och det gör modellen enkel: en frist har alltid en start och ett slut.
 
@@ -106,7 +107,7 @@ Misslyckas ett steg sparas ingenting. Python-versionen gör steg 2 till 6 för k
 | Fil | Innehåll | Ändras när |
 |-----|----------|-----------|
 | `config/settings.yaml` | Version, standardland och standardspråk, varningsgränser, fillistor | Ny fil eller ny standard |
-| `config/jurisdictions/se.yaml` | Tidszon, veckoslut, helgdagar (regler, inte listor), nationell beräkningsregel | Ett land läggs till |
+| `config/jurisdictions/se.yaml` | Tidszon, veckoslut, helgdagar (regler, inte listor), nationell beräkningsregel |     Nytt år |
 | `config/frameworks/eu-pact/time_limits.yaml` | 35 mallar med åtgärdsmenyer, koder och beräkningsregler | **Genereras** från fristmodellen i kunskapsbasen |
 | `config/frameworks/eu-pact/overrides.yaml` | Det tjänsten behöver utöver fristmodellen: följdkategori, stopphändelser, varningsgräns | En mall behöver kompletteras |
 | `config/processes/detention.yaml` | Förvar: 9 mallar, 2 räknare och regler per händelse | En process läggs till eller ändras |
@@ -116,36 +117,7 @@ Misslyckas ett steg sparas ingenting. Python-versionen gör steg 2 till 6 för k
 
 Konfigurationen kontrolleras när den läses in. Ett fel i en mall stoppar starten med ett tydligt meddelande. Varje ärende sparar vilken konfigurationsversion det skapades med.
 
-**Fristmodellen är källan.** EU-paktens mallar beskrivs i kunskapsbasen (`docs/shared/time-limits/data/fristmodell.yaml`). Ett verktyg översätter den till tjänstens format. Juristerna och verksamheten ändrar modellen, utvecklarna kör verktyget.
 
----
-
-## 6. Vad som är byggt och vad som saknas
-
-| Del | Status |
-|-----|--------|
-| Motor, konfiguration, kommandon | Byggt |
-| Tjänstelager med SQLite: behörighet, dubblettskydd, uppspelning, outbox, `tick`, externa id | Byggt |
-| Stöd för gränssnitt: katalog med texter, egna mallar med versioner, sökning på text, nivå och slutdatum | Byggt |
-| Statistik: händelser, direktdata, läget nu, historik, nyckeltal, dygnsräkning, pseudonymer | Byggt |
-| Gränssnitt | **Inte byggt.** Kraven finns i [ui-krav.md](ui-krav.md). En prototyp finns i [`others/time_limits_python/prototype/`](../../others/time_limits_python/prototype/README.md) |
-| Testfall med spårbarhet mot kraven, se [testfall.md](testfall.md) | Byggt |
-| HTTP-API (planerat: FastAPI) och autentisering (OAuth2 eller mTLS) | **Inte byggt** |
-| Schemaläggare som anropar `tick` | **Inte byggt** (`tick` finns) |
-| Utskick av webhooks med signatur | **Inte byggt** (outbox och `dispatch` finns) |
-| PostgreSQL | **Inte byggt** (samma gränssnitt som SQLite) |
-| Uppspelning i den ordning sakerna inträffade, i stället för registreringsordning | **Inte byggt** (öppen fråga ÖF-13) |
-
-Nästa naturliga steg är HTTP-API:et. Det är ett tunt lager ovanpå `Service`: varje metod blir en resurs, och undantagen (`NotAllowed`, `InvalidRequest`, `Conflict`) blir HTTP-koder. Se [design.md, avsnitt 10.5](design.md).
-
----
-
-## 7. Kom igång
-Python-versionen ligger i [`others/time_limits_python/`](../../others/time_limits_python/README.md) och läser konfigurationen, exemplen och testfallen härifrån. Kommandon och installation står i den README:n.
-Bra filer att börja läsa:
-1. [`examples/01_overforing_avvikande.yaml`](../examples/01_overforing_avvikande.yaml), exemplet i avsnitt 2 som scenario
-2. [krav.md](krav.md), kraven med källor
-3. [design.md](design.md), designen. Avsnitt 10.8 gäller den nya arkitekturen
 ---
 
 ## 8. Läs vidare
@@ -155,5 +127,6 @@ Bra filer att börja läsa:
 | [krav.md](krav.md) | Krav med källor i rättsakterna, och öppna frågor |
 | [ui-krav.md](ui-krav.md) | Krav på gränssnittet, med skisser |
 | [design.md](design.md) | Detaljerad design: kedjor, beräkning, åtgärder, bevakning, tabeller, gränssnitt, med diagram |
+| [forvar-analys.md](forvar-analys.md) | Förvar: varför det är komplext och hur applikationen hanterar det, med förslag på hur verksamhetens beslutsträd hålls utanför |
 | [testfall.md](testfall.md) | Testfallen steg för steg och spårbarhet mot kraven (genererad) |
-| [../README.md](../README.md) | Mappar, kommandon och användning från Python |
+|  |  |

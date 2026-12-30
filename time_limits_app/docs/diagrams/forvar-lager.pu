@@ -1,0 +1,47 @@
+' ============================================================================
+' Diagram: Förvar, tre lager
+'
+' Syfte: Visar var verksamhetens beslutsträd slutar och var den öppna
+'        modellen av lagen börjar.
+'
+' Status: Draft
+' ============================================================================
+@startuml forvar-lager
+title Förvar: från beslutskod till frist
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam componentStyle rectangle
+skinparam note {
+  BackgroundColor #FFF7D6
+  BorderColor #7A6A2A
+}
+
+rectangle "Beslutsregler" as INT {
+  [Verksamhetens beslutskoder\noch beslutsträd] as TRAD
+}
+rectangle "Översättning" as OVS {
+  [Kod och läge\n→ beslutshändelse (BH)\nmed data] as MAP
+}
+rectangle "Öppet (lagen)" as OPEN {
+  [Förvarsprocess\nregler per BH] as PROC
+  [Klockor och räknare\nK1 K2 K3 K5 ...] as KL
+  [Varning, upphör,\nfrigivning] as UT
+}
+
+TRAD --> MAP
+MAP --> PROC : BH + grund, typ,\nsökande, säkerhet, tid
+PROC --> KL : starta, stoppa,\nersätta, förlänga
+KL --> UT
+
+note right of MAP
+  Bor i ärendesystemet, i en
+  beslutstabell (DMN/Camunda)
+  eller i intern konfiguration
+  i Tidsfrist-service
+end note
+note right of PROC
+  Okänd kod eller okänd
+  händelse ger ett upptäckt
+  fel, aldrig tyst ingenting
+end note
+@enduml

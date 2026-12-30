@@ -7,6 +7,7 @@ Tjänsten är till för Sverige och använder svenska texter. Programkod och kon
 | [`docs/oversikt.md`](docs/oversikt.md) | Översikt för utvecklare och arkitekter |
 | [`docs/krav.md`](docs/krav.md) | Krav med källor och öppna frågor. Avsnitt 9b gäller integration med Eventströmmar |
 | [`docs/ui-krav.md`](docs/ui-krav.md) | Krav på ett gränssnitt, med skisser |
+| [`docs/forvar-analys.md`](docs/forvar-analys.md) | Förvar: komplexiteten och hur applikationen hanterar den |
 | [`docs/design.md`](docs/design.md) | Design. Avsnitt 10.8 gäller den nya arkitekturen |
 | [`docs/testfall.md`](docs/testfall.md) | Testfall med spårbarhet mot kraven (genereras) |
 | `docs/diagrams/` | Diagram (PlantUML och SVG), bland annat `arkitektur.pu` |

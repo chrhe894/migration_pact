@@ -14,17 +14,23 @@ package "Handläggningsstöd" as HS {
 rectangle "Tidsfristtjänsten" as TJ {
   [REST/Event-API] as API
   [Schemaläggare\n(planerad)] as SCH
-  [Tjänstelager\nbehörighet, dubblettskydd,\nlås, uppspelning] as SVC
+  [Tjänstelager\nbehörighet, dubblettskydd,\nlås] as SVC
+  [Återskapa från loggen\närendets läge] as REP
   [Motor\nräknar frister] as ENG
   [Tidsfrist-applikation\ninstanser, krisberedskap,\nupptäckta fel, hälsostatus] as TA
   API -right-> SVC
   SCH -right-> SVC
-  SVC -right-> ENG : spela upp +\ntillämpa
+  SVC -right-> REP
+  REP -right-> ENG : tillämpa
   ENG -right-> TA
 }
 
 file "Konfiguration (YAML)\nkalender, regler, mallar,\nprocesser, klienter, ägare,\ntexter" as CFG
-database "Databas\nkommandologg, ärenden,\noutbox" as DB
+database "Databas" as DB {
+  [Kommandologg\n(sanningen)] as LOG
+  [Ärenden\nögonblicksbild] as CASES
+  [Outbox] as OUTB
+}
 [SYG] as SYG
 [Camunda] as CAM
 package "Andra handläggningsstöd" as AH {
@@ -38,8 +44,12 @@ HS --> ES : Events
 ES --> TJ : Events
 HS --> TJ : REST
 CFG --> TJ
-TJ --> DB
-SYG --> DB : direkt skrivning?
-TJ <--> AH : varningar, följder,\nändringar
+SVC --> LOG : sparar
+REP --> LOG : läser
+SVC --> CASES
+SVC --> OUTB
+SYG --> LOG : direkt skrivning?
+TJ <--> AH : larm, varningar,\nändringar
+TJ --> HS : larm, varningar,\nändringar
 TJ ..> CAM : ev.
 @enduml
