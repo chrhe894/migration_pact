@@ -13,7 +13,7 @@ Kraven bygger på dokumentationen i kunskapsbasen, främst:
 
 **Testfall:** [testfall.md](testfall.md) beskriver testfallen steg för steg och visar vilka testfall som kontrollerar varje krav. Krav som inte kan testas automatiskt har en manuell kontroll där. Kör alla med `python -m time_limits test`.
 
-Motorn är generell. Allt som skiljer mellan länder, rättsliga ramverk och klientsystem är konfiguration (avsnitt 0). Kraven nämner EU-pakten och svensk rätt eftersom det är den konfiguration som finns nu.
+Allt som skiljer mellan rättsliga ramverk, processer och klientsystem är konfiguration (avsnitt 0), eftersom framtidens ärendehanteringssystem inte är kända. Tjänsten är till för Sverige och använder svenska texter.
 
 ---
 
@@ -21,17 +21,16 @@ Motorn är generell. Allt som skiljer mellan länder, rättsliga ramverk och kli
 
 | ID | Krav | Nivå | Visas i |
 |----|------|------|---------|
-| GEN-01 | Motorn innehåller ingen kod för ett visst land eller en viss rättsakt. Kalender, beräkningsregler, följdkategorier, mallar, processer, referenstyper, klientsystem och texter är konfiguration. | Ska | `config/` |
+| GEN-01 | Motorn innehåller ingen kod för en viss rättsakt. Kalender, beräkningsregler, följdkategorier, mallar, processer, referenstyper, klientsystem och texter är konfiguration. | Ska | `config/` |
 | GEN-02 | Konfigurationen har engelska nycklar. Koder (till exempel `S-GODT`, `AVVIK`, `BH-VERKST`) är data och får skrivas på vilket språk som helst. | Ska | `config/` |
-| GEN-03 | En jurisdiktion har tidszon, veckoslut och helgdagar. Helgdagar anges med regler: fast datum, förskjutning från västlig eller ortodox påsk, veckodag i ett intervall, n:e veckodagen i en månad, eller uttryckliga datum. Varje helgdag har ett slag, till exempel `public` eller `eve`. | Ska | `holidays 2027 --kinds public,eve` |
-| GEN-04 | En beräkningsregel anger flytt till arbetsdag (`roll`), minsta antal arbetsdagar, hur timfrister börjar och vilka slag av helgdagar som inte är arbetsdagar. Regler finns i ramverket (till exempel `EU_PACT`, `EU_1182`) eller i jurisdiktionen (`SE_STATUTORY`). Regeln `NATIONAL` betyder jurisdiktionens egen regel. | Ska | `calc ... --rule NATIONAL` |
-| GEN-05 | En frist kan kopplas till valfria identiteter: process, flöde, aktivitet, händelse, roll eller annat. Referenstyperna definieras i konfigurationen, med tillåtna värden eller `any`. Motorn kontrollerar och sparar referenserna men tolkar dem inte. Klienter kan söka och prenumerera på dem. | Ska | `service-demo` |
-| GEN-06 | Texter (statusar, enheter, veckodagar, meddelanden) finns per språk. Logg och historik sparas som kod och parametrar och kan visas på vilket konfigurerat språk som helst. Mallnamn och följdtexter kan anges per språk. | Ska | `--lang en` |
-| GEN-07 | Konfigurationen kontrolleras när den läses in: okända nycklar, regler, kategorier, jurisdiktioner, referensvärden, mallar och räknare ger fel. Koder utan beskrivning ger en notering. | Ska | `config` |
+| GEN-03 | Sveriges kalender har tidszon, veckoslut och helgdagar och ligger i en konfigurationsfil som kan ändras varje år. Helgdagar anges med regler: fast datum, förskjutning från västlig eller ortodox påsk, veckodag i ett intervall, n:e veckodagen i en månad, eller uttryckliga datum. Varje helgdag har ett slag, till exempel `public` eller `eve`. | Ska | `holidays 2027 --kinds public,eve` |
+| GEN-04 | En beräkningsregel anger flytt till arbetsdag (`roll`), minsta antal arbetsdagar, hur timfrister börjar och vilka slag av helgdagar som inte är arbetsdagar. Regler finns i ramverket (till exempel `EU_PACT`, `EU_1182`) eller i kalenderfilen (`SE_STATUTORY`). Regeln `NATIONAL` betyder kalenderns egen regel. | Ska | `calc ... --rule NATIONAL` |
+| GEN-05 | En frist har ett eget id som applikationen skapar och som aldrig ändras. Den kan också kopplas till referenser som ärendehanteringssystemet anger: `dossId`, `ärendeId`, process, flöde, aktivitet, roll eller annat. Referenstyperna definieras i konfigurationen, med tillåtna värden eller `any`, så att ett nytt ärendehanteringssystem kan få egna typer utan kodändring. Applikationen kontrollerar och sparar referenserna men tolkar dem inte. Fristens id och referenserna skickas oförändrade i varje utgående meddelande, så att mottagaren kan koppla meddelandet till rätt frist. Klienter kan söka och prenumerera på referenserna. | Ska | `service-demo` |
+| GEN-07 | Konfigurationen kontrolleras när den läses in: okända nycklar, regler, kategorier, referensvärden, mallar och räknare ger fel. Koder utan beskrivning ger en notering. | Ska | `config` |
 | GEN-08 | Konfigurationen har en version: versionsnumret i `settings.yaml` och en kontrollsumma över alla filer. | Ska | `config` |
 | GEN-09 | Fristmodellen i dokumentationen är källan för EU-paktens mallar. Ett verktyg bygger ramverksfilen från modellen och en fil med kompletteringar, och kan kontrollera att filen är aktuell. | Ska | `tools/import_fristmodell.py --check` |
-| GEN-10 | Varje id som en frist kan kopplas till (processlista, aktivitet, flöde, roll) finns i en katalog med text per språk (`config/catalogs.yaml`). En referenstyp är strikt (id:t måste finnas i katalogen) eller öppen (andra id godtas och markeras som okända). Öppna kataloger gör att id:n kan läggas in efter hand. | Ska | TC-UIS-01, TC-UIS-02 |
-| GEN-11 | En mall har ett kortnamn (`name`) och kan ha en beskrivande text (`description`), båda per språk. | Ska | TC-UIS-01 |
+| GEN-10 | Varje id som en frist kan kopplas till (processlista, aktivitet, flöde, roll) finns i en katalog med text (`config/catalogs.yaml`). En referenstyp är strikt (id:t måste finnas i katalogen) eller öppen (andra id godtas och markeras som okända). Öppna kataloger gör att id:n kan läggas in efter hand. | Ska | TC-UIS-01, TC-UIS-02 |
+| GEN-11 | En mall har ett kortnamn (`name`) och kan ha en beskrivande text (`description`). | Ska | TC-UIS-01 |
 
 ## 1. Beräkning av slutpunkt
 
@@ -40,10 +39,10 @@ Motorn är generell. Allt som skiljer mellan länder, rättsliga ramverk och kli
 | BER-01 | Händelsedagen räknas inte. | Ska | APR 73 a, AMMR 75 a, 2024/1349 art. 11 a, 1182/71 art. 3.1 | Alla |
 | BER-02 | En frist i veckor eller månader slutar samma veckodag eller datum. Saknas datumet i sista månaden slutar fristen månadens sista dag. År räknas som tolv månader. | Ska | APR 73 b, AMMR 75 b–c | `calc 2027-01-31 "1 month"` |
 | BER-03 | Lördagar, söndagar och helgdagar räknas. Slutar fristen på en sådan dag är nästa arbetsdag sista dag. | Ska | APR 73 c, AMMR 75 d, 1182/71 art. 3.4 | 05, 08, 11 |
-| BER-04 | Helgdagar beräknas för varje år, inklusive rörliga helgdagar, i varje jurisdiktion. Kalendern kan kompletteras med andra dagar. | Ska | 1182/71 art. 2, APR 73 c ("officiella helgdagar i den berörda medlemsstaten") | `holidays 2027` |
+| BER-04 | Helgdagar beräknas för varje år, inklusive rörliga helgdagar, för Sverige. Kalendern kan kompletteras med andra dagar. | Ska | 1182/71 art. 2, APR 73 c ("officiella helgdagar i den berörda medlemsstaten") | `holidays 2027` |
 | BER-05 | En frist på två dagar eller mer ska omfatta minst två arbetsdagar, när beräkningsregeln säger det. | Ska | 1182/71 art. 3.5 | 06 |
 | BER-06 | Arbetsdagar kan användas som enhet. | Ska | APR 23.2 b, AMMR 23.2 b, mottagandedirektivet 27.1 | 12 |
-| BER-07 | En timfrist räknas som förfluten tid i jurisdiktionens tidszon. Enligt 1182/71 börjar den vid nästa hela timme. Den flyttas inte till en arbetsdag. | Ska | 1182/71 art. 3.1, 3.4 | 12 |
+| BER-07 | En timfrist räknas som förfluten tid i svensk tidszon. Enligt 1182/71 börjar den vid nästa hela timme. Den flyttas inte till en arbetsdag. | Ska | 1182/71 art. 3.1, 3.4 | 12 |
 | BER-08 | En frist kan räknas bakåt från en händelse. Den flyttas inte till en arbetsdag. | Ska | 1182/71 art. 3.4, AMMR 67.10 | 10 |
 | BER-09 | Beräkningsregeln anges per mall. Regler som inte är kontrollerade mot källtext i repot markeras (`verified: false`). | Ska | Sidan Tidsfrister, Rättslig grund för beräkningen | `template F-AMMR-46` |
 | BER-10 | Varje beräkning visar stegen, så att resultatet kan förklaras. | Ska | — | `calc` |
@@ -93,7 +92,7 @@ Motorn är generell. Allt som skiljer mellan länder, rättsliga ramverk och kli
 | HP-02 | En process lyssnar på händelser och kan starta, starta om och stoppa frister och räknare. Villkor kan ställas på händelsens data. | Ska | Förvar som händelsestyrd process | 08, 09 |
 | HP-03 | En följd kan skapa en ny händelse, så att frister kan kedjas. | Ska | AMMR 40.8, 41.4, 67.9, UtlL 10:19 | 07, 08 |
 | HP-04 | Ett nytt förvarsbeslut med en annan grund ersätter grundtaket. Samma grund startar inte om taket. | Ska | Beslutskatalogen, K1 | 08 |
-| HP-05 | Processer och mallar definieras i YAML utan kodändring. En process kan ha egen jurisdiktion, beräkningsregel och referenser för sina mallar. | Ska | — | `config/processes/detention.yaml` |
+| HP-05 | Processer och mallar definieras i YAML utan kodändring. En process kan ha egen beräkningsregel och egna referenser för sina mallar. | Ska | — | `config/processes/detention.yaml` |
 
 ## 4b. Bevakning, nivå och egenskap
 
@@ -131,7 +130,7 @@ En frist beskrivs med tre oberoende dimensioner. **Status** är var fristen är 
 | ID | Krav | Nivå | Källa | Visas i |
 |----|------|------|-------|---------|
 | SP-01 | Varje ändring loggas med tid, aktör, källa och slut före och efter. | Ska | Fristmodellen, steg 4 | Alla |
-| SP-02 | Tillståndet kan exporteras som JSON, med texter på valt språk. | Ska | — | `Engine.snapshot`, `Engine.save` |
+| SP-02 | Tillståndet kan exporteras som JSON. | Ska | — | `Engine.snapshot`, `Engine.save` |
 | SP-03 | Tillståndet kan återskapas. Det görs genom att spela upp kommandologgen (DB-01), inte genom att läsa in JSON. | Ska | — | `--service` |
 
 ## 8. Katalog
@@ -161,7 +160,7 @@ Kraven gör det möjligt att bygga ett gränssnitt ovanpå tjänsten. Gränssnit
 
 | ID | Krav | Nivå | Visas i |
 |----|------|------|---------|
-| UIS-01 | Tjänsten ger en katalog med allt ett gränssnitt behöver, med texter på valt språk: mallar med åtgärdsmenyer, startpunkter, händelser och attribut, referenstyper med sina kataloger, enheter, beräkningsregler, följdkategorier och texterna för statusar, nivåer, egenskaper, typer och sätt (`Service.catalog`). Klienten ser bara de mallar den får använda. | Ska | TC-UIS-01 |
+| UIS-01 | Tjänsten ger en katalog med allt ett gränssnitt behöver, med texter: mallar med åtgärdsmenyer, startpunkter, händelser och attribut, referenstyper med sina kataloger, enheter, beräkningsregler, följdkategorier och texterna för statusar, nivåer, egenskaper, typer och sätt (`Service.catalog`). Klienten ser bara de mallar den får använda. | Ska | TC-UIS-01 |
 | UIS-02 | Ögonblicksbilden av ett ärende har för varje frist texten för varje referens, kod och attribut, och mallens beskrivande text. Ett id utan text har värdet null. | Ska | TC-UIS-01, TC-UIS-02 |
 | UIS-03 | En klient med rätten `manage_templates` kan skapa en mall som utkast, publicera den och avveckla den. Utkastet kontrolleras mot konfigurationen innan det sparas. Ett id som konfigurationen redan har kan inte användas. | Ska | TC-UIS-01 |
 | UIS-04 | Varje mallversion sparas och ändras aldrig. En frist från en lagrad mall sparar versionen, så att nya versioner inte ändrar frister som redan finns, och uppspelning ger samma resultat. En avvecklad mall kan inte användas för nya frister. | Ska | TC-UIS-01 |
@@ -197,7 +196,7 @@ Motorn körs som en tjänst som flera system anropar. Tjänstelagret (`service.p
 | API-01 | Tjänsten har ett REST-API med JSON över HTTPS, beskrivet i OpenAPI. Alla funktioner i motorn som krävs ovan går att nå via API:et. | Ska | Inte byggt |
 | API-02 | Klientsystem autentiseras (OAuth2 klientuppgifter eller mTLS). | Ska | Inte byggt |
 | API-03 | Behörigheten styr vilka mallar, händelsekoder, attribut och ärenden ett klientsystem får använda (`config/clients.yaml`). | Ska | Byggt |
-| API-04 | Tider anges med tidszon. Tjänsten lagrar i UTC och räknar i jurisdiktionens tidszon. | Ska | Delvis: tjänstelagret tar emot lokal tid |
+| API-04 | Tider anges med tidszon. Tjänsten lagrar i UTC och räknar i svensk tidszon. | Ska | Delvis: tjänstelagret tar emot lokal tid |
 | API-05 | Tjänsten äger klockan. En schemaläggare ger varningar och skapar följder utan att någon klient anropar (`Service.tick`). | Ska | Byggt, schemaläggaren saknas |
 | API-06 | Kommandon för samma ärende behandlas ett i taget. | Ska | Byggt (skrivlås i SQLite) |
 | API-07 | Varje skrivande anrop kan ha en idempotensnyckel, så att en klient kan försöka igen utan att något sker två gånger. Samma nyckel med en annan begäran avvisas. | Ska | Byggt |
@@ -215,7 +214,7 @@ Detaljerna i händelseformatet är inte beslutade. Krav som hänger på dem har 
 | ID | Krav | Nivå | Status |
 |----|------|------|--------|
 | INT-01 | Tidsfrist-service tar emot händelser genom en prenumeration på Eventströmmar. Ett handläggningsstöd som skapar en händelse behöver inte känna till tidsfristtjänsten. | Ska | Inte byggt |
-| INT-02 | Händelsen har ett eget format som specas separat. Det innehåller minst: ett unikt händelse-id, händelsetyp, avsändande system, tid då det inträffade, `dossId` och/eller `ärendeId` samt egenskaper för tidsfristen. | Ska | Öppen: formatet är inte specat |
+| INT-02 | Händelsen har ett eget format som specas separat. Det innehåller minst: ett unikt händelse-id, händelsetyp, avsändande system, tid då det inträffade, `dossId` och/eller `ärendeId`, avsändarens egen nyckel för fristen (när en frist skapas) och egenskaper för tidsfristen. | Ska | Öppen: formatet är inte specat |
 | INT-03 | Handläggningsstödet anger vad som har hänt. Tidsfrist-service tolkar händelsen till det motorn ska göra (skapa frist, registrera händelse, lägga på åtgärdsattribut, skapa tillfällig frist). Tolkningen konfigureras per händelsetyp. | Ska | Förslag, inte beslutat |
 | INT-04 | Samma händelse kan levereras mer än en gång utan att något sker två gånger. Händelse-id är idempotensnyckel. Samma id med ett annat innehåll avvisas och registreras som fel. | Ska | Inte byggt (motsvarande finns för kommandon) |
 | INT-05 | Händelser för samma dossier eller ärende behandlas ett i taget. Ordningen vid leverans antas inte vara den ordning sakerna inträffade. Beräkningen följer tiden då det inträffade, och ärendet räknas om när en äldre händelse kommer. | Ska | Inte byggt. Skärper API-09 från Bör till Ska |
@@ -225,7 +224,14 @@ Detaljerna i händelseformatet är inte beslutade. Krav som hänger på dem har 
 | INT-09 | Behörigheten styr vilka avsändande system som får skicka vilka händelsetyper, och vilka som får ta emot vilka meddelanden. | Ska | Delvis: `clients.yaml` finns. Behåller API-03 |
 | INT-10 | System som skriver direkt i databasen (SYG, Screening yttre gräns) skriver i samma transaktionsregler som en händelse. Skrivningen ger samma loggpost och samma kontroll. Startdatum för viljeyttring krävs. | Ska | Öppen: vem som äger kontrollen är inte avgjort |
 | INT-11 | Handläggare kan se frister per ärende, per dossier och inne i en handläggningsprocess. Det kräver synkrona läsfrågor i tillägg till strömmarna. | Ska | Inte byggt. Ersätter API-01 för läsning |
-| INT-12 | Gammalt och nytt ärendehanteringssystem arbetar parallellt under en övergångsperiod. Båda skickar händelser i samma format, med avsändande system angivet. Ett ärende kan få händelser från båda och visas på ett sätt. | Ska | Öppen: id-koppling mellan systemen är inte beslutad |
+| INT-12 | Flera ärendehanteringssystem, till exempel gammalt och nytt, kan användas samtidigt mot samma tidsfristapplikation och samma tabeller. Varje system anges som avsändare i händelsen. Systemens egna id och nycklar lagras som referenser (GEN-05), så att inget system behöver känna till ett annat. Utgående meddelanden går till det system som skapade fristen, eller till de system som konfigurationen anger. Behörigheten (INT-09) avgör vilka frister ett system får läsa och ändra. | Ska | Öppen: id-koppling mellan systemen är inte beslutad |
+| INT-17 | Samma frist kan ha referenser från flera ärendehanteringssystem. När ett ärende flyttas från det gamla till det nya systemet behålls fristen och dess id, och det nya systemets referenser läggs till. Samma avsändare och samma egna nyckel ger alltid samma frist (idempotent skapande, INT-04). | Ska | Inte byggt |
+| INT-18 | En frist kan startas från olika lägen och stoppas från olika processer och delprocesser i ärendesystemet. Händelsen pekar ut fristen med frist-id eller med referenser. Startpunkter och stopphändelser per mall är konfiguration. Ett stopp av en frist som redan är avslutad ger ingen felaktig ändring och registreras som en notering. | Ska | Delvis: start- och stopphändelser finns i mallarna. Uppslag på referenser saknas |
+| INT-19 | Samma frist kan visas och ge larm i flera vyer. Larm och uppdateringar skickas till varje vy eller process som prenumererar via referenser. Meddelandet har frist-id och ett larm-id, så att samma larm kan kännas igen när det visas på flera ställen. | Ska | Delvis: prenumeration på referenser finns. Larm-id saknas |
+| INT-20 | Ett frist-id gäller så länge fristen finns i något ärendesystem. När en frist ersätts (ny frist, förfarandebyte) skickas både det gamla och det nya id:t. Ett gammalt id kan slås upp till den frist som gäller nu. | Ska | Delvis: motorn kopplar ersatt och ersättande frist. Uppslag på gammalt id saknas |
+| INT-21 | Varje mall har en ägare som anges i konfigurationen. Ägaren får skapa fristen, ändra den (stoppa, förlänga, frysa, flytta) och ta bort den. Andra system kan läsa fristen och ta emot meddelanden om den. Andra system kan få rätt till enskilda åtgärder, till exempel att registrera en stopphändelse, genom en uttrycklig inställning. En ägare är normalt ett system. Under en övergång kan ägarskapet anges för flera avsändande system, till exempel det gamla och det nya ärendesystemet (INT-12). Behörigheten i INT-09 gäller även här. | Ska | Delvis: behörighet per klient finns (`clients.yaml`). Ägare per mall saknas |
+| INT-22 | När en frist ändras, till exempel stoppas, förlängs, fryses eller ersätts, skickas ändringen till alla som har fristen: ägaren och de system och vyer som prenumererar via referenser (till exempel Förvar och Mottagning). Meddelandet har frist-id, ny status, vilken åtgärd som orsakade ändringen och vem som utförde den. En ändring som en handläggare gör i en vy syns därmed i de andra. | Ska | Delvis: utskick av följder och varningar finns. Meddelande vid varje ändring saknas |
+| INT-23 | Ett larm upphör när fristen stoppas eller ändras så att larmet inte längre gäller. Det kräver ingen kvittering. Kvittering, att en handläggare har sett larmet, kan läggas till. | Kan | Öppen: behovet av kvittering är inte avgjort |
 | INT-13 | Tidsfrist-applikationen visar när krisberedskap är initierad och när trycket är högt. | Bör | Öppen: definition och utlösare saknas |
 | INT-14 | Tidsfrist-applikationen har en översikt och hälsostatus (läget nu, fel, eftersläpning). Statistikkraven i avsnitt 8d gäller. | Ska | Delvis: statistik finns |
 | INT-15 | Tidsfrist-service kan anropa en processmotor (Camunda). | Kan | Öppen: ej beslutat |
@@ -246,7 +252,7 @@ Detaljerna i händelseformatet är inte beslutade. Krav som hänger på dem har 
 | API-10 Prenumerationer | Omformulerat | INT-08 |
 | API-11 Konfigurationsändringar | Oförändrat | — |
 | API-12 Avvisade åtgärder | Omformulerat | INT-07 |
-| API-13 Externa id | Omformulerat | INT-06, INT-12 |
+| API-13 Externa id | Omformulerat | INT-06, INT-12, INT-17, INT-18, INT-19, INT-20, INT-21, INT-22, GEN-05 |
 | API-14 Personuppgifter | Oförändrat | — |
 
 ## 10. Avgränsning
@@ -256,8 +262,6 @@ Det som saknas nu:
 - HTTP-API, autentisering och schemaläggare (avsnitt 9)
 - PostgreSQL-lagring och ögonblicksbilder att spela upp från (DB-07, DB-08)
 - användargränssnitt och integration med ärendesystem
-- helgdagar för andra länder än Sverige (formatet finns, filerna saknas)
-- engelska mallnamn för EU-pakten (fristmodellen har bara svenska texter)
 
 ---
 

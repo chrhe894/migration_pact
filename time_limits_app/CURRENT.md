@@ -24,9 +24,13 @@ Konfiguration: version `2026.12.1`, 1 jurisdiktion (SE), 3 beräkningsregler, 44
 
 ---
 
+## Flytt och avgränsning
+
+Python-koden (`time_limits/`, `tools/`, `prototype/`, `pyproject.toml`, `requirements.txt`) ligger nu i `others/time_limits_python/` som referens. `config/`, `tests/`, `examples/` och `docs/` ligger kvar här. Kör `py -m time_limits test --quiet` och `py tools/gen_testfall.py --check` från `others/time_limits_python/`. Skärmbilderna ligger i `ux/`. Flera länder och språkstöd är borttagna ur kraven: tjänsten är till för Sverige och använder svenska texter, men konfigurationen är kvar eftersom framtidens ärendesystem inte är kända. Python-koden har fortfarande språk- och jurisdiktionsstöd, men det styr inga krav.
+
 ## Ny arkitektur (Node, händelser via Eventströmmar)
 
-Beslutat: bygga om i Node. Skiss: `docs/diagrams/arkitektur.pu`. Handläggningsstöd skickar händelser till Eventströmmar, Tidsfrist-service prenumererar. Nya krav INT-01 till INT-16 i `docs/krav.md` avsnitt 9b, design i `docs/design.md` avsnitt 10.8. Avsnitt 9 och 10.1–10.7 beskriver det gamla REST-upplägget och ligger kvar tills de nya kraven är prövade. Öppet: händelseformatet, leveransgarantier, SYG:s kontroll, id-koppling gammalt/nytt ärendesystem, krisberedskap, Camunda.
+Beslutat: bygga om i Node. Skiss: `docs/diagrams/arkitektur.pu`. Handläggningsstöd skickar händelser till Eventströmmar, Tidsfrist-service prenumererar. Nya krav INT-01 till INT-23 i `docs/krav.md` avsnitt 9b, design i `docs/design.md` avsnitt 10.8. Avsnitt 9 och 10.1–10.7 beskriver det gamla REST-upplägget och ligger kvar tills de nya kraven är prövade. Öppet: händelseformatet, leveransgarantier, SYG:s kontroll, id-koppling gammalt/nytt ärendesystem, krisberedskap, Camunda.
 
 ## Senast gjort: prototyp
 
@@ -38,7 +42,7 @@ Byggt i `prototype/` (bara standardbiblioteket, lyssnar på 127.0.0.1):
 - `sim.py`: tjänsten med SQLite (`prototype/prototype.db`), simulerad klocka, körning dag för dag med `daily_rollup`, notiser till en låtsad uppgiftslista, förhandsvisning utan att spara (`Demo.preview`).
 - `web.py`, `ui.py`: sidorna översikt, frister, individer, individ (tidslinje, beräkning, historik, formulär med förhandsvisning), ny frist (med provräkning), mallar och ny mall, statistik, låtsassystem, om. JSON under `/api/...`.
 - `prototype/config/`: egen `settings.yaml` som använder den riktiga konfigurationen, och egna `clients.yaml` och `catalogs.yaml` (påhittade aktiviteter och flöden).
-- Skärmbilder i `docs/prototype-bilder/` (tagna med Edge i bakgrunden).
+- Skärmbilder i `ux/` (tagna med Edge i bakgrunden).
 
 Demoläge (senare ändring): de anslutna systemen är interna (Mottagning, Ärendehantering, Överklagande, Förvar, Statistik, Handläggare) i stället för polisen, domstolarna och Kriminalvården. Gränssnittet har inga texter om låtsasdata eller "skulle kunna", och visar inga planerade händelser. Sidorna heter Anslutna system och Om.
 
@@ -99,7 +103,7 @@ Möjliga nästa steg: HTTP-API (`GET /statistics/...`), export till datalager (S
 ## Komma igång igen
 
 ```bash
-cd time_limits_app
+cd others/time_limits_python
 py -m time_limits test --quiet          # alla testfall, ska ge "59 of 59 runs pass"
 py tools/gen_testfall.py --check        # testfall.md aktuell och alla krav täckta
 py tools/import_fristmodell.py --check  # ramverksfilen aktuell mot fristmodellen
@@ -107,7 +111,7 @@ py -m time_limits config                # konfigurationen och dess version
 ```
 
 - I senaste sessionen pekade `python` på Microsoft Store-alias, så kommandona kördes med `py`. Testernas `run`-steg använder samma tolk som körs, så båda fungerar.
-- Ändras fristmodellen (`docs/shared/time-limits/data/fristmodell.yaml`): kör `py scripts/gen-fristmodell.py` i repots rot och sedan `py tools/import_fristmodell.py` i appen.
+- Ändras fristmodellen (`docs/shared/time-limits/data/fristmodell.yaml`): kör `py scripts/gen-fristmodell.py` i repots rot och sedan `py tools/import_fristmodell.py` i `others/time_limits_python/`.
 - Diagram: `java -jar ../../../plantuml.jar -tsvg x.pu` i `docs/diagrams/`.
 - Bygg kunskapsbasen i repots rot (referenserna kopieras in tillfälligt och tas bort efteråt):
 

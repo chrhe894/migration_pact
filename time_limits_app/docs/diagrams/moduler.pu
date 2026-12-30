@@ -1,37 +1,34 @@
 @startuml moduler
-title Moduler och dataflöde
+title Komponenter och dataflöde
 skinparam defaultFontName Arial
 skinparam componentStyle rectangle
 left to right direction
-
 package "Konfiguration (config/)" {
   file "settings.yaml" as SET
-  file "jurisdictions/*.yaml\nkalender, tidszon,\nnationell regel" as JUR
-  file "frameworks/*/time_limits.yaml\nregler, koder, mallar" as FW
-  file "processes/*.yaml\nmallar, räknare, handlers" as PY
-  file "reference_types.yaml\nconsequence_categories.yaml\nclients.yaml\nlabels/*.yaml" as OTH
+  file "kalender\ntidszon, helgdagar,\nnationell regel" as JUR
+  file "frameworks/*\nregler, koder, mallar" as FW
+  file "processes/*\nmallar, räknare, handlers" as PY
+  file "referenstyper, följdkategorier,\nklienter, texter" as OTH
 }
 file "fristmodell.yaml\n(docs/shared/time-limits/data)" as FM
 file "overrides.yaml" as OV
-[tools/import_fristmodell.py] as IMP
-
-package "time_limits" {
-  [config.py\nload_config, Config] as CFG
-  [templates.py] as TPL
-  [process.py\nProcess] as PROC
-  [engine.py\nEngine] as ENG
-  [rules.py\nCalcRule, compute_end] as RUL
-  [calendar.py\nCalendar] as CAL
-  [i18n.py\nLabels, Msg] as I18N
-  [accumulator.py\nCounter] as ACC
-  [model.py\nTemplate, Deadline, Event,\nOutcome, Notice, AuditEntry] as MOD
-  [commands.py\ncreate, adhoc, attribute,\nevent, advance] as CMD
-  [service.py\nService] as SVC
-  [store.py\nSqliteStore] as STO
+[Verktyg:\nbygg ramverksfil] as IMP
+package "Tidsfristmotor och tjänst" {
+  [Konfiguration\nläsa och kontrollera] as CFG
+  [Mallar] as TPL
+  [Processer] as PROC
+  [Motor] as ENG
+  [Beräkningsregler\nberäkna slut] as RUL
+  [Kalender] as CAL
+  [Texter\nkod + parametrar] as I18N
+  [Räknare\nsammanräkning] as ACC
+  [Datamodell\nmall, frist, händelse,\nföljd, varning, logg] as MOD
+  [Kommandon\nskapa, tillfällig frist, attribut,\nhändelse, flytta tiden] as CMD
+  [Tjänstelager] as SVC
+  [Lagring] as STO
 }
-database "SQLite" as DB
+database "Databas" as DB
 actor "Klientsystem" as CL
-
 FM --> IMP
 OV --> IMP
 IMP --> FW : genererar
@@ -42,7 +39,7 @@ PY --> CFG
 OTH --> CFG
 CFG --> TPL
 CFG --> PROC
-CFG --> ENG : mallar, kalendrar, regler,\nkategorier, texter, varningsgränser
+CFG --> ENG : mallar, kalender, regler,\nkategorier, texter, varningsgränser
 CL --> SVC : kommandon
 SVC --> CMD
 CMD --> ENG

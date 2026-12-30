@@ -19,7 +19,7 @@ Ett testfall körs i ett eller två **lägen**:
 
 Tider utan klockslag betyder kl. 12:00. Ett tidssteg flyttar klockan och behandlar varningar och utgångar fram till tiden. I tjänsteläget sparas det som ett `advance`-kommando. Ett tidssteg med `tick` anropar i stället schemaläggarens `tick`, som bara flyttar klockan om något är på tur.
 
-Antal: 33 testfall och exempel, 120 Ska-krav, 7 Bör-krav.
+Antal: 33 testfall och exempel, 125 Ska-krav, 7 Bör-krav.
 
 ---
 
@@ -27,24 +27,23 @@ Antal: 33 testfall och exempel, 120 Ska-krav, 7 Bör-krav.
 
 | Krav | Nivå | Krav i korthet | Testfall | Övrig täckning |
 |------|------|----------------|----------|----------------|
-| GEN-01 | Ska | Motorn innehåller ingen kod för ett visst land eller en viss rättsakt. Kalender, beräknin… | — | granskning |
+| GEN-01 | Ska | Motorn innehåller ingen kod för en viss rättsakt. Kalender, beräkningsregler, följdkatego… | — | granskning |
 | GEN-02 | Ska | Konfigurationen har engelska nycklar. Koder (till exempel S-GODT, AVVIK, BH-VERKST) är da… | — | granskning |
-| GEN-03 | Ska | En jurisdiktion har tidszon, veckoslut och helgdagar. Helgdagar anges med regler: fast da… | [TC-BER-02](#tc-ber-02-beräkning-helgdagar-aftnar-per-beräkningsregel-regeln-national-och-extra-helgdag), [TC-CLI-01](#tc-cli-01-konfiguration-ramverksfilen-och-kommandoraden) |  |
+| GEN-03 | Ska | Sveriges kalender har tidszon, veckoslut och helgdagar och ligger i en konfigurationsfil… | [TC-BER-02](#tc-ber-02-beräkning-helgdagar-aftnar-per-beräkningsregel-regeln-national-och-extra-helgdag), [TC-CLI-01](#tc-cli-01-konfiguration-ramverksfilen-och-kommandoraden) |  |
 | GEN-04 | Ska | En beräkningsregel anger flytt till arbetsdag (roll), minsta antal arbetsdagar, hur timfr… | [TC-BER-02](#tc-ber-02-beräkning-helgdagar-aftnar-per-beräkningsregel-regeln-national-och-extra-helgdag) |  |
-| GEN-05 | Ska | En frist kan kopplas till valfria identiteter: process, flöde, aktivitet, händelse, roll… | [TC-GEN-01](#tc-gen-01-referenser-och-språk) |  |
-| GEN-06 | Ska | Texter (statusar, enheter, veckodagar, meddelanden) finns per språk. Logg och historik sp… | [TC-GEN-01](#tc-gen-01-referenser-och-språk) |  |
-| GEN-07 | Ska | Konfigurationen kontrolleras när den läses in: okända nycklar, regler, kategorier, jurisd… | [TC-CLI-01](#tc-cli-01-konfiguration-ramverksfilen-och-kommandoraden) |  |
+| GEN-05 | Ska | En frist har ett eget id som applikationen skapar och som aldrig ändras. Den kan också ko… | [TC-GEN-01](#tc-gen-01-referenser-och-språk) |  |
+| GEN-07 | Ska | Konfigurationen kontrolleras när den läses in: okända nycklar, regler, kategorier, refere… | [TC-CLI-01](#tc-cli-01-konfiguration-ramverksfilen-och-kommandoraden) |  |
 | GEN-08 | Ska | Konfigurationen har en version: versionsnumret i settings.yaml och en kontrollsumma över… | [TC-CLI-01](#tc-cli-01-konfiguration-ramverksfilen-och-kommandoraden) |  |
 | GEN-09 | Ska | Fristmodellen i dokumentationen är källan för EU-paktens mallar. Ett verktyg bygger ramve… | [TC-CLI-01](#tc-cli-01-konfiguration-ramverksfilen-och-kommandoraden) |  |
 | GEN-10 | Ska | Varje id som en frist kan kopplas till (processlista, aktivitet, flöde, roll) finns i en… | [TC-UIS-01](#tc-uis-01-mall-från-gränssnittet-utkast-publicering-versioner-och-texter), [TC-UIS-02](#tc-uis-02-texter-för-idn-i-konfigurationens-mallar-och-id-som-saknas-i-katalogen) |  |
-| GEN-11 | Ska | En mall har ett kortnamn (name) och kan ha en beskrivande text (description), båda per sp… | [TC-UIS-01](#tc-uis-01-mall-från-gränssnittet-utkast-publicering-versioner-och-texter) |  |
+| GEN-11 | Ska | En mall har ett kortnamn (name) och kan ha en beskrivande text (description). | [TC-UIS-01](#tc-uis-01-mall-från-gränssnittet-utkast-publicering-versioner-och-texter) |  |
 | BER-01 | Ska | Händelsedagen räknas inte. | [TC-BER-01](#tc-ber-01-beräkning-månadens-sista-dag-år-veckor-och-flytt-till-arbetsdag) | varje körning |
 | BER-02 | Ska | En frist i veckor eller månader slutar samma veckodag eller datum. Saknas datumet i sista… | [TC-BER-01](#tc-ber-01-beräkning-månadens-sista-dag-år-veckor-och-flytt-till-arbetsdag) |  |
 | BER-03 | Ska | Lördagar, söndagar och helgdagar räknas. Slutar fristen på en sådan dag är nästa arbetsda… | [TC-BER-01](#tc-ber-01-beräkning-månadens-sista-dag-år-veckor-och-flytt-till-arbetsdag), [TC-BER-02](#tc-ber-02-beräkning-helgdagar-aftnar-per-beräkningsregel-regeln-national-och-extra-helgdag), [EX-05](#ex-05-apr-354357-förlängning-gemensamt-tak-och-uppskjutande), [EX-06](#ex-06-screening-118271-art-35-och-förkortning-efter-72-timmar), [EX-08](#ex-08-förvar-sökande-domstolsfrist-och-utebliven-ny-prövning), [EX-11](#ex-11-apr-512-förlängningar-som-inte-får-kombineras-och-förfarandebyte-vid-sårbarhet) |  |
-| BER-04 | Ska | Helgdagar beräknas för varje år, inklusive rörliga helgdagar, i varje jurisdiktion. Kalen… | [TC-BER-02](#tc-ber-02-beräkning-helgdagar-aftnar-per-beräkningsregel-regeln-national-och-extra-helgdag) |  |
+| BER-04 | Ska | Helgdagar beräknas för varje år, inklusive rörliga helgdagar, för Sverige. Kalendern kan… | [TC-BER-02](#tc-ber-02-beräkning-helgdagar-aftnar-per-beräkningsregel-regeln-national-och-extra-helgdag) |  |
 | BER-05 | Ska | En frist på två dagar eller mer ska omfatta minst två arbetsdagar, när beräkningsregeln s… | [TC-BER-03](#tc-ber-03-beräkning-timfrister-arbetsdagar-och-minst-två-arbetsdagar-118271), [EX-06](#ex-06-screening-118271-art-35-och-förkortning-efter-72-timmar) |  |
 | BER-06 | Ska | Arbetsdagar kan användas som enhet. | [TC-BER-03](#tc-ber-03-beräkning-timfrister-arbetsdagar-och-minst-två-arbetsdagar-118271), [EX-12](#ex-12-polisens-screening-bakdaterade-startpunkter-och-ansökan-hos-polisen) |  |
-| BER-07 | Ska | En timfrist räknas som förfluten tid i jurisdiktionens tidszon. Enligt 1182/71 börjar den… | [TC-BER-03](#tc-ber-03-beräkning-timfrister-arbetsdagar-och-minst-två-arbetsdagar-118271), [EX-12](#ex-12-polisens-screening-bakdaterade-startpunkter-och-ansökan-hos-polisen) |  |
+| BER-07 | Ska | En timfrist räknas som förfluten tid i svensk tidszon. Enligt 1182/71 börjar den vid näst… | [TC-BER-03](#tc-ber-03-beräkning-timfrister-arbetsdagar-och-minst-två-arbetsdagar-118271), [EX-12](#ex-12-polisens-screening-bakdaterade-startpunkter-och-ansökan-hos-polisen) |  |
 | BER-08 | Ska | En frist kan räknas bakåt från en händelse. Den flyttas inte till en arbetsdag. | [EX-10](#ex-10-frister-on-demand-obestämd-frist-med-mål-och-bakåträknad-varseltid) |  |
 | BER-09 | Ska | Beräkningsregeln anges per mall. Regler som inte är kontrollerade mot källtext i repot ma… | [TC-BER-02](#tc-ber-02-beräkning-helgdagar-aftnar-per-beräkningsregel-regeln-national-och-extra-helgdag), [TC-CLI-01](#tc-cli-01-konfiguration-ramverksfilen-och-kommandoraden) |  |
 | BER-10 | Ska | Varje beräkning visar stegen, så att resultatet kan förklaras. | [TC-BER-01](#tc-ber-01-beräkning-månadens-sista-dag-år-veckor-och-flytt-till-arbetsdag), [TC-CLI-01](#tc-cli-01-konfiguration-ramverksfilen-och-kommandoraden) |  |
@@ -79,7 +78,7 @@ Antal: 33 testfall och exempel, 120 Ska-krav, 7 Bör-krav.
 | HP-02 | Ska | En process lyssnar på händelser och kan starta, starta om och stoppa frister och räknare.… | [TC-HP-01](#tc-hp-01-förvar-samma-grund-startar-inte-om-grundtaket-ny-grund-ersätter-det), [EX-08](#ex-08-förvar-sökande-domstolsfrist-och-utebliven-ny-prövning), [EX-09](#ex-09-förvar-barn-i-säkerhetsärende-sammanlagd-tid-över-två-perioder) |  |
 | HP-03 | Ska | En följd kan skapa en ny händelse, så att frister kan kedjas. | [EX-07](#ex-07-ammr-408-tyst-godkännande-startar-beslut-och-överföring), [EX-08](#ex-08-förvar-sökande-domstolsfrist-och-utebliven-ny-prövning) |  |
 | HP-04 | Ska | Ett nytt förvarsbeslut med en annan grund ersätter grundtaket. Samma grund startar inte o… | [TC-HP-01](#tc-hp-01-förvar-samma-grund-startar-inte-om-grundtaket-ny-grund-ersätter-det), [EX-08](#ex-08-förvar-sökande-domstolsfrist-och-utebliven-ny-prövning) |  |
-| HP-05 | Ska | Processer och mallar definieras i YAML utan kodändring. En process kan ha egen jurisdikti… | [TC-HP-01](#tc-hp-01-förvar-samma-grund-startar-inte-om-grundtaket-ny-grund-ersätter-det) |  |
+| HP-05 | Ska | Processer och mallar definieras i YAML utan kodändring. En process kan ha egen beräknings… | [TC-HP-01](#tc-hp-01-förvar-samma-grund-startar-inte-om-grundtaket-ny-grund-ersätter-det) |  |
 | BEV-01 | Ska | Motorn varnar när en konfigurerbar tid återstår av fristen, till exempel 7 dagar. Varning… | [TC-BEV-01](#tc-bev-01-bevakning-egen-varningsgräns-och-händelse-vid-varning), [EX-13](#ex-13-bevakning-varning-när-en-viss-tid-återstår-nivå-och-egenskap) |  |
 | BEV-02 | Ska | Varningsgränsen väljs i ordningen: fristens egen gräns, mallens gräns, gränsen för friste… | [TC-BEV-01](#tc-bev-01-bevakning-egen-varningsgräns-och-händelse-vid-varning), [EX-13](#ex-13-bevakning-varning-när-en-viss-tid-återstår-nivå-och-egenskap) |  |
 | BEV-03 | Ska | Gränsen kan anges i timmar, dagar, arbetsdagar, veckor eller månader. Med arbetsdagar ges… | [EX-13](#ex-13-bevakning-varning-när-en-viss-tid-återstår-nivå-och-egenskap) |  |
@@ -95,7 +94,7 @@ Antal: 33 testfall och exempel, 120 Ska-krav, 7 Bör-krav.
 | FÖ-03 | Ska | En kategori med hard_limit (nu "förbud") markeras som hård gräns i följden. | [EX-09](#ex-09-förvar-barn-i-säkerhetsärende-sammanlagd-tid-över-två-perioder) |  |
 | FÖ-04 | Ska | En åtgärd kan ha en egen följd, till exempel frigivning vid förvar. | [EX-04](#ex-04-ammr-453-och-454-förvar-frigivning-och-återgång) |  |
 | SP-01 | Ska | Varje ändring loggas med tid, aktör, källa och slut före och efter. | [EX-01](#ex-01-ammr-462-överföring-när-personen-avviker) | varje körning |
-| SP-02 | Ska | Tillståndet kan exporteras som JSON, med texter på valt språk. | — | granskning |
+| SP-02 | Ska | Tillståndet kan exporteras som JSON. | — | granskning |
 | SP-03 | Ska | Tillståndet kan återskapas. Det görs genom att spela upp kommandologgen (DB-01), inte gen… | — | varje körning i tjänsteläget |
 | KAT-01 | Ska | EU-paktens mallar byggs från fristmodellen i dokumentationen och kompletteras med följdka… | [TC-CLI-01](#tc-cli-01-konfiguration-ramverksfilen-och-kommandoraden) |  |
 | KAT-02 | Ska | Kompletteringarna kontrolleras när ramverksfilen byggs: de måste avse frister och åtgärde… | [TC-CLI-01](#tc-cli-01-konfiguration-ramverksfilen-och-kommandoraden) |  |
@@ -108,7 +107,7 @@ Antal: 33 testfall och exempel, 120 Ska-krav, 7 Bör-krav.
 | DB-06 | Ska | Lagringen sker nu i SQLite (standardbiblioteket). Gränssnittet är detsamma för en Postgre… | — | varje körning i tjänsteläget |
 | DB-07 | Bör | PostgreSQL-lagring för drift med flera serverinstanser. | — | inte byggt |
 | DB-08 | Bör | Ögonblicksbilder att spela upp från, så att långa ärenden inte behöver spelas upp från bö… | — | inte byggt |
-| UIS-01 | Ska | Tjänsten ger en katalog med allt ett gränssnitt behöver, med texter på valt språk: mallar… | [TC-UIS-01](#tc-uis-01-mall-från-gränssnittet-utkast-publicering-versioner-och-texter) |  |
+| UIS-01 | Ska | Tjänsten ger en katalog med allt ett gränssnitt behöver, med texter: mallar med åtgärdsme… | [TC-UIS-01](#tc-uis-01-mall-från-gränssnittet-utkast-publicering-versioner-och-texter) |  |
 | UIS-02 | Ska | Ögonblicksbilden av ett ärende har för varje frist texten för varje referens, kod och att… | [TC-UIS-01](#tc-uis-01-mall-från-gränssnittet-utkast-publicering-versioner-och-texter), [TC-UIS-02](#tc-uis-02-texter-för-idn-i-konfigurationens-mallar-och-id-som-saknas-i-katalogen) |  |
 | UIS-03 | Ska | En klient med rätten manage_templates kan skapa en mall som utkast, publicera den och avv… | [TC-UIS-01](#tc-uis-01-mall-från-gränssnittet-utkast-publicering-versioner-och-texter) |  |
 | UIS-04 | Ska | Varje mallversion sparas och ändras aldrig. En frist från en lagrad mall sparar versionen… | [TC-UIS-01](#tc-uis-01-mall-från-gränssnittet-utkast-publicering-versioner-och-texter) |  |
@@ -128,7 +127,7 @@ Antal: 33 testfall och exempel, 120 Ska-krav, 7 Bör-krav.
 | API-01 | Ska | Tjänsten har ett REST-API med JSON över HTTPS, beskrivet i OpenAPI. Alla funktioner i mot… | — | inte byggt |
 | API-02 | Ska | Klientsystem autentiseras (OAuth2 klientuppgifter eller mTLS). | — | inte byggt |
 | API-03 | Ska | Behörigheten styr vilka mallar, händelsekoder, attribut och ärenden ett klientsystem får… | [TC-API-01](#tc-api-01-tjänsten-behörighet-idempotens-och-kommandon-som-misslyckas) |  |
-| API-04 | Ska | Tider anges med tidszon. Tjänsten lagrar i UTC och räknar i jurisdiktionens tidszon. | — | inte byggt |
+| API-04 | Ska | Tider anges med tidszon. Tjänsten lagrar i UTC och räknar i svensk tidszon. | — | inte byggt |
 | API-05 | Ska | Tjänsten äger klockan. En schemaläggare ger varningar och skapar följder utan att någon k… | [TC-DB-01](#tc-db-01-tjänsten-nästa-tidpunkt-schemaläggning-tick-och-outbox) |  |
 | API-06 | Ska | Kommandon för samma ärende behandlas ett i taget. | — | granskning |
 | API-07 | Ska | Varje skrivande anrop kan ha en idempotensnyckel, så att en klient kan försöka igen utan… | [TC-API-01](#tc-api-01-tjänsten-behörighet-idempotens-och-kommandon-som-misslyckas) |  |
@@ -150,7 +149,13 @@ Antal: 33 testfall och exempel, 120 Ska-krav, 7 Bör-krav.
 | INT-09 | Ska | Behörigheten styr vilka avsändande system som får skicka vilka händelsetyper, och vilka s… | — | inte byggt |
 | INT-10 | Ska | System som skriver direkt i databasen (SYG, Screening yttre gräns) skriver i samma transa… | — | inte byggt |
 | INT-11 | Ska | Handläggare kan se frister per ärende, per dossier och inne i en handläggningsprocess. De… | — | inte byggt |
-| INT-12 | Ska | Gammalt och nytt ärendehanteringssystem arbetar parallellt under en övergångsperiod. Båda… | — | inte byggt |
+| INT-12 | Ska | Flera ärendehanteringssystem, till exempel gammalt och nytt, kan användas samtidigt mot s… | — | inte byggt |
+| INT-17 | Ska | Samma frist kan ha referenser från flera ärendehanteringssystem. När ett ärende flyttas f… | — | inte byggt |
+| INT-18 | Ska | En frist kan startas från olika lägen och stoppas från olika processer och delprocesser i… | — | inte byggt |
+| INT-19 | Ska | Samma frist kan visas och ge larm i flera vyer. Larm och uppdateringar skickas till varje… | — | inte byggt |
+| INT-20 | Ska | Ett frist-id gäller så länge fristen finns i något ärendesystem. När en frist ersätts (ny… | — | inte byggt |
+| INT-21 | Ska | Varje mall har en ägare som anges i konfigurationen. Ägaren får skapa fristen, ändra den… | — | inte byggt |
+| INT-22 | Ska | När en frist ändras, till exempel stoppas, förlängs, fryses eller ersätts, skickas ändrin… | — | inte byggt |
 | INT-13 | Bör | Tidsfrist-applikationen visar när krisberedskap är initierad och när trycket är högt. | — | inte byggt |
 | INT-14 | Ska | Tidsfrist-applikationen har en översikt och hälsostatus (läget nu, fel, eftersläpning). S… | — | inte byggt |
 | INT-16 | Ska | Tjänsten äger klockan (API-05). En schemaläggare ger varningar och skapar följder utan at… | — | granskning |
@@ -192,6 +197,12 @@ Antal: 33 testfall och exempel, 120 Ska-krav, 7 Bör-krav.
 | INT-12 | Ska | Inte byggt | Planned: events from the old and the new case system for one case give one set of deadlines. |
 | INT-13 | Bör | Inte byggt | Planned: define when crisis readiness is initiated and when pressure is high, then check the overview. |
 | INT-14 | Ska | Inte byggt | Planned: the overview shows the present state, errors and backlog. |
+| INT-17 | Ska | Inte byggt | Planned: create a deadline from system A, add the references of system B, and send a message. It carries the deadline id and both sets of references. A repeated create with the same sender and key gives the same deadline. |
+| INT-18 | Ska | Inte byggt | Planned: start a deadline from two different start events and stop it from two different processes, addressed by id and by references. A stop of a finished deadline changes nothing and is noted. |
+| INT-19 | Ska | Inte byggt | Planned: subscribe two views to the same deadline through different references. Both get the alarm, with the same alarm id. |
+| INT-20 | Ska | Inte byggt | Planned: replace a deadline by a successor. The message carries both ids. A lookup of the old id gives the current deadline. |
+| INT-21 | Ska | Inte byggt | Planned: the owner creates, changes and deletes a deadline. Another system reads it and is rejected when it tries to change it, unless the configuration grants that action. |
+| INT-22 | Ska | Inte byggt | Planned: stop a deadline from one view. The owner and every subscribing system receive a message with the new status, the action and the actor. |
 | INT-16 | Ska | Granskning | As API-05. Check that the scheduler produces warnings and outcomes without an incoming event. |
 | BEV-08 | Bör | Inte byggt | Planned: a warning reaches a user's task list through a subscription. |
 | DB-07 | Bör | Inte byggt | Planned: run every test case in service mode against PostgreSQL. |
@@ -399,7 +410,7 @@ Inlämnandet är registrerat innan fristen för upptagande skapas, så den start
 
 ### TC-GEN-01 Referenser och språk
 
-**Täcker:** GEN-05, GEN-06, FR-08. **Läge:** direkt och tjänst. **Fil:** [`tests/tc_gen_01_referenser_sprak.yaml`](../tests/tc_gen_01_referenser_sprak.yaml). **Ärende:** `T-GEN-1`.
+**Täcker:** GEN-05, FR-08. **Läge:** direkt och tjänst. **Fil:** [`tests/tc_gen_01_referenser_sprak.yaml`](../tests/tc_gen_01_referenser_sprak.yaml). **Ärende:** `T-GEN-1`.
 
 En frist får egna referenser utöver mallens. Ett värde som inte är tillåtet och en okänd referenstyp avvisas. Sökning på referenser hittar fristen. Utskriften är på engelska, men EU-paktens mallnamn är svenska eftersom fristmodellen bara har svenska texter.
 

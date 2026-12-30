@@ -1,28 +1,38 @@
 @startuml oversikt
-title Tidsfristtjänsten i korthet
+title Tidsfristapplikationen i korthet
+skinparam shadowing false
 skinparam defaultFontName Arial
 skinparam componentStyle rectangle
-skinparam shadowing false
 left to right direction
-
-actor "Klientsystem\n(ärendesystem, polis,\ndomstol, portal)" as CL
-
-rectangle "Tidsfristtjänsten" {
-  [HTTP-API\n(planerat)] as API
-  [Tjänstelager\nbehörighet, idempotens,\nlås, uppspelning] as SVC
-  [Motor\nräknar frister,\ntar emot händelser\noch attribut] as ENG
-  [Schemaläggare\n(planerad)\nanropar tick] as SCH
+package "Handläggningsstöd" as HS {
+  [Handläggare] as HAN
+  [Ärendesystem] as AS
 }
-
-file "Konfiguration\n(YAML)\nland, regler, mallar,\nprocesser, klienter, texter" as CFG
-database "Databas\nkommandologg,\närenden, outbox" as DB
-actor "Prenumeranter\n(webhook)" as SUB
-
-CL --> API : kommandon\n(skapa, händelse,\nattribut)
-API --> SVC
-SCH --> SVC
-SVC --> ENG : spela upp +\ntillämpa
-CFG --> ENG
-SVC --> DB
-DB ..> SUB : varningar\noch följder
+[Eventströmmar] as ES
+[Tidsfrist-service] as TS
+package "Tidsfrist-applikation" as TA {
+  [Tidsfristinstanser] as TI
+  [Krisberedskap initierad] as KB
+  [Upptäckta fel] as UF
+  [Översikt / hälsostatus] as OH
+  [Högt tryck] as HT
+}
+package "Andra handläggningsstöd" as AH {
+  [Mottagning] as MOT
+  [Förvar] as FOR
+  [Överklagande / Domstol] as OVK
+  [Statistik] as STA
+}
+database "Databas" as DB
+file "Konfiguration (YAML)\nmallar, regler, kalender,\nreferenstyper, ägare, texter" as CFG
+[Camunda] as CAM
+[SYG] as SYG
+HS --> ES : Events
+ES --> TS : Events\n(eget format)
+TS <--> TA
+TS --> AH : varningar, följder,\nändringar
+TS --> DB
+TS ..> CAM : ev.
+CFG --> TA
+SYG --> DB : direkt skrivning
 @enduml

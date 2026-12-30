@@ -1,6 +1,6 @@
 id: TC-GEN-01
 name: "Referenser och språk"
-covers: [GEN-05, GEN-06, FR-08]
+covers: [GEN-05, FR-08]
 description: >
   En frist får egna referenser utöver mallens. Ett värde som inte är tillåtet och en okänd
   referenstyp avvisas. Sökning på referenser hittar fristen. Utskriften är på engelska, men

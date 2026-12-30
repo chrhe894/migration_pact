@@ -6,9 +6,9 @@ Det här dokumentet är en introduktion för utvecklare och arkitekter. Det besk
 
 ## 1. Vad är det?
 
-En tjänst som håller reda på **tidsfrister i ärenden**. Ett klientsystem berättar vad som har hänt i ett ärende. Tjänsten räknar ut när fristerna går ut, varnar innan, och säger vad som händer när en frist passeras.
+En tjänst som håller reda på **tidsfrister i ärenden**. Ett handläggningsstöd berättar, via Eventströmmar, vad som har hänt i ett ärende. Tjänsten räknar ut när fristerna går ut, varnar innan, och säger vad som händer när en frist passeras.
 
-Tjänsten kan inget om ett visst land eller en viss lag. Allt sådant är **konfiguration**: kalender, beräkningsregler, vilka frister som finns och hur de kan ändras. Den konfiguration som finns nu är EU:s migrationspakt och Sverige.
+Tjänsten har ingen inbyggd kunskap om en viss lag. Allt sådant är **konfiguration**: kalender, beräkningsregler, vilka frister som finns, vem som äger dem och hur de kan ändras. Den konfiguration som finns nu är EU:s migrationspakt och svensk rätt.
 
 ![Tidsfristtjänsten i korthet](diagrams/oversikt.svg)
 
@@ -65,33 +65,34 @@ En frist har tre egenskaper som hålls isär:
 ---
 
 ## 4. Arkitektur
-
-Koden är Python 3.10 med bara PyYAML som beroende. Den består av fyra lager.
-
-| Lager | Moduler | Ansvar | Vet om lagring? |
-|-------|---------|--------|:---:|
-| **Konfiguration** | `config.py`, `templates.py`, `i18n.py` | Läser och kontrollerar YAML-filerna. Ger mallar, kalendrar, regler och texter | Nej |
-| **Motor** | `engine.py`, `rules.py`, `calendar.py`, `process.py`, `accumulator.py`, `model.py` | All logik för frister. Ett ärende i minnet. Ingen nätverkskod, ingen databas | Nej |
-| **Kommandon** | `commands.py` | Det enda sättet att ändra ett ärende: `create`, `adhoc`, `attribute`, `event`, `advance`. JSON in, JSON ut | Nej |
-| **Tjänst** | `service.py`, `store.py` | Behörighet, idempotens, lås, lagring, schemaläggning (`tick`) och utskick (outbox) | Ja (SQLite) |
-
+Handläggningsstöd (Handläggare och Ärendesystem) skickar händelser till Eventströmmar. Tidsfrist-service prenumererar på dem, tolkar dem och talar med Tidsfrist-applikationen, databasen och andra handläggningsstöd. SYG skriver direkt i databasen. Skiss: [`arkitektur.pu`](diagrams/arkitektur.pu). Kraven finns i [krav.md, avsnitt 9b](krav.md) och designen i [design.md, avsnitt 10.8](design.md).
+| Del | Ansvar |
+|-----|--------|
+| **Eventströmmar** | Sprider händelser mellan system. Formatet specas separat (`dossId`, `ärendeId`, egenskaper för tidsfrist) |
+| **Tidsfrist-service** | Tar emot händelser, tolkar dem till åtgärder, skickar varningar, följder och ändringar till de som har fristen, och läser och skriver databasen |
+| **Tidsfrist-applikation** | Tidsfristinstanser, krisberedskap, upptäckta fel, översikt och hälsostatus, högt tryck |
+| **Databas** | Frister, åtgärder och larm, och kommandologgen |
+| **Andra handläggningsstöd** | Mottagning, Förvar, Överklagande och Domstol, Statistik: får meddelanden om fristerna de har |
+Kärnan, som räknar frister, har fyra lager. De beskriver Python-versionen, som finns kvar som referens medan tjänsten byggs om i Node:
+| Lager | Ansvar | Vet om lagring? |
+|-------|--------|:---:|
+| **Konfiguration** | Läser och kontrollerar YAML-filerna. Ger mallar, kalender, regler och texter | Nej |
+| **Motor** | All logik för frister. Ett ärende i minnet. Ingen nätverkskod, ingen databas | Nej |
+| **Kommandon** | Det enda sättet att ändra ett ärende: `create`, `adhoc`, `attribute`, `event`, `advance`. JSON in, JSON ut | Nej |
+| **Tjänst** | Behörighet, idempotens, lås, lagring, schemaläggning (`tick`) och utskick (outbox) | Ja |
 Lagren beror bara nedåt. Motorn kan därför köras och testas helt utan databas, och samma kommandon fungerar i båda fallen.
-
-### Ett kommando genom tjänsten
-
+### En händelse genom tjänsten
 ```text
-Klient ──► Service.execute(klient, ärende, kommando, idempotensnyckel)
-             1. Får klienten göra det här? (clients.yaml)
-             2. BEGIN IMMEDIATE (skrivlås)
-             3. Har nyckeln använts? Ja: returnera det sparade svaret
-             4. Läs ärendets kommandologg och spela upp den i en ny motor
-             5. Tillämpa det nya kommandot
-             6. Spara: kommandot i loggen, ögonblicksbild, nästa tidpunkt, nya meddelanden i outboxen
-             7. COMMIT
+Handläggningsstöd ──► Eventströmmar ──► Tidsfrist-service
+             1. Tolka händelsen till en åtgärd (INT-03)
+             2. Får avsändaren göra den? Ägare och behörighet (INT-09, INT-21)
+             3. Har händelse-id använts? Ja: ge det sparade resultatet (INT-04)
+             4. Spela upp ärendets logg i en ny motor, i den ordning sakerna inträffade (INT-05)
+             5. Tillämpa åtgärden
+             6. Spara i en transaktion: loggen, ögonblicksbilden, nästa tidpunkt, nya meddelanden i outboxen
+             7. Skicka ändringen till alla som har fristen (INT-22)
 ```
-
-Misslyckas ett steg sparas ingenting.
-
+Misslyckas ett steg sparas ingenting. Python-versionen gör steg 2 till 6 för kommandon från klientsystem. Tolkningen av händelser och spridningen är inte byggda.
 ### Tre designval som är bra att känna till
 
 1. **Kommandologgen är sanningen.** Ärendets tillstånd byggs alltid om från loggen. Ögonblicksbilden i databasen används bara för sökning och schemaläggning. Det gör tillståndet reproducerbart, och en bugg kan rättas genom att spela upp loggen igen.
@@ -115,7 +116,7 @@ Misslyckas ett steg sparas ingenting.
 
 Konfigurationen kontrolleras när den läses in. Ett fel i en mall stoppar starten med ett tydligt meddelande. Varje ärende sparar vilken konfigurationsversion det skapades med.
 
-**Fristmodellen är källan.** EU-paktens mallar beskrivs i kunskapsbasen (`docs/shared/time-limits/data/fristmodell.yaml`). `tools/import_fristmodell.py` översätter den till tjänstens format. Juristerna och verksamheten ändrar modellen, utvecklarna kör verktyget.
+**Fristmodellen är källan.** EU-paktens mallar beskrivs i kunskapsbasen (`docs/shared/time-limits/data/fristmodell.yaml`). Ett verktyg översätter den till tjänstens format. Juristerna och verksamheten ändrar modellen, utvecklarna kör verktyget.
 
 ---
 
@@ -127,7 +128,7 @@ Konfigurationen kontrolleras när den läses in. Ett fel i en mall stoppar start
 | Tjänstelager med SQLite: behörighet, idempotens, uppspelning, outbox, `tick`, externa id | Byggt |
 | Stöd för gränssnitt: katalog med texter, egna mallar med versioner, sökning på text, nivå och slutdatum | Byggt |
 | Statistik: händelser, direktdata, läget nu, historik, nyckeltal, dygnsräkning, pseudonymer | Byggt |
-| Gränssnitt | **Inte byggt.** Kraven finns i [ui-krav.md](ui-krav.md). En prototyp med låtsasdata finns i [`prototype/`](../prototype/README.md) |
+| Gränssnitt | **Inte byggt.** Kraven finns i [ui-krav.md](ui-krav.md). En prototyp finns i [`others/time_limits_python/prototype/`](../../others/time_limits_python/prototype/README.md) |
 | Testfall med spårbarhet mot kraven, se [testfall.md](testfall.md) | Byggt |
 | HTTP-API (planerat: FastAPI) och autentisering (OAuth2 eller mTLS) | **Inte byggt** |
 | Schemaläggare som anropar `tick` | **Inte byggt** (`tick` finns) |
@@ -140,24 +141,11 @@ Nästa naturliga steg är HTTP-API:et. Det är ett tunt lager ovanpå `Service`:
 ---
 
 ## 7. Kom igång
-
-```bash
-cd time_limits_app
-pip install -r requirements.txt
-python -m time_limits test --quiet           # kör alla testfall, direkt och genom tjänsten
-python -m time_limits service-demo           # tjänsten steg för steg
-python -m time_limits template F-AMMR-46     # en mall med sin åtgärdsmeny
-python -m time_limits run examples/01_overforing_avvikande.yaml   # exemplet ovan
-python -m prototype                          # webbprototyp: http://127.0.0.1:8080/
-```
-
+Python-versionen ligger i [`others/time_limits_python/`](../../others/time_limits_python/README.md) och läser konfigurationen, exemplen och testfallen härifrån. Kommandon och installation står i den README:n.
 Bra filer att börja läsa:
-
 1. [`examples/01_overforing_avvikande.yaml`](../examples/01_overforing_avvikande.yaml), exemplet i avsnitt 2 som scenario
-2. [`time_limits/commands.py`](../time_limits/commands.py), kommandona (kort)
-3. [`time_limits/service.py`](../time_limits/service.py), tjänstelagret
-4. [`time_limits/engine.py`](../time_limits/engine.py), motorn (störst)
-
+2. [krav.md](krav.md), kraven med källor
+3. [design.md](design.md), designen. Avsnitt 10.8 gäller den nya arkitekturen
 ---
 
 ## 8. Läs vidare

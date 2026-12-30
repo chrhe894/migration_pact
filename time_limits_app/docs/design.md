@@ -24,28 +24,27 @@ SVG-filerna skapas med `java -jar ../../../plantuml.jar -tsvg *.pu` i mappen `do
 
 Källa: [`moduler.pu`](diagrams/moduler.pu)
 
-| Modul | Ansvar |
-|-------|--------|
-| `config.py` | Läser och kontrollerar konfigurationen. Räknar fram konfigurationsversionen |
-| `duration.py` | Längd: värde och enhet (`hours`, `days`, `working_days`, `weeks`, `months`, `years`). Jämförelse och summa i jämförbara enheter |
-| `calendar.py` | Kalender per jurisdiktion: veckoslut, helgdagar från regler, arbetsdagar |
-| `rules.py` | Beräkningsregler (`CalcRule`) och `compute_end`, som räknar fram slutet och förklarar stegen |
-| `i18n.py` | Texter per språk. Meddelanden som kod och parametrar (`Msg`) |
-| `model.py` | Datamodell: mallar, åtgärder, frister, händelser, följder, logg. Engelska koder |
-| `templates.py` | Läser mallar och åtgärder ur YAML |
-| `engine.py` | Motorn: skapar frister, tar emot händelser och attribut, flyttar tiden och skapar följder |
-| `accumulator.py` | Räknare (`Counter`) för sammanlagd tid över flera perioder |
-| `process.py` | Processer som lyssnar på händelser, till exempel förvar |
-| `commands.py` | Kommandon: det enda sättet att ändra ett ärende. Används av tjänsten och av scenarierna |
-| `store.py` | Lagring i SQLite: kommandologg, ärenden, outbox, prenumerationer, externa id |
-| `service.py` | Tjänstelagret: behörighet, idempotens, lås, uppspelning, schemaläggning och utskick |
-| `statistics.py` | Statistikhändelser, läget nu, nyckeltal, pseudonymer och dolda små antal |
-| `describe.py` | Beskriver mallar, koder och kataloger med texter för ett gränssnitt (`catalog`) |
-| `scenario.py` | Kör scenarier från YAML, direkt eller genom tjänsten, och kontrollerar resultaten |
-| `cli.py` | Kommandorad, också `test` som kör testfallen |
-| `tools/import_fristmodell.py` | Bygger EU-paktens ramverksfil från fristmodellen i dokumentationen |
-| `tools/gen_testfall.py` | Skriver [testfall.md](testfall.md) från testfallen och kraven |
-
+| Komponent | Ansvar |
+|-----------|--------|
+| Konfiguration | Läser och kontrollerar konfigurationen. Räknar fram konfigurationsversionen |
+| Längd | Värde och enhet (`hours`, `days`, `working_days`, `weeks`, `months`, `years`). Jämförelse och summa i jämförbara enheter |
+| Kalender | Sveriges veckoslut, helgdagar från regler och arbetsdagar |
+| Beräkningsregler | Beräkningsregler (`CalcRule`) och beräkning av slutet, som förklarar stegen |
+| Texter | Texter. Meddelanden som kod och parametrar (`Msg`) |
+| Datamodell | Mallar, åtgärder, frister, händelser, följder, logg. Engelska koder |
+| Mallar | Läser mallar och åtgärder ur YAML |
+| Motorn | Skapar frister, tar emot händelser och attribut, flyttar tiden och skapar följder |
+| Räknare | `Counter`: sammanlagd tid över flera perioder |
+| Processer | Processer som lyssnar på händelser, till exempel förvar |
+| Kommandon | Det enda sättet att ändra ett ärende. Används av tjänsten och av scenarierna |
+| Lagring | Kommandologg, ärenden, outbox, prenumerationer, externa id (SQLite i Python-versionen) |
+| Tjänstelager | Behörighet, idempotens, lås, uppspelning, schemaläggning och utskick |
+| Statistik | Statistikhändelser, läget nu, nyckeltal, pseudonymer och dolda små antal |
+| Beskrivning för gränssnitt | Beskriver mallar, koder och kataloger med texter för ett gränssnitt (`catalog`) |
+| Scenarier | Kör scenarier från YAML, direkt eller genom tjänsten, och kontrollerar resultaten |
+| Kommandorad | Kommandorad, också `test` som kör testfallen |
+| Verktyg: ramverksfil | Bygger EU-paktens ramverksfil från fristmodellen i dokumentationen |
+| Verktyg: testdokument | Skriver [testfall.md](testfall.md) från testfallen och kraven |
 Motorn har inga beroenden utöver PyYAML. Lagringen använder `sqlite3` i standardbiblioteket. Tidszonsdata (`tzdata`) behövs för att timfrister ska räknas som förfluten tid över sommartid på Windows.
 
 ---
@@ -85,9 +84,9 @@ config/
 
 **Regeln `NATIONAL`** i en mall betyder jurisdiktionens `national_rule`. Mottagandedirektivets frister har den regeln, eftersom direktivet genomförs i nationell rätt. I Sverige blir det `SE_STATUTORY`.
 
-**Fristmodellen är källan.** EU-paktens mallar finns i `docs/shared/time-limits/data/fristmodell.yaml`, med svenska nycklar. `tools/import_fristmodell.py` översätter modellen till engelska nycklar, lägger till kompletteringarna i `overrides.yaml` (följdkategori, stopphändelser, `on_expiry`, varningsgräns, regel per akt, domäner) och skriver `time_limits.yaml`. Med `--check` avslutas verktyget med fel om filen inte är aktuell. Processens svenska namn (till exempel `Ansvar`) blir referenserna `domain_start` och `domain_end` (till exempel `RESPONSIBILITY`).
+**Fristmodellen är källan.** EU-paktens mallar finns i `docs/shared/time-limits/data/fristmodell.yaml`, med svenska nycklar. Ett verktyg översätter modellen till engelska nycklar, lägger till kompletteringarna i `overrides.yaml` (följdkategori, stopphändelser, `on_expiry`, varningsgräns, regel per akt, domäner) och skriver `time_limits.yaml`. Med `--check` avslutas verktyget med fel om filen inte är aktuell. Processens svenska namn (till exempel `Ansvar`) blir referenserna `domain_start` och `domain_end` (till exempel `RESPONSIBILITY`).
 
-**Kontroll vid inläsning.** `load_config` ger fel för okända nycklar i mallar och åtgärder, okända regler, kategorier, jurisdiktioner, målmallar, räknare och statusar, och för referenser som inte är tillåtna. Koder utan beskrivning ger en notering (`python -m time_limits config`).
+**Kontroll vid inläsning.** `load_config` ger fel för okända nycklar i mallar och åtgärder, okända regler, kategorier, jurisdiktioner, målmallar, räknare och statusar, och för referenser som inte är tillåtna. Koder utan beskrivning ger en notering.
 
 **Version.** `config_version` är `version` i `settings.yaml` plus de första tolv tecknen i en SHA-256 över alla inlästa filer, till exempel `2026.12.1+eaf2074aaa61`. Ärendet sparar versionen (avsnitt 10).
 
@@ -161,7 +160,8 @@ Källa: [`status.pu`](diagrams/status.pu)
 
 ---
 
-## 4. Beräkning (`rules.compute_end`)
+## 4. Beräkning
+Den generella logiken finns som bild i kunskapsbasen: [Beräkning av tidsfrister](../../docs/shared/time-limits/diagrams/time_limits.puml). Bilden är förenklad och visar dagar, veckor, månader, flytt till arbetsdag och minst två arbetsdagar. Stegen nedan är motorns fullständiga beräkning. De omfattar också timmar, arbetsdagar som enhet, räkning bakåt och tillägg i annan enhet.
 
 1. **Timmar:** start + n timmar som förfluten tid i jurisdiktionens tidszon. Med `hours_start: next_full_hour` börjar fristen vid nästa hela timme (1182/71 art. 3.1). Ingen flytt till arbetsdag.
 2. **Arbetsdagar:** räkna arbetsdagar efter händelsedagen.
@@ -338,7 +338,7 @@ Se [`examples/README.md`](../examples/README.md) och [`tests/README.md`](../test
 
 Testfallen är scenarier i YAML med ett id och de krav de kontrollerar (`covers`). De ligger i `tests/`, och exemplen i `examples/` är också testfall. Samma fil körs direkt i motorn och genom tjänsten med SQLite i minnet, så att varje testfall också kontrollerar att uppspelning från kommandologgen ger samma ärende. Testfall för tjänsten (behörighet, idempotens, `tick`, outbox) körs bara i tjänsteläget. Kommandoraden testas med `run`-steg.
 
-`tools/gen_testfall.py` skriver [testfall.md](testfall.md): en spårbarhetstabell från krav till testfall, en tabell över krav som kontrolleras manuellt eller inte är byggda, och varje testfall steg för steg. Med `--check` kontrollerar verktyget att dokumentet är aktuellt och att varje krav har täckning.
+Ett verktyg skriver [testfall.md](testfall.md): en spårbarhetstabell från krav till testfall, en tabell över krav som kontrolleras manuellt eller inte är byggda, och varje testfall steg för steg. Med `--check` kontrollerar verktyget att dokumentet är aktuellt och att varje krav har täckning.
 
 ---
 
@@ -351,7 +351,7 @@ Testfallen är scenarier i YAML med ett id och de krav de kontrollerar (`covers`
 - Fler processer: mottagande, återvändande (2026/2280), uppsikt och förstärkt uppsikt.
 - Jurisdiktionsfiler för andra medlemsstater, för frister som löper i den andra staten (IN-fallen i ansvar och omfördelning).
 - Engelska texter i fristmodellen.
-- Köra `python -m time_limits test` och `tools/gen_testfall.py --check` automatiskt vid varje ändring (CI).
+- Köra testfallen och kontrollen av testdokumentet automatiskt vid varje ändring (CI).
 - Automatisera de manuella kontrollerna i [testfall.md](testfall.md) när funktionerna byggs, till exempel samtidighet (API-06) och signerade webhooks (API-10).
 
 ---
@@ -360,7 +360,7 @@ Testfallen är scenarier i YAML med ett id och de krav de kontrollerar (`covers`
 > Arkitekturen är ändrad: händelser kommer via Eventströmmar. Se [10.8](#108-integration-med-eventstrommar-ny-arkitektur). Avsnitt 10.1 till 10.7 beskriver det tidigare upplägget.
 
 
-Motorn körs som en tjänst som flera system anropar: Migrationsverkets ärendesystem, Polismyndighetens system, Kriminalvården, domstolarna och handläggarportaler. Motorn (`engine.py`) har ingen lagring. Tjänstelagret (`service.py`) lägger till behörighet, idempotens, lås, lagring, schemaläggning och utskick. HTTP-API:et är inte byggt.
+Motorn körs som en tjänst som flera system anropar: handläggningsstöd som Handläggare, Ärendesystem, Mottagning, Förvar, Överklagande och Statistik. Motorn har ingen lagring. Tjänstelagret lägger till behörighet, idempotens, lås, lagring, schemaläggning och utskick. HTTP-API:et är inte byggt.
 
 ### 10.1 Komponenter
 
@@ -388,7 +388,7 @@ Diagrammet följer exempel 12. Migrationsverket skapar fristerna. Polisen rappor
 
 Källa: [`api-sekvens.pu`](diagrams/api-sekvens.pu)
 
-### 10.3 Kommandon (`commands.py`)
+### 10.3 Kommandon
 
 Ett ärende ändras bara genom kommandon. Samma funktion (`commands.apply`) används av tjänsten, vid uppspelning och av scenarierna, så motorn beter sig likadant med och utan databas.
 
@@ -402,7 +402,7 @@ Ett ärende ändras bara genom kommandon. Samma funktion (`commands.apply`) anv�
 
 Alla kommandon har `at` (tid för registrering) och kan ha `actor` och `source`. `occurred` är när det verkligen hände, om det var tidigare. Klockan flyttas till `at` före kommandot. Ett kommando med `at` före ärendets klocka flyttar inte klockan bakåt.
 
-### 10.4 Tabeller (`store.py`)
+### 10.4 Tabeller
 
 | Tabell | Innehåll |
 |--------|----------|
@@ -512,7 +512,7 @@ Skiss: [`arkitektur.pu`](diagrams/arkitektur.pu). Kraven finns i [krav.md, avsni
 | `client` i kommandot | Avsändande system i händelsen |
 | `idempotency_key` | Händelse-id |
 | `occurred` | Tid då det inträffade, i händelsen |
-| `external_ids` | `dossId` och `ärendeId` i händelsen |
+| `external_ids` | Referenser på fristen (`dossId`, `ärendeId` och avsändarens egen nyckel), med avsändande system |
 | `subscriptions` med webhook | Utskick till handläggningsstöd, i ström eller direkt |
 | `NotAllowed` (403) | Händelsen avvisas och sparas som fel |
 | Avvisad åtgärd (409) | Händelsen sparas som fel med orsaken från motorn |
@@ -520,6 +520,12 @@ Skiss: [`arkitektur.pu`](diagrams/arkitektur.pu). Kraven finns i [krav.md, avsni
 **Idempotens och ordning.** Strömmen antas leverera minst en gång och inte i någon garanterad ordning. Därför gäller händelse-id som nyckel (INT-04). Händelser för samma ärende eller dossier behandlas ett i taget, och bakdaterade händelser spelas upp i den ordning sakerna inträffade (INT-05). Den uppspelningen finns inte ännu. Idag spelas kommandon upp i registreringsordning.
 
 **Dossier och ärende.** En frist har ett `case_id` i motorn. Referenserna `dossId` och `ärendeId` sparas som referenser på fristen (se *Referenser* i 10.6) och `find` söker på båda. En frist som hör till en person har bara `dossId`. En frist som hör till ett ärende har `ärendeId` och oftast också `dossId`.
+
+**Frist-id och referenser.** Tjänsten skapar ett frist-id när fristen skapas. Id:t ändras aldrig. Ärendesystemet skickar sin egen nyckel för fristen i händelsen, och samma avsändare med samma nyckel ger alltid samma frist. Varje utgående meddelande (varning, följd, återkallad följd, utfall) innehåller frist-id och alla referenser som fristen har, oförändrade. Ärendesystemet kommer att ha frist-id på flera ställen: start och stopp i olika processer och delprocesser, och visning och larm i olika vyer. Därför måste id:t vara stabilt (INT-20) och en händelse kunna peka ut fristen med id eller med referenser (INT-18). Larm och uppdateringar skickas till varje vy som prenumererar via referenser, och har ett larm-id så att samma larm känns igen i flera vyer (INT-19). För att svaret ska gå att tolka måste kombinationen av referenser och mall peka ut en frist.
+
+**Ägande.** Varje mall har en ägare i konfigurationen (INT-21). Ägaren får skapa, ändra och ta bort fristen. Andra system läser och tar emot meddelanden, och kan få rätt till enskilda åtgärder, till exempel en stopphändelse. En händelse från ett system som inte får göra åtgärden avvisas och sparas som fel. Ett enda ägarsystem per mall är normalfallet. Flera ägare behövs bara under övergången mellan gammalt och nytt ärendesystem.
+
+**Spridning av ändringar.** När en handläggare gör något som stoppar, förlänger eller fryser en frist skickas ändringen till alla som har fristen (INT-22): ägaren och de system och vyer som prenumererar via referenser, till exempel Förvar och Mottagning. Meddelandet har frist-id, ny status, åtgärden och vem som utförde den. Ett larm upphör av sig självt när fristens läge ändras (INT-23). Kvittering läggs till om behovet visar sig.
 
 **Fel.** En händelse som inte kan behandlas sparas med orsak och visas som upptäckt fel. Andra händelser fortsätter. Samma händelse-id med annat innehåll sparas som fel (INT-07).
 
@@ -529,7 +535,7 @@ Skiss: [`arkitektur.pu`](diagrams/arkitektur.pu). Kraven finns i [krav.md, avsni
 
 **SYG.** SYG skriver direkt i databasen. Skrivningen ska ge samma loggpost i kommandologgen och samma kontroll som en händelse (INT-10). Hur det löses är inte avgjort. Alternativen är en delad skrivfunktion i databasen eller att SYG går via Tidsfrist-service.
 
-**Parallell drift.** Gammalt och nytt ärendehanteringssystem skickar i samma format och anger avsändande system (INT-12). Kopplingen mellan deras ärende-id är inte beslutad.
+**Flera ärendesystem.** Gammalt och nytt ärendehanteringssystem använder samma tabeller och samma händelseformat (INT-12). Skillnaden ligger i avsändande system och i referenserna: varje system lägger in sina egna id och nycklar som referenser på fristen, och inget system behöver känna till det andra. Referenstyper kan vara gemensamma (`dossId`) eller systemspecifika, och de definieras i konfigurationen. När ett ärende flyttas till det nya systemet behålls fristen och dess id, och det nya systemets referenser läggs till (INT-17). Utskick går till avsändaren eller till de system konfigurationen anger. Kopplingen mellan systemens ärende-id är inte beslutad.
 
 **Plattform.** Tjänsten byggs i Node. Python-versionen är referens och facit: YAML-konfigurationen och testfallen i [testfall.md](testfall.md) kan användas för att kontrollera Node-versionen.
 

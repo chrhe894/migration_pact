@@ -16,13 +16,13 @@ node "API-gateway\nOAuth2 klientuppgifter, mTLS,\nbegränsning av anrop\n(planer
 
 package "Fristtjänst" {
   [REST-API\nJSON, OpenAPI\n(planerad)] as API
-  package "service.py (byggd)" {
+  package "Tjänstelager (byggd)" {
     [Behörighet\nclients.yaml: mallar, händelser,\nattribut och ärenden] as AZ
     [Kommandohantering\nlås, idempotens,\nuppspelning, outbox] as CMD
     [tick\nnext_due per ärende] as TICK
     [dispatch\nprenumerationer] as NOT
   }
-  [Motor\nengine.py + commands.py] as ENG
+  [Motor\noch kommandon] as ENG
   [Konfiguration\nconfig/, versionerad] as CFG
   [Schemaläggare\n(planerad)] as SCH
 }

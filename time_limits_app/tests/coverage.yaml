@@ -83,6 +83,12 @@ manual:
   INT-12: {status: not_built, procedure: "Planned: events from the old and the new case system for one case give one set of deadlines."}
   INT-13: {status: not_built, procedure: "Planned: define when crisis readiness is initiated and when pressure is high, then check the overview."}
   INT-14: {status: not_built, procedure: "Planned: the overview shows the present state, errors and backlog."}
+  INT-17: {status: not_built, procedure: "Planned: create a deadline from system A, add the references of system B, and send a message. It carries the deadline id and both sets of references. A repeated create with the same sender and key gives the same deadline."}
+  INT-18: {status: not_built, procedure: "Planned: start a deadline from two different start events and stop it from two different processes, addressed by id and by references. A stop of a finished deadline changes nothing and is noted."}
+  INT-19: {status: not_built, procedure: "Planned: subscribe two views to the same deadline through different references. Both get the alarm, with the same alarm id."}
+  INT-20: {status: not_built, procedure: "Planned: replace a deadline by a successor. The message carries both ids. A lookup of the old id gives the current deadline."}
+  INT-21: {status: not_built, procedure: "Planned: the owner creates, changes and deletes a deadline. Another system reads it and is rejected when it tries to change it, unless the configuration grants that action."}
+  INT-22: {status: not_built, procedure: "Planned: stop a deadline from one view. The owner and every subscribing system receive a message with the new status, the action and the actor."}
   INT-16: {status: review, procedure: "As API-05. Check that the scheduler produces warnings and outcomes without an incoming event."}
   BEV-08: {status: not_built, procedure: "Planned: a warning reaches a user's task list through a subscription."}
   DB-07: {status: not_built, procedure: "Planned: run every test case in service mode against PostgreSQL."}

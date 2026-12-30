@@ -7,9 +7,9 @@ autonumber
 participant "Migrationsverkets\närendesystem" as MV
 participant "Polisens\nsystem" as POL
 participant "REST-API\n(planerat)" as API
-participant "Service\n(service.py)" as SVC
+participant "Service" as SVC
 participant "Motor\n(engine, commands)" as ENG
-database "SQLite\n(store.py)" as DB
+database "SQLite" as DB
 participant "Schemaläggare\n(planerad)" as SCH
 participant "Prenumerant\n(MV:s uppgiftslista)" as SUB
 
