@@ -42,7 +42,7 @@ cd others/time_limits_python
 pip install -r requirements.txt
 python -m time_limits demo --quiet               # alla exempel direkt i motorn
 python -m time_limits demo --quiet --service     # alla exempel genom tjänsten och SQLite
-python -m time_limits service-demo               # behörighet, idempotens, tick och outbox
+python -m time_limits service-demo               # behörighet, dubblettskydd, tick och outbox
 python -m prototype                              # webbprototyp på http://127.0.0.1:8080/
 python -m time_limits test --quiet               # alla testfall och exempel, direkt och genom tjänsten
 python tools/gen_testfall.py --check             # testfall.md är aktuell och alla krav har täckning

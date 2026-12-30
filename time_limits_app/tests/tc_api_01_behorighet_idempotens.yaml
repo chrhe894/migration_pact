@@ -1,10 +1,10 @@
 id: TC-API-01
-name: "Tjänsten: behörighet, idempotens och kommandon som misslyckas"
+name: "Tjänsten: behörighet, dubblettskydd och kommandon som misslyckas"
 covers: [API-03, API-07, API-08, DB-01, DB-03]
 mode: service
 description: >
   Klientsystemen får bara använda de mallar, händelser och attribut som clients.yaml tillåter.
-  Samma idempotensnyckel med samma begäran ger det sparade svaret. Samma nyckel med en annan
+  Samma dubblettnyckel med samma begäran ger det sparade svaret. Samma nyckel med en annan
   begäran avvisas. Ett kommando som misslyckas sparas inte i kommandologgen.
 case: T-API-1
 steps:

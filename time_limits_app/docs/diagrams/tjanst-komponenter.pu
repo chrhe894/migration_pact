@@ -18,7 +18,7 @@ package "Fristtjänst" {
   [REST-API\nJSON, OpenAPI\n(planerad)] as API
   package "Tjänstelager (byggd)" {
     [Behörighet\nclients.yaml: mallar, händelser,\nattribut och ärenden] as AZ
-    [Kommandohantering\nlås, idempotens,\nuppspelning, outbox] as CMD
+    [Kommandohantering\nlås, dubblettskydd,\nuppspelning, outbox] as CMD
     [tick\nnext_due per ärende] as TICK
     [dispatch\nprenumerationer] as NOT
   }

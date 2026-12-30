@@ -24,7 +24,7 @@ package "Handläggningsstöd" as HS {
   [Ärendesystem] as AS
 }
 
-[Eventströmmar] as ES
+[Eventströmmar\n(Kafka)] as ES
 
 [Tidsfrist-service] as TS
 

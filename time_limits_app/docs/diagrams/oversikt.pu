@@ -1,38 +1,45 @@
 @startuml oversikt
-title Tidsfristapplikationen i korthet
+title Tidsfristtjänsten i korthet
 skinparam shadowing false
 skinparam defaultFontName Arial
 skinparam componentStyle rectangle
 left to right direction
+
 package "Handläggningsstöd" as HS {
   [Handläggare] as HAN
   [Ärendesystem] as AS
 }
-[Eventströmmar] as ES
-[Tidsfrist-service] as TS
-package "Tidsfrist-applikation" as TA {
-  [Tidsfristinstanser] as TI
-  [Krisberedskap initierad] as KB
-  [Upptäckta fel] as UF
-  [Översikt / hälsostatus] as OH
-  [Högt tryck] as HT
+[Eventströmmar\n(Kafka)] as ES
+
+rectangle "Tidsfristtjänsten" as TJ {
+  [REST/Event-API] as API
+  [Schemaläggare\n(planerad)] as SCH
+  [Tjänstelager\nbehörighet, dubblettskydd,\nlås, uppspelning] as SVC
+  [Motor\nräknar frister] as ENG
+  [Tidsfrist-applikation\ninstanser, krisberedskap,\nupptäckta fel, hälsostatus] as TA
+  API -right-> SVC
+  SCH -right-> SVC
+  SVC -right-> ENG : spela upp +\ntillämpa
+  ENG -right-> TA
 }
+
+file "Konfiguration (YAML)\nkalender, regler, mallar,\nprocesser, klienter, ägare,\ntexter" as CFG
+database "Databas\nkommandologg, ärenden,\noutbox" as DB
+[SYG] as SYG
+[Camunda] as CAM
 package "Andra handläggningsstöd" as AH {
   [Mottagning] as MOT
   [Förvar] as FOR
   [Överklagande / Domstol] as OVK
   [Statistik] as STA
 }
-database "Databas" as DB
-file "Konfiguration (YAML)\nmallar, regler, kalender,\nreferenstyper, ägare, texter" as CFG
-[Camunda] as CAM
-[SYG] as SYG
+
 HS --> ES : Events
-ES --> TS : Events\n(eget format)
-TS <--> TA
-TS --> AH : varningar, följder,\nändringar
-TS --> DB
-TS ..> CAM : ev.
-CFG --> TA
+ES --> TJ : Events
+HS --> TJ : REST
+CFG --> TJ
+TJ --> DB
 SYG --> DB : direkt skrivning
+TJ --> AH : varningar, följder,\nändringar
+TJ ..> CAM : ev.
 @enduml

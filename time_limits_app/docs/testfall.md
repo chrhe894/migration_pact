@@ -99,9 +99,9 @@ Antal: 33 testfall och exempel, 125 Ska-krav, 7 Bör-krav.
 | KAT-01 | Ska | EU-paktens mallar byggs från fristmodellen i dokumentationen och kompletteras med följdka… | [TC-CLI-01](#tc-cli-01-konfiguration-ramverksfilen-och-kommandoraden) |  |
 | KAT-02 | Ska | Kompletteringarna kontrolleras när ramverksfilen byggs: de måste avse frister och åtgärde… | [TC-CLI-01](#tc-cli-01-konfiguration-ramverksfilen-och-kommandoraden) |  |
 | KAT-03 | Ska | Appen ingår inte i den publicerade sajten. | — | utanför appen |
-| DB-01 | Ska | Varje kommando sparas i en kommandologg som bara kan läggas till i. Loggen är sanningen.… | [TC-API-01](#tc-api-01-tjänsten-behörighet-idempotens-och-kommandon-som-misslyckas) | varje körning i tjänsteläget |
+| DB-01 | Ska | Varje kommando sparas i en kommandologg som bara kan läggas till i. Loggen är sanningen.… | [TC-API-01](#tc-api-01-tjänsten-behörighet-dubblettskydd-och-kommandon-som-misslyckas) | varje körning i tjänsteläget |
 | DB-02 | Ska | Ärendet sparas också som en ögonblicksbild med klocka och nästa tidpunkt då något händer… | [TC-DB-01](#tc-db-01-tjänsten-nästa-tidpunkt-schemaläggning-tick-och-outbox) |  |
-| DB-03 | Ska | Ett kommando, dess loggrad, ögonblicksbilden och nya meddelanden i outboxen skrivs i samm… | [TC-API-01](#tc-api-01-tjänsten-behörighet-idempotens-och-kommandon-som-misslyckas) |  |
+| DB-03 | Ska | Ett kommando, dess loggrad, ögonblicksbilden och nya meddelanden i outboxen skrivs i samm… | [TC-API-01](#tc-api-01-tjänsten-behörighet-dubblettskydd-och-kommandon-som-misslyckas) |  |
 | DB-04 | Ska | Ärendet sparar konfigurationsversionen det skapades med. Svaret visar om konfigurationen… | [TC-CLI-01](#tc-cli-01-konfiguration-ramverksfilen-och-kommandoraden) |  |
 | DB-05 | Ska | Varningar, följder och återkallade följder läggs i en outbox och lämnas till prenumerante… | [TC-DB-01](#tc-db-01-tjänsten-nästa-tidpunkt-schemaläggning-tick-och-outbox), [TC-DB-02](#tc-db-02-tjänsten-bakdaterad-frist-följd-och-återkallad-följd-i-outboxen) | varje körning i tjänsteläget |
 | DB-06 | Ska | Lagringen sker nu i SQLite (standardbiblioteket). Gränssnittet är detsamma för en Postgre… | — | varje körning i tjänsteläget |
@@ -126,19 +126,19 @@ Antal: 33 testfall och exempel, 125 Ska-krav, 7 Bör-krav.
 | STA-12 | Bör | Export till ett datalager, och index i PostgreSQL för stora mängder. | — | inte byggt |
 | API-01 | Ska | Tjänsten har ett REST-API med JSON över HTTPS, beskrivet i OpenAPI. Alla funktioner i mot… | — | inte byggt |
 | API-02 | Ska | Klientsystem autentiseras (OAuth2 klientuppgifter eller mTLS). | — | inte byggt |
-| API-03 | Ska | Behörigheten styr vilka mallar, händelsekoder, attribut och ärenden ett klientsystem får… | [TC-API-01](#tc-api-01-tjänsten-behörighet-idempotens-och-kommandon-som-misslyckas) |  |
+| API-03 | Ska | Behörigheten styr vilka mallar, händelsekoder, attribut och ärenden ett klientsystem får… | [TC-API-01](#tc-api-01-tjänsten-behörighet-dubblettskydd-och-kommandon-som-misslyckas) |  |
 | API-04 | Ska | Tider anges med tidszon. Tjänsten lagrar i UTC och räknar i svensk tidszon. | — | inte byggt |
 | API-05 | Ska | Tjänsten äger klockan. En schemaläggare ger varningar och skapar följder utan att någon k… | [TC-DB-01](#tc-db-01-tjänsten-nästa-tidpunkt-schemaläggning-tick-och-outbox) |  |
 | API-06 | Ska | Kommandon för samma ärende behandlas ett i taget. | — | granskning |
-| API-07 | Ska | Varje skrivande anrop kan ha en idempotensnyckel, så att en klient kan försöka igen utan… | [TC-API-01](#tc-api-01-tjänsten-behörighet-idempotens-och-kommandon-som-misslyckas) |  |
-| API-08 | Ska | Alla kommandon sparas i en oföränderlig logg med klient, tid för registrering och tid då… | [TC-API-01](#tc-api-01-tjänsten-behörighet-idempotens-och-kommandon-som-misslyckas) | varje körning i tjänsteläget |
+| API-07 | Ska | Varje skrivande anrop kan ha en dubblettnyckel, så att en klient kan försöka igen utan at… | [TC-API-01](#tc-api-01-tjänsten-behörighet-dubblettskydd-och-kommandon-som-misslyckas) |  |
+| API-08 | Ska | Alla kommandon sparas i en oföränderlig logg med klient, tid för registrering och tid då… | [TC-API-01](#tc-api-01-tjänsten-behörighet-dubblettskydd-och-kommandon-som-misslyckas) | varje körning i tjänsteläget |
 | API-09 | Bör | När en bakdaterad händelse kommer räknas ärendet om i den ordning sakerna inträffade, så… | — | inte byggt |
 | API-10 | Ska | System kan prenumerera på varningar, följder och återkallade följder, filtrerat på ärende… | [TC-CLI-01](#tc-cli-01-konfiguration-ramverksfilen-och-kommandoraden) | inte byggt |
 | API-11 | Ska | Ändringar i konfigurationen ska inte ändra frister som redan löper, om inte en migrering… | — | inte byggt |
 | API-12 | Ska | Avvisade åtgärder ger felkod 409 med orsaken från motorn. | — | inte byggt |
 | API-13 | Bör | Ett ärende kan ha externa id från flera system. | [TC-CLI-01](#tc-cli-01-konfiguration-ramverksfilen-och-kommandoraden) |  |
 | API-14 | Ska | Tjänsten sparar inga personuppgifter utöver det processerna kräver. Gallring av loggen be… | — | utanför appen |
-| INT-01 | Ska | Tidsfrist-service tar emot händelser genom en prenumeration på Eventströmmar. Ett handläg… | — | inte byggt |
+| INT-01 | Ska | Tidsfrist-service tar emot händelser genom en prenumeration på Eventströmmar (Kafka). Ett… | — | inte byggt |
 | INT-02 | Ska | Händelsen har ett eget format som specas separat. Det innehåller minst: ett unikt händels… | — | inte byggt |
 | INT-03 | Ska | Handläggningsstödet anger vad som har hänt. Tidsfrist-service tolkar händelsen till det m… | — | inte byggt |
 | INT-04 | Ska | Samma händelse kan levereras mer än en gång utan att något sker två gånger. Händelse-id ä… | — | inte byggt |
@@ -213,19 +213,19 @@ Antal: 33 testfall och exempel, 125 Ska-krav, 7 Bör-krav.
 
 ## Testfall
 
-### TC-API-01 Tjänsten: behörighet, idempotens och kommandon som misslyckas
+### TC-API-01 Tjänsten: behörighet, dubblettskydd och kommandon som misslyckas
 
 **Täcker:** API-03, API-07, API-08, DB-01, DB-03. **Läge:** tjänst. **Fil:** [`tests/tc_api_01_behorighet_idempotens.yaml`](../tests/tc_api_01_behorighet_idempotens.yaml). **Ärende:** `T-API-1`.
 
-Klientsystemen får bara använda de mallar, händelser och attribut som clients.yaml tillåter. Samma idempotensnyckel med samma begäran ger det sparade svaret. Samma nyckel med en annan begäran avvisas. Ett kommando som misslyckas sparas inte i kommandologgen.
+Klientsystemen får bara använda de mallar, händelser och attribut som clients.yaml tillåter. Samma dubblettnyckel med samma begäran ger det sparade svaret. Samma nyckel med en annan begäran avvisas. Ett kommando som misslyckas sparas inte i kommandologgen.
 
 | # | Tid | Åtgärd | Förväntat |
 |---|-----|--------|-----------|
-| 1 | 2027-03-01 09:00 | Skapa frist `F-AMMR-46` med startpunkt `S-GODT`, som klient `mv-case-system`, idempotensnyckel `mv-1`, (Tidssteget sparas som ett advance-kommando (nr 1)) | Svaret har seq=2 |
+| 1 | 2027-03-01 09:00 | Skapa frist `F-AMMR-46` med startpunkt `S-GODT`, som klient `mv-case-system`, dubblettnyckel `mv-1`, (Tidssteget sparas som ett advance-kommando (nr 1)) | Svaret har seq=2 |
 | 2 |  | — | Ärendet: kommandon i loggen 2 |
-| 3 |  | Skapa frist `F-AMMR-46` med startpunkt `S-GODT`, som klient `mv-case-system`, idempotensnyckel `mv-1` | Svaret har replayed=True, seq=2 |
+| 3 |  | Skapa frist `F-AMMR-46` med startpunkt `S-GODT`, som klient `mv-case-system`, dubblettnyckel `mv-1` | Svaret har replayed=True, seq=2 |
 | 4 |  | — | Ärendet: kommandon i loggen 2 |
-| 5 |  | Registrera händelsen `E-ÖVERFÖRD`, som klient `mv-case-system`, idempotensnyckel `mv-1` | Fel `Conflict` med "mv-1". Inget sparas |
+| 5 |  | Registrera händelsen `E-ÖVERFÖRD`, som klient `mv-case-system`, dubblettnyckel `mv-1` | Fel `Conflict` med "mv-1". Inget sparas |
 | 6 |  | Skapa frist `F-AMMR-46`, som klient `police` | Fel `NotAllowed` med "template F-AMMR-46". Inget sparas |
 | 7 |  | Lägg på attribut `AVVIK` på `F-AMMR-46`, som klient `courts` | Fel `NotAllowed` med "attribute AVVIK". Inget sparas |
 | 8 |  | Registrera händelsen `S-OMHÄND`, som klient `unknown-system` | Fel `NotAllowed` med "unknown client". Inget sparas |

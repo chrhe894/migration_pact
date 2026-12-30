@@ -23,7 +23,7 @@ steps:
     tick: true                      # schemaläggarens tick i stället för att flytta klockan (tjänst)
   - create: F-AMMR-46
     client: police                  # klientsystem i config/clients.yaml (tjänst). Standard: scenario
-    key: pol-1                      # idempotensnyckel (tjänst)
+    key: pol-1                      # dubblettnyckel (tjänst)
     expect_error: {type: NotAllowed, contains: "template F-AMMR-46"}   # NotAllowed, Conflict, InvalidRequest
     expect_reply: {replayed: true, seq: 2}                              # fält i svaret (tjänst)
     expect_log: "text"              # en loggrad i ärendet innehåller texten (sträng eller lista)

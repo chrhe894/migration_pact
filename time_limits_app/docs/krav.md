@@ -199,7 +199,7 @@ Motorn körs som en tjänst som flera system anropar. Tjänstelagret (`service.p
 | API-04 | Tider anges med tidszon. Tjänsten lagrar i UTC och räknar i svensk tidszon. | Ska | Delvis: tjänstelagret tar emot lokal tid |
 | API-05 | Tjänsten äger klockan. En schemaläggare ger varningar och skapar följder utan att någon klient anropar (`Service.tick`). | Ska | Byggt, schemaläggaren saknas |
 | API-06 | Kommandon för samma ärende behandlas ett i taget. | Ska | Byggt (skrivlås i SQLite) |
-| API-07 | Varje skrivande anrop kan ha en idempotensnyckel, så att en klient kan försöka igen utan att något sker två gånger. Samma nyckel med en annan begäran avvisas. | Ska | Byggt |
+| API-07 | Varje skrivande anrop kan ha en dubblettnyckel, så att en klient kan försöka igen utan att något sker två gånger. Samma nyckel med en annan begäran avvisas. | Ska | Byggt |
 | API-08 | Alla kommandon sparas i en oföränderlig logg med klient, tid för registrering och tid då det inträffade. Ärendets tillstånd kan byggas om från loggen. | Ska | Byggt |
 | API-09 | När en bakdaterad händelse kommer räknas ärendet om i den ordning sakerna inträffade, så att kedjor av följder blir rätt (löser ÖF-13). | Bör | Inte byggt: uppspelning sker i registreringsordning |
 | API-10 | System kan prenumerera på varningar, följder och återkallade följder, filtrerat på ärende och referenser. Notiser skickas minst en gång, med id och signatur, och med nya försök vid fel. | Ska | Delvis: signatur saknas |
@@ -213,19 +213,19 @@ Arkitekturen är ändrad: handläggningsstöd skickar händelser till Eventströ
 Detaljerna i händelseformatet är inte beslutade. Krav som hänger på dem har status *Öppen*.
 | ID | Krav | Nivå | Status |
 |----|------|------|--------|
-| INT-01 | Tidsfrist-service tar emot händelser genom en prenumeration på Eventströmmar. Ett handläggningsstöd som skapar en händelse behöver inte känna till tidsfristtjänsten. | Ska | Inte byggt |
+| INT-01 | Tidsfrist-service tar emot händelser genom en prenumeration på Eventströmmar (Kafka). Ett handläggningsstöd som skapar en händelse behöver inte känna till tidsfristtjänsten. | Ska | Inte byggt |
 | INT-02 | Händelsen har ett eget format som specas separat. Det innehåller minst: ett unikt händelse-id, händelsetyp, avsändande system, tid då det inträffade, `dossId` och/eller `ärendeId`, avsändarens egen nyckel för fristen (när en frist skapas) och egenskaper för tidsfristen. | Ska | Öppen: formatet är inte specat |
 | INT-03 | Handläggningsstödet anger vad som har hänt. Tidsfrist-service tolkar händelsen till det motorn ska göra (skapa frist, registrera händelse, lägga på åtgärdsattribut, skapa tillfällig frist). Tolkningen konfigureras per händelsetyp. | Ska | Förslag, inte beslutat |
-| INT-04 | Samma händelse kan levereras mer än en gång utan att något sker två gånger. Händelse-id är idempotensnyckel. Samma id med ett annat innehåll avvisas och registreras som fel. | Ska | Inte byggt (motsvarande finns för kommandon) |
-| INT-05 | Händelser för samma dossier eller ärende behandlas ett i taget. Ordningen vid leverans antas inte vara den ordning sakerna inträffade. Beräkningen följer tiden då det inträffade, och ärendet räknas om när en äldre händelse kommer. | Ska | Inte byggt. Skärper API-09 från Bör till Ska |
+| INT-04 | Samma händelse kan levereras mer än en gång utan att något sker två gånger. Händelse-id är dubblettnyckel. Samma id med ett annat innehåll avvisas och registreras som fel. | Ska | Inte byggt (motsvarande finns för kommandon) |
+| INT-05 | Händelser för samma dossier eller ärende behandlas ett i taget. Ordningen vid leverans antas inte vara den ordning sakerna inträffade. Kafka garanterar ordning bara inom en partition. Beräkningen följer tiden då det inträffade, och ärendet räknas om när en äldre händelse kommer. | Ska | Inte byggt. Skärper API-09 från Bör till Ska |
 | INT-06 | En frist kan höra till ett `dossId` (en person), ett `ärendeId` eller båda. Frister kan sökas på vardera. | Ska | Inte byggt. Ersätter delvis API-13 |
-| INT-07 | En händelse som inte kan behandlas (okänd typ, saknade fält, okänt ärende, avvisad åtgärd, annat innehåll med samma id) stoppar inte övriga händelser. Den sparas med orsak och visas som upptäckt fel. | Ska | Inte byggt. Ersätter API-12 |
+| INT-07 | En händelse som inte kan behandlas (okänd typ, saknade fält, okänt ärende, avvisad åtgärd, annat innehåll med samma id) stoppar inte övriga händelser. Den sparas med orsak, visas som upptäckt fel och kan läggas i ett eget ämne för felhantering. | Ska | Inte byggt. Ersätter API-12 |
 | INT-08 | Varningar, följder och återkallade följder skickas till de handläggningsstöd som berörs. Utskick sker minst en gång, med id, och försöker igen vid fel. Vilka system som får vilka meddelanden ställs in i konfigurationen. | Ska | Delvis: outbox och prenumerationer finns. Ersätter API-10 |
 | INT-09 | Behörigheten styr vilka avsändande system som får skicka vilka händelsetyper, och vilka som får ta emot vilka meddelanden. | Ska | Delvis: `clients.yaml` finns. Behåller API-03 |
 | INT-10 | System som skriver direkt i databasen (SYG, Screening yttre gräns) skriver i samma transaktionsregler som en händelse. Skrivningen ger samma loggpost och samma kontroll. Startdatum för viljeyttring krävs. | Ska | Öppen: vem som äger kontrollen är inte avgjort |
 | INT-11 | Handläggare kan se frister per ärende, per dossier och inne i en handläggningsprocess. Det kräver synkrona läsfrågor i tillägg till strömmarna. | Ska | Inte byggt. Ersätter API-01 för läsning |
 | INT-12 | Flera ärendehanteringssystem, till exempel gammalt och nytt, kan användas samtidigt mot samma tidsfristapplikation och samma tabeller. Varje system anges som avsändare i händelsen. Systemens egna id och nycklar lagras som referenser (GEN-05), så att inget system behöver känna till ett annat. Utgående meddelanden går till det system som skapade fristen, eller till de system som konfigurationen anger. Behörigheten (INT-09) avgör vilka frister ett system får läsa och ändra. | Ska | Öppen: id-koppling mellan systemen är inte beslutad |
-| INT-17 | Samma frist kan ha referenser från flera ärendehanteringssystem. När ett ärende flyttas från det gamla till det nya systemet behålls fristen och dess id, och det nya systemets referenser läggs till. Samma avsändare och samma egna nyckel ger alltid samma frist (idempotent skapande, INT-04). | Ska | Inte byggt |
+| INT-17 | Samma frist kan ha referenser från flera ärendehanteringssystem. När ett ärende flyttas från det gamla till det nya systemet behålls fristen och dess id, och det nya systemets referenser läggs till. Samma avsändare och samma egna nyckel ger alltid samma frist (skapande med dubblettskydd, INT-04). | Ska | Inte byggt |
 | INT-18 | En frist kan startas från olika lägen och stoppas från olika processer och delprocesser i ärendesystemet. Händelsen pekar ut fristen med frist-id eller med referenser. Startpunkter och stopphändelser per mall är konfiguration. Ett stopp av en frist som redan är avslutad ger ingen felaktig ändring och registreras som en notering. | Ska | Delvis: start- och stopphändelser finns i mallarna. Uppslag på referenser saknas |
 | INT-19 | Samma frist kan visas och ge larm i flera vyer. Larm och uppdateringar skickas till varje vy eller process som prenumererar via referenser. Meddelandet har frist-id och ett larm-id, så att samma larm kan kännas igen när det visas på flera ställen. | Ska | Delvis: prenumeration på referenser finns. Larm-id saknas |
 | INT-20 | Ett frist-id gäller så länge fristen finns i något ärendesystem. När en frist ersätts (ny frist, förfarandebyte) skickas både det gamla och det nya id:t. Ett gammalt id kan slås upp till den frist som gäller nu. | Ska | Delvis: motorn kopplar ersatt och ersättande frist. Uppslag på gammalt id saknas |
@@ -246,7 +246,7 @@ Detaljerna i händelseformatet är inte beslutade. Krav som hänger på dem har 
 | API-04 Tidszon | Oförändrat | — |
 | API-05 Klockan | Oförändrat | INT-16 |
 | API-06 Ett i taget | Omformulerat | INT-05 |
-| API-07 Idempotens | Omformulerat | INT-04 |
+| API-07 Dubblettskydd | Omformulerat | INT-04 |
 | API-08 Oföränderlig logg | Oförändrat | — |
 | API-09 Bakdaterade händelser | Skärps | INT-05 |
 | API-10 Prenumerationer | Omformulerat | INT-08 |

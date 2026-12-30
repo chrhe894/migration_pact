@@ -38,7 +38,7 @@ Källa: [`moduler.pu`](diagrams/moduler.pu)
 | Processer | Processer som lyssnar på händelser, till exempel förvar |
 | Kommandon | Det enda sättet att ändra ett ärende. Används av tjänsten och av scenarierna |
 | Lagring | Kommandologg, ärenden, outbox, prenumerationer, externa id (SQLite i Python-versionen) |
-| Tjänstelager | Behörighet, idempotens, lås, uppspelning, schemaläggning och utskick |
+| Tjänstelager | Behörighet, dubblettskydd, lås, uppspelning, schemaläggning och utskick |
 | Statistik | Statistikhändelser, läget nu, nyckeltal, pseudonymer och dolda små antal |
 | Beskrivning för gränssnitt | Beskriver mallar, koder och kataloger med texter för ett gränssnitt (`catalog`) |
 | Scenarier | Kör scenarier från YAML, direkt eller genom tjänsten, och kontrollerar resultaten |
@@ -336,7 +336,7 @@ Se [`examples/README.md`](../examples/README.md) och [`tests/README.md`](../test
 
 ## 8b. Test
 
-Testfallen är scenarier i YAML med ett id och de krav de kontrollerar (`covers`). De ligger i `tests/`, och exemplen i `examples/` är också testfall. Samma fil körs direkt i motorn och genom tjänsten med SQLite i minnet, så att varje testfall också kontrollerar att uppspelning från kommandologgen ger samma ärende. Testfall för tjänsten (behörighet, idempotens, `tick`, outbox) körs bara i tjänsteläget. Kommandoraden testas med `run`-steg.
+Testfallen är scenarier i YAML med ett id och de krav de kontrollerar (`covers`). De ligger i `tests/`, och exemplen i `examples/` är också testfall. Samma fil körs direkt i motorn och genom tjänsten med SQLite i minnet, så att varje testfall också kontrollerar att uppspelning från kommandologgen ger samma ärende. Testfall för tjänsten (behörighet, dubblettskydd, `tick`, outbox) körs bara i tjänsteläget. Kommandoraden testas med `run`-steg.
 
 Ett verktyg skriver [testfall.md](testfall.md): en spårbarhetstabell från krav till testfall, en tabell över krav som kontrolleras manuellt eller inte är byggda, och varje testfall steg för steg. Med `--check` kontrollerar verktyget att dokumentet är aktuellt och att varje krav har täckning.
 
@@ -360,7 +360,7 @@ Ett verktyg skriver [testfall.md](testfall.md): en spårbarhetstabell från krav
 > Arkitekturen är ändrad: händelser kommer via Eventströmmar. Se [10.8](#108-integration-med-eventstrommar-ny-arkitektur). Avsnitt 10.1 till 10.7 beskriver det tidigare upplägget.
 
 
-Motorn körs som en tjänst som flera system anropar: handläggningsstöd som Handläggare, Ärendesystem, Mottagning, Förvar, Överklagande och Statistik. Motorn har ingen lagring. Tjänstelagret lägger till behörighet, idempotens, lås, lagring, schemaläggning och utskick. HTTP-API:et är inte byggt.
+Motorn körs som en tjänst som flera system anropar: handläggningsstöd som Handläggare, Ärendesystem, Mottagning, Förvar, Överklagande och Statistik. Motorn har ingen lagring. Tjänstelagret lägger till behörighet, dubblettskydd, lås, lagring, schemaläggning och utskick. HTTP-API:et är inte byggt.
 
 ### 10.1 Komponenter
 
@@ -373,7 +373,7 @@ Källa: [`tjanst-komponenter.pu`](diagrams/tjanst-komponenter.pu)
 | API-gateway | Autentisering av klientsystem (OAuth2 klientuppgifter eller mTLS), begränsning av anrop | Nej |
 | REST-API | JSON över HTTPS, beskrivet i OpenAPI. Tider i ISO 8601 med tidszon | Nej |
 | Behörighet | `Service.authorize` med `clients.yaml`. Till exempel får polisen rapportera `S-OMHÄND` och `S-GJORD` men inte `S-REG` | Ja |
-| Kommandohantering | `Service.execute`: ett kommando i taget, idempotens, uppspelning, outbox | Ja |
+| Kommandohantering | `Service.execute`: ett kommando i taget, dubblettskydd, uppspelning, outbox | Ja |
 | Motor | `Engine`, oförändrad | Ja |
 | Konfiguration | `config/`, versionerad med kontrollsumma | Ja |
 | Schemaläggare | Anropar `Service.tick(nu)` med jämna mellanrum | Nej (`tick` finns) |
@@ -441,7 +441,7 @@ Fel:
 |----------|------|
 | `NotAllowed` | 403. Klienten får inte använda mallen, händelsekoden, attributet eller ärendet |
 | `InvalidRequest` | 400 eller 404. Okänd mall, ogiltig referens, ogiltig tid |
-| `Conflict` | 409. Idempotensnyckeln användes för en annan begäran |
+| `Conflict` | 409. Dubblettnyckeln användes för en annan begäran |
 | Avvisad åtgärd | 409. Svaret har `rejected: true` och orsaken från motorn (`message` med kod och parametrar) |
 
 ### 10.6 Designbeslut för tjänsten
@@ -452,7 +452,7 @@ Fel:
 
 **Tjänsten äger klockan.** Klienter anger när något inträffade. Tjänstens klocka (`clock`, kan styras i test) ger `at` när klienten inte anger det. `next_due` sparas per ärende efter varje kommando. `tick(nu)` kör ett `advance`-kommando för varje ärende vars `next_due` har passerats. Kommandot loggas, så uppspelningen ger samma varningar och följder.
 
-**Idempotens.** Samma klient och nyckel med samma begäran (SHA-256 över ärende och kommando) ger det sparade svaret med `replayed: true`. Samma nyckel med en annan begäran ger `Conflict`.
+**Dubblettskydd.** Samma klient och nyckel med samma begäran (SHA-256 över ärende och kommando) ger det sparade svaret med `replayed: true`. Samma nyckel med en annan begäran ger `Conflict`.
 
 **Konfigurationsversion.** Ärendet sparar versionen det skapades med (`config_version`) och den det senast spelades upp med (`replayed_with`). Svaret har `config_changed: true` när de skiljer sig. Ärendet spelas upp med den aktuella konfigurationen. Att spara gamla versioner är en öppen fråga (ÖF-16).
 
@@ -517,7 +517,9 @@ Skiss: [`arkitektur.pu`](diagrams/arkitektur.pu). Kraven finns i [krav.md, avsni
 | `NotAllowed` (403) | Händelsen avvisas och sparas som fel |
 | Avvisad åtgärd (409) | Händelsen sparas som fel med orsaken från motorn |
 
-**Idempotens och ordning.** Strömmen antas leverera minst en gång och inte i någon garanterad ordning. Därför gäller händelse-id som nyckel (INT-04). Händelser för samma ärende eller dossier behandlas ett i taget, och bakdaterade händelser spelas upp i den ordning sakerna inträffade (INT-05). Den uppspelningen finns inte ännu. Idag spelas kommandon upp i registreringsordning.
+**Eventströmmar är Kafka.** Kafka levererar minst en gång. Ordningen är garanterad bara inom en partition, så den nyckel som väljer partition avgör vilka händelser som behåller sin inbördes ordning, till exempel `dossId` eller `ärendeId`. Tidsfrist-service är en konsument. En händelse bekräftas (offset) först när databastransaktionen är klar. En omstart eller omleverans ger då en dubblett, och den tas av dubblettskyddet. Händelser som inte kan behandlas kan läggas i ett eget ämne för fel. Utskick går via outboxen till Kafka, så att databasen och meddelandet inte kommer ur takt. Kafka behåller händelser en begränsad tid, så kommandologgen är fortfarande sanningen.
+
+**Dubblettskydd och ordning.** Strömmen levererar minst en gång. Därför gäller händelse-id som nyckel (INT-04). Ordningen är bara garanterad inom en partition, så händelser för samma ärende eller dossier behandlas ett i taget och bakdaterade händelser spelas upp i den ordning sakerna inträffade (INT-05). Den uppspelningen finns inte ännu. Idag spelas kommandon upp i registreringsordning.
 
 **Dossier och ärende.** En frist har ett `case_id` i motorn. Referenserna `dossId` och `ärendeId` sparas som referenser på fristen (se *Referenser* i 10.6) och `find` söker på båda. En frist som hör till en person har bara `dossId`. En frist som hör till ett ärende har `ärendeId` och oftast också `dossId`.
 
@@ -541,7 +543,7 @@ Skiss: [`arkitektur.pu`](diagrams/arkitektur.pu). Kraven finns i [krav.md, avsni
 
 **Öppna frågor.**
 - Händelseformatet (INT-02).
-- Garantier från Eventströmmar för leverans och ordning.
+- Partitionsnyckel (`dossId` eller `ärendeId`, eftersom en frist kan höra till båda), hur länge Kafka behåller händelser och hur formatet versioneras.
 - Hur SYG:s direktskrivning kontrolleras (INT-10).
 - Id-koppling mellan gammalt och nytt ärendesystem (INT-12).
 - Definition av krisberedskap och högt tryck (INT-13).

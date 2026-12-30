@@ -17,7 +17,7 @@ participant "Prenumerant\n(MV:s uppgiftslista)" as SUB
 MV -> API : POST /cases/P-1/commands\n{type: create, template: F-SCR-8-3, wait: true}\nIdempotency-Key: mv-1
 API -> SVC : execute(mv-case-system, P-1, kommando, mv-1)
 SVC -> SVC : behörighet (clients.yaml)
-SVC -> DB : BEGIN IMMEDIATE\nidempotensnyckel använd?
+SVC -> DB : BEGIN IMMEDIATE\ndubblettnyckel använd?
 SVC -> DB : läs kommandologgen för P-1
 SVC -> ENG : spela upp loggen, tillämpa kommandot
 ENG --> SVC : frist PENDING på S-OMHÄND

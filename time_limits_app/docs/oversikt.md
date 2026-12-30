@@ -68,7 +68,7 @@ En frist har tre egenskaper som hålls isär:
 Handläggningsstöd (Handläggare och Ärendesystem) skickar händelser till Eventströmmar. Tidsfrist-service prenumererar på dem, tolkar dem och talar med Tidsfrist-applikationen, databasen och andra handläggningsstöd. SYG skriver direkt i databasen. Skiss: [`arkitektur.pu`](diagrams/arkitektur.pu). Kraven finns i [krav.md, avsnitt 9b](krav.md) och designen i [design.md, avsnitt 10.8](design.md).
 | Del | Ansvar |
 |-----|--------|
-| **Eventströmmar** | Sprider händelser mellan system. Formatet specas separat (`dossId`, `ärendeId`, egenskaper för tidsfrist) |
+| **Eventströmmar (Kafka)** | Sprider händelser mellan system. Formatet specas separat (`dossId`, `ärendeId`, egenskaper för tidsfrist) |
 | **Tidsfrist-service** | Tar emot händelser, tolkar dem till åtgärder, skickar varningar, följder och ändringar till de som har fristen, och läser och skriver databasen |
 | **Tidsfrist-applikation** | Tidsfristinstanser, krisberedskap, upptäckta fel, översikt och hälsostatus, högt tryck |
 | **Databas** | Frister, åtgärder och larm, och kommandologgen |
@@ -79,7 +79,7 @@ Kärnan, som räknar frister, har fyra lager. De beskriver Python-versionen, som
 | **Konfiguration** | Läser och kontrollerar YAML-filerna. Ger mallar, kalender, regler och texter | Nej |
 | **Motor** | All logik för frister. Ett ärende i minnet. Ingen nätverkskod, ingen databas | Nej |
 | **Kommandon** | Det enda sättet att ändra ett ärende: `create`, `adhoc`, `attribute`, `event`, `advance`. JSON in, JSON ut | Nej |
-| **Tjänst** | Behörighet, idempotens, lås, lagring, schemaläggning (`tick`) och utskick (outbox) | Ja |
+| **Tjänst** | Behörighet, dubblettskydd, lås, lagring, schemaläggning (`tick`) och utskick (outbox) | Ja |
 Lagren beror bara nedåt. Motorn kan därför köras och testas helt utan databas, och samma kommandon fungerar i båda fallen.
 ### En händelse genom tjänsten
 ```text
@@ -125,7 +125,7 @@ Konfigurationen kontrolleras när den läses in. Ett fel i en mall stoppar start
 | Del | Status |
 |-----|--------|
 | Motor, konfiguration, kommandon | Byggt |
-| Tjänstelager med SQLite: behörighet, idempotens, uppspelning, outbox, `tick`, externa id | Byggt |
+| Tjänstelager med SQLite: behörighet, dubblettskydd, uppspelning, outbox, `tick`, externa id | Byggt |
 | Stöd för gränssnitt: katalog med texter, egna mallar med versioner, sökning på text, nivå och slutdatum | Byggt |
 | Statistik: händelser, direktdata, läget nu, historik, nyckeltal, dygnsräkning, pseudonymer | Byggt |
 | Gränssnitt | **Inte byggt.** Kraven finns i [ui-krav.md](ui-krav.md). En prototyp finns i [`others/time_limits_python/prototype/`](../../others/time_limits_python/prototype/README.md) |

@@ -151,7 +151,7 @@ def action(step: dict) -> str:
     if step.get("client"):
         parts.append(f"som klient `{step['client']}`")
     if step.get("key"):
-        parts.append(f"idempotensnyckel `{step['key']}`")
+        parts.append(f"dubblettnyckel `{step['key']}`")
     if "run" in step:
         parts.append("Kör `" + " ".join(str(x) for x in step["run"]) + "`")
     if step.get("report"):
