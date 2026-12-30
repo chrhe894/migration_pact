@@ -4,7 +4,7 @@ En generell motor för tidsfrister. Den räknar fram slutpunkter enligt beräkni
 
 Motorn innehåller inget som är knutet till ett land eller en rättsakt. Kalender, beräkningsregler, följdkategorier, mallar, processer, referenstyper, klientsystem och texter är konfiguration i [`config/`](config/). Det som finns nu är EU:s migrationspakt och Sverige.
 
-Appen ligger utanför `docs/` och ingår inte i den publicerade sajten.
+Koden är den första versionen i Python och ligger här som referens. Krav, design, konfiguration, testfall och skärmbilder finns i [`time_limits_app/`](../../time_limits_app/README.md). Koden läser konfigurationen, testfallen och exemplen därifrån (`TIME_LIMITS_APP_DIR` byter mapp). Kör kommandona nedan från den här mappen.
 
 ## Innehåll
 
@@ -38,7 +38,7 @@ Varje frist har en **status** (var den är i livscykeln), en **bevakningsnivå**
 ## Kom igång
 
 ```bash
-cd time_limits_app
+cd others/time_limits_python
 pip install -r requirements.txt
 python -m time_limits demo --quiet               # alla exempel direkt i motorn
 python -m time_limits demo --quiet --service     # alla exempel genom tjänsten och SQLite

@@ -14,12 +14,14 @@ The model in the documentation stays the source. Do not edit time_limits.yaml by
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 from pathlib import Path
 
 import yaml
 
-APP = Path(__file__).resolve().parent.parent
+CODE = Path(__file__).resolve().parent.parent
+APP = Path(os.environ.get("TIME_LIMITS_APP_DIR") or CODE.parents[1] / "time_limits_app")
 MODEL = APP.parent / "docs" / "shared" / "time-limits" / "data" / "fristmodell.yaml"
 OVERRIDES = APP / "config" / "frameworks" / "eu-pact" / "overrides.yaml"
 OUT = APP / "config" / "frameworks" / "eu-pact" / "time_limits.yaml"

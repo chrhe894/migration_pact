@@ -199,13 +199,17 @@ def modes_of(raw: dict) -> list[str]:
 
 
 def _run_cli(step: dict, check, emit) -> None:
-    """A step with run: [arguments]. Runs a command in the app folder and checks its output."""
+    """A step with run: [arguments]. Runs a command in the app folder and checks its output.
+    The code lives in another folder: tools/ paths and the time_limits package are found from there."""
+    import os
     import subprocess
     import sys
-    from .config import APP_ROOT
+    from .config import APP_ROOT, CODE_ROOT
     args = [sys.executable if a == "python" else str(a) for a in step["run"]]
+    args = [str(CODE_ROOT / a) if a.startswith("tools/") else a for a in args]
+    path = os.pathsep.join(p for p in (str(CODE_ROOT), os.environ.get("PYTHONPATH", "")) if p)
     proc = subprocess.run(args, cwd=APP_ROOT, capture_output=True, text=True, encoding="utf-8",
-                          env={**__import__("os").environ, "PYTHONIOENCODING": "utf-8"})
+                          env={**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONPATH": path})
     out = proc.stdout + proc.stderr
     shown = " ".join(str(a) for a in step["run"])
     emit(f"  $ {shown}")

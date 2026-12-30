@@ -62,7 +62,7 @@ Så skulle en riktig driftsättning se ut: rättsligt innehåll delas, och syste
 
 ## Bilder
 
-Skärmbilder finns i [`docs/prototype-bilder/`](../docs/prototype-bilder/). De togs efter en vecka i simulerad tid (22 mars 2027) och några ändringar från gränssnittet.
+Skärmbilder finns i [`ux/`](../../../time_limits_app/ux/). De togs efter en vecka i simulerad tid (22 mars 2027) och några ändringar från gränssnittet.
 
 ## Begränsningar
 

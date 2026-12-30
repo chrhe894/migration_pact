@@ -15,12 +15,14 @@ from __future__ import annotations
 
 import argparse
 import re
+import os
 import sys
 from pathlib import Path
 
 import yaml
 
-APP = Path(__file__).resolve().parent.parent
+CODE = Path(__file__).resolve().parent.parent
+APP = Path(os.environ.get("TIME_LIMITS_APP_DIR") or CODE.parents[1] / "time_limits_app")
 KRAV = APP / "docs" / "krav.md"
 OUT = APP / "docs" / "testfall.md"
 COVERAGE = APP / "tests" / "coverage.yaml"

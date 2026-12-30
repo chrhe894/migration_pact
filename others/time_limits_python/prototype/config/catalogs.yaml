@@ -1,4 +1,4 @@
-# The demo's catalogs. Process lists and roles are the same as in ../../config/catalogs.yaml.
+# The demo's catalogs. Process lists and roles are the same as in ../../../../time_limits_app/config/catalogs.yaml.
 # Activities and flows come from the process model of the deployment.
 catalogs:
   domains:

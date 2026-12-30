@@ -30,7 +30,9 @@ from .model import Category, Template
 from .rules import CalcRule
 from .templates import as_list, parse_template
 
-APP_ROOT = Path(__file__).resolve().parent.parent
+CODE_ROOT = Path(__file__).resolve().parent.parent
+# Configuration, test cases and examples live in time_limits_app/. Set TIME_LIMITS_APP_DIR to use another folder.
+APP_ROOT = Path(os.environ.get("TIME_LIMITS_APP_DIR") or CODE_ROOT.parents[1] / "time_limits_app")
 DEFAULT_CONFIG = APP_ROOT / "config" / "settings.yaml"
 NATIONAL = "NATIONAL"
 
